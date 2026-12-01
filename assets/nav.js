@@ -472,6 +472,165 @@
         setTimeout(syncActiveGlide, 60);
       }
     }
+
+    /* ------------------------------------------------------------------------
+       5. PAGE-WIDE MOUSE SELECTION, CARD SPOTLIGHT & FLOATING COPY PILL
+       ------------------------------------------------------------------------ */
+    const btnAndSocialTargets = document.querySelectorAll('.btn, .social-icon, .linkedin-badge-link');
+    btnAndSocialTargets.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        triggerRipple(btn, e);
+      });
+    });
+
+    const spotlightCards = document.querySelectorAll(
+      '.hero-mode-item, .hero-cred-item, .clinical-item, .qual-row, .exp-cell, .area-row, .approach-row, .review-item, .loc-card, .faq-item, .contact-card, .blog-card, .spotlight-grid'
+    );
+    const selectableCards = Array.from(document.querySelectorAll(
+      '.hero-mode-item, .clinical-item, .qual-row, .exp-cell, .area-row, .approach-row, .review-item, .loc-card'
+    ));
+
+    spotlightCards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    selectableCards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, summary')) return;
+        const selection = window.getSelection && window.getSelection();
+        if (selection && selection.toString().trim().length > 0) return;
+
+        const wasSelected = card.classList.contains('is-mouse-selected');
+        selectableCards.forEach((other) => other.classList.remove('is-mouse-selected'));
+        if (!wasSelected) {
+          card.classList.add('is-mouse-selected');
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.hero-mode-item, .clinical-item, .qual-row, .exp-cell, .area-row, .approach-row, .review-item, .loc-card')) {
+        selectableCards.forEach((c) => c.classList.remove('is-mouse-selected'));
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        selectableCards.forEach((c) => c.classList.remove('is-mouse-selected'));
+      }
+    });
+
+    // Floating quick-copy pill when user highlights text with mouse
+    const copyPill = document.createElement('button');
+    copyPill.type = 'button';
+    copyPill.className = 'agy-copy-pill';
+    copyPill.setAttribute('aria-label', 'Copy selected text');
+    copyPill.innerHTML =
+      '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span>';
+    document.body.appendChild(copyPill);
+
+    let activeSelectedText = '';
+    let copyResetTimer = null;
+
+    function hideCopyPill() {
+      copyPill.classList.remove('is-visible', 'is-copied');
+      const label = copyPill.querySelector('span');
+      if (label) label.textContent = 'Copy';
+    }
+
+    function positionCopyPillFromSelection() {
+      const sel = window.getSelection && window.getSelection();
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+        hideCopyPill();
+        return;
+      }
+
+      const anchorEl = sel.anchorNode && sel.anchorNode.nodeType === 1
+        ? sel.anchorNode
+        : sel.anchorNode && sel.anchorNode.parentElement;
+      if (anchorEl && anchorEl.closest('input, textarea, .site-header')) {
+        hideCopyPill();
+        return;
+      }
+
+      const txt = sel.toString().trim();
+      if (txt.length < 3 || txt.length > 600) {
+        hideCopyPill();
+        return;
+      }
+
+      const rect = sel.getRangeAt(0).getBoundingClientRect();
+      if (!rect || (rect.width === 0 && rect.height === 0)) {
+        hideCopyPill();
+        return;
+      }
+
+      activeSelectedText = txt;
+      const centerX = Math.max(52, Math.min(window.innerWidth - 52, rect.left + rect.width / 2));
+      const topY = rect.top > 118 ? rect.top - 40 : rect.bottom + 10;
+
+      copyPill.style.left = centerX + 'px';
+      copyPill.style.top = topY + 'px';
+      copyPill.classList.remove('is-copied');
+      const label = copyPill.querySelector('span');
+      if (label) label.textContent = 'Copy';
+      copyPill.classList.add('is-visible');
+    }
+
+    document.addEventListener('mouseup', () => {
+      setTimeout(positionCopyPillFromSelection, 15);
+    });
+
+    document.addEventListener('selectionchange', () => {
+      const sel = window.getSelection && window.getSelection();
+      if (!sel || sel.isCollapsed || sel.toString().trim().length < 3) {
+        hideCopyPill();
+      }
+    });
+
+    window.addEventListener('scroll', hideCopyPill, { passive: true });
+
+    copyPill.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+
+    copyPill.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!activeSelectedText) return;
+
+      function markCopied() {
+        clearTimeout(copyResetTimer);
+        copyPill.classList.add('is-copied');
+        const label = copyPill.querySelector('span');
+        if (label) label.textContent = 'Copied';
+        copyResetTimer = setTimeout(() => {
+          hideCopyPill();
+        }, 1200);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(activeSelectedText).then(markCopied).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = activeSelectedText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          markCopied();
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+    });
   }
 
   if (document.readyState === 'loading') {
