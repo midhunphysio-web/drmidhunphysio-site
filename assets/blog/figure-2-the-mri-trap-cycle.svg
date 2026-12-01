@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="100%" height="100%" style="background:#f8fafc; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16324a"/>
+      <stop offset="100%" stop-color="#28557a"/>
+    </linearGradient>
+    <linearGradient id="warnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#ffe4e6"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1000" height="110" fill="url(#headerGrad)"/>
+  <rect x="0" y="106" width="1000" height="4" fill="#fb7185"/>
+  <text x="50" y="44" fill="#fb7185" font-size="13" font-weight="700" letter-spacing="2">IATROGENIC CONSEQUENCES OF EARLY IMAGING</text>
+  <text x="50" y="76" fill="#ffffff" font-size="24" font-weight="700">The "MRI Trap": How Routine Early Scans Harm Back Pain Recovery</text>
+  <text x="50" y="96" fill="#c7dced" font-size="12">Documented by the American College of Physicians (ACP), NICE Guidelines &amp; Spine Research (Webster et al.)</text>
+
+  <!-- Flowchart Cycle Nodes -->
+
+  <!-- Node 1: Acute Onset -->
+  <g transform="translate(60, 145)" filter="url(#shadow)">
+    <rect width="260" height="100" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="100" rx="4" fill="#28557a"/>
+    <text x="24" y="32" font-size="12" font-weight="700" fill="#28557a">STEP 1: ACUTE SYMPTOM</text>
+    <text x="24" y="56" font-size="15" font-weight="700" fill="#0f172a">Sudden Back Strain</text>
+    <text x="24" y="78" font-size="12" fill="#64748b">Patient experiences benign twinge</text>
+    <text x="24" y="92" font-size="12" fill="#64748b">or mechanical pain after lifting/sitting.</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 320 195 L 375 195" fill="none" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Node 2: Unnecessary Early Scan -->
+  <g transform="translate(385, 145)" filter="url(#shadow)">
+    <rect width="260" height="100" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="100" rx="4" fill="#e11d48"/>
+    <text x="24" y="32" font-size="12" font-weight="700" fill="#e11d48">STEP 2: NON-INDICATED SCAN</text>
+    <text x="24" y="56" font-size="15" font-weight="700" fill="#0f172a">Early Routine MRI</text>
+    <text x="24" y="78" font-size="12" fill="#64748b">Ordered without "red flags" present.</text>
+    <text x="24" y="92" font-size="12" fill="#64748b">Normal age-related findings reported.</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 645 195 L 700 195" fill="none" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Node 3: Nocebo / Psychological Terror -->
+  <g transform="translate(710, 145)" filter="url(#shadow)">
+    <rect width="240" height="100" rx="12" fill="url(#warnGrad)" stroke="#fecdd3" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="100" rx="4" fill="#e11d48"/>
+    <text x="24" y="32" font-size="12" font-weight="700" fill="#e11d48">STEP 3: NOCEBO EFFECT</text>
+    <text x="24" y="56" font-size="15" font-weight="700" fill="#9f1239">Spinal Catastrophizing</text>
+    <text x="24" y="78" font-size="12" fill="#881337">"My spine is degenerating."</text>
+    <text x="24" y="92" font-size="12" fill="#881337">"I'm one bend away from paralysis."</text>
+  </g>
+
+  <!-- Connecting down from Node 3 to Node 4 -->
+  <path d="M 830 245 L 830 335" fill="none" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Node 4: Fear-Avoidance & Bed Rest -->
+  <g transform="translate(680, 345)" filter="url(#shadow)">
+    <rect width="270" height="105" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="105" rx="4" fill="#e11d48"/>
+    <text x="24" y="32" font-size="12" font-weight="700" fill="#e11d48">STEP 4: KINESIOPHOBIA</text>
+    <text x="24" y="56" font-size="15" font-weight="700" fill="#0f172a">Fear-Avoidance &amp; Bed Rest</text>
+    <text x="24" y="78" font-size="12" fill="#64748b">Patient stops moving, stops walking,</text>
+    <text x="24" y="92" font-size="12" fill="#64748b">avoids forward bending, takes off work.</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <path d="M 680 400 L 610 400" fill="none" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Node 5: Physical Deconditioning -->
+  <g transform="translate(330, 345)" filter="url(#shadow)">
+    <rect width="270" height="105" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="105" rx="4" fill="#28557a"/>
+    <text x="24" y="32" font-size="12" font-weight="700" fill="#28557a">STEP 5: DECONDITIONING</text>
+    <text x="24" y="56" font-size="15" font-weight="700" fill="#0f172a">Spinal Stiffening &amp; Atrophy</text>
+    <text x="24" y="78" font-size="12" fill="#64748b">Multifidus muscle weakens, discs</text>
+    <text x="24" y="92" font-size="12" fill="#64748b">dehydrate, nervous system sensitizes.</text>
+  </g>
+
+  <!-- Arrow 5 -> 6 -->
+  <path d="M 330 400 L 270 400" fill="none" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Node 6: Inappropriate Invasive Care -->
+  <g transform="translate(50, 335)" filter="url(#shadow)">
+    <rect width="210" height="120" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+    <rect x="0" y="0" width="8" height="120" rx="4" fill="#e11d48"/>
+    <text x="20" y="28" font-size="11" font-weight="800" fill="#e11d48">STEP 6: OVER-TREATMENT</text>
+    <text x="20" y="48" font-size="13" font-weight="800" fill="#9f1239">Invasive Surgeries</text>
+    <text x="20" y="66" font-size="13" font-weight="800" fill="#9f1239">&amp; Injections</text>
+    <text x="20" y="86" font-size="11" font-weight="700" fill="#e11d48">★ 8.8x higher surgery rate</text>
+    <text x="20" y="102" font-size="11" font-weight="700" fill="#e11d48">★ 4.7x medical cost</text>
+  </g>
+
+  <!-- Cycle back arrow from 6 up to 1 -->
+  <path d="M 155 335 L 155 255" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="4" marker-end="url(#arrow)"/>
+
+  <!-- Bottom Comparison Banner: The Solution -->
+  <g transform="translate(50, 485)">
+    <rect width="900" height="135" rx="14" fill="#16324a" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="8" height="135" rx="4" fill="#10b981"/>
+    <text x="35" y="38" font-size="16" font-weight="800" fill="#10b981">THE EVIDENCE-BASED SOLUTION: CLINICAL FIRST-LINE CARE</text>
+    <text x="35" y="65" font-size="13.5" fill="#ffffff">1. Screen for serious red flags (Cauda Equina, progressive deficits, trauma) — defer imaging if absent.</text>
+    <text x="35" y="90" font-size="13.5" fill="#ffffff">2. Conduct dynamic functional movement testing, neurological checks, and directional preference loading.</text>
+    <text x="35" y="115" font-size="13.5" fill="#38bdf8">Result: 90%+ of patients recover without surgery, injections, or psychological fear. | drmidhunphysio.in</text>
+  </g>
+</svg>
+

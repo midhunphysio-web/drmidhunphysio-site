@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="100%" height="100%" style="background:#ffffff; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16324a"/>
+      <stop offset="100%" stop-color="#28557a"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1000" height="110" fill="url(#headerGrad)"/>
+  <rect x="0" y="106" width="1000" height="4" fill="#fb7185"/>
+  <text x="50" y="44" fill="#fb7185" font-size="13" font-weight="700" letter-spacing="2">INTERNATIONAL GUIDELINE CRITERIA (ACP, NICE, ACR)</text>
+  <text x="50" y="76" fill="#ffffff" font-size="24" font-weight="700">When Do You Actually Need an MRI for Back Pain?</text>
+  <text x="50" y="96" fill="#c7dced" font-size="12">Red Flags (Urgent Imaging Indicated) vs. Green Lights (Conservative Physical Therapy First-Line)</text>
+
+  <!-- Left Column: Red Flags (Urgent MRI) -->
+  <g transform="translate(50, 140)" filter="url(#shadow)">
+    <rect width="425" height="425" rx="14" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
+    <rect x="0" y="0" width="425" height="55" rx="14" fill="#e11d48"/>
+    <rect x="0" y="40" width="425" height="15" fill="#e11d48"/>
+    <text x="24" y="34" font-size="17" font-weight="800" fill="#ffffff">🚨 RED FLAGS: Urgent MRI Required (&lt;5%)</text>
+
+    <!-- Red Flag Items -->
+    <g transform="translate(24, 75)">
+      <!-- Item 1 -->
+      <circle cx="12" cy="12" r="10" fill="#e11d48"/>
+      <text x="8" y="17" fill="#ffffff" font-size="13" font-weight="800">!</text>
+      <text x="32" y="14" font-size="13.5" font-weight="700" fill="#9f1239">Cauda Equina Syndrome</text>
+      <text x="32" y="30" font-size="12" fill="#475569">Loss of bowel/bladder control, saddle numbness.</text>
+
+      <!-- Item 2 -->
+      <circle cx="12" cy="56" r="10" fill="#e11d48"/>
+      <text x="8" y="61" fill="#ffffff" font-size="13" font-weight="800">!</text>
+      <text x="32" y="58" font-size="13.5" font-weight="700" fill="#9f1239">Progressive Neurological Deficit</text>
+      <text x="32" y="74" font-size="12" fill="#475569">Rapidly worsening leg weakness (e.g., foot drop).</text>
+
+      <!-- Item 3 -->
+      <circle cx="12" cy="100" r="10" fill="#e11d48"/>
+      <text x="8" y="105" fill="#ffffff" font-size="13" font-weight="800">!</text>
+      <text x="32" y="102" font-size="13.5" font-weight="700" fill="#9f1239">Suspected Spinal Fracture</text>
+      <text x="32" y="118" font-size="12" fill="#475569">Major vehicular trauma, or fall with severe osteoporosis.</text>
+
+      <!-- Item 4 -->
+      <circle cx="12" cy="144" r="10" fill="#e11d48"/>
+      <text x="8" y="149" fill="#ffffff" font-size="13" font-weight="800">!</text>
+      <text x="32" y="146" font-size="13.5" font-weight="700" fill="#9f1239">Suspected Malignancy</text>
+      <text x="32" y="162" font-size="12" fill="#475569">History of cancer, unremitting night pain, weight loss.</text>
+
+      <!-- Item 5 -->
+      <circle cx="12" cy="188" r="10" fill="#e11d48"/>
+      <text x="8" y="193" fill="#ffffff" font-size="13" font-weight="800">!</text>
+      <text x="32" y="190" font-size="13.5" font-weight="700" fill="#9f1239">Suspected Spinal Infection</text>
+      <text x="32" y="206" font-size="12" fill="#475569">Severe back pain with high fever, chills, IV use.</text>
+
+      <!-- Item 6 -->
+      <circle cx="12" cy="232" r="10" fill="#e11d48"/>
+      <text x="8" y="237" fill="#ffffff" font-size="13" font-weight="800">!</text>
+      <text x="32" y="234" font-size="13.5" font-weight="700" fill="#9f1239">Failed Conservative Care for Surgery</text>
+      <text x="32" y="250" font-size="12" fill="#475569">Severe radiculopathy after 6–8 weeks of physical therapy.</text>
+    </g>
+
+    <rect x="20" y="360" width="385" height="45" rx="8" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1"/>
+    <text x="32" y="386" font-size="12" font-weight="700" fill="#9f1239">ACTION: Emergency hospital triage &amp; urgent neuro-imaging.</text>
+  </g>
+
+  <!-- Right Column: Green Lights (Physical Therapy First) -->
+  <g transform="translate(525, 140)" filter="url(#shadow)">
+    <rect width="425" height="425" rx="14" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+    <rect x="0" y="0" width="425" height="55" rx="14" fill="#16a34a"/>
+    <rect x="0" y="40" width="425" height="15" fill="#16a34a"/>
+    <text x="24" y="34" font-size="17" font-weight="800" fill="#ffffff">✅ GREEN LIGHTS: Physical Therapy First (&gt;95%)</text>
+
+    <!-- Green Light Items -->
+    <g transform="translate(24, 75)">
+      <!-- Item 1 -->
+      <circle cx="12" cy="12" r="10" fill="#16a34a"/>
+      <text x="8" y="17" fill="#ffffff" font-size="13" font-weight="800">✓</text>
+      <text x="32" y="14" font-size="13.5" font-weight="700" fill="#166534">Acute Mechanical Low Back Pain</text>
+      <text x="32" y="30" font-size="12" fill="#475569">Pain with sitting, bending, walking, or lifting.</text>
+
+      <!-- Item 2 -->
+      <circle cx="12" cy="56" r="10" fill="#16a34a"/>
+      <text x="8" y="61" fill="#ffffff" font-size="13" font-weight="800">✓</text>
+      <text x="32" y="58" font-size="13.5" font-weight="700" fill="#166534">Stable Nerve Symptoms (Sciatica)</text>
+      <text x="32" y="74" font-size="12" fill="#475569">Leg tingling or ache without progressive motor weakness.</text>
+
+      <!-- Item 3 -->
+      <circle cx="12" cy="100" r="10" fill="#16a34a"/>
+      <text x="8" y="105" fill="#ffffff" font-size="13" font-weight="800">✓</text>
+      <text x="32" y="102" font-size="13.5" font-weight="700" fill="#166534">Normal Bowel &amp; Bladder Function</text>
+      <text x="32" y="118" font-size="12" fill="#475569">No incontinence, retention, or saddle numbness.</text>
+
+      <!-- Item 4 -->
+      <circle cx="12" cy="144" r="10" fill="#16a34a"/>
+      <text x="8" y="149" fill="#ffffff" font-size="13" font-weight="800">✓</text>
+      <text x="32" y="146" font-size="13.5" font-weight="700" fill="#166534">Recurrent Episodic Back Stiffness</text>
+      <text x="32" y="162" font-size="12" fill="#475569">Periodic flare-ups that resolve with activity and posture.</text>
+
+      <!-- Item 5 -->
+      <circle cx="12" cy="188" r="10" fill="#16a34a"/>
+      <text x="8" y="193" fill="#ffffff" font-size="13" font-weight="800">✓</text>
+      <text x="32" y="190" font-size="13.5" font-weight="700" fill="#166534">Postural or Desk-Worker Strain</text>
+      <text x="32" y="206" font-size="12" fill="#475569">Ache from prolonged sitting relieved by changing positions.</text>
+
+      <!-- Item 6 -->
+      <circle cx="12" cy="232" r="10" fill="#16a34a"/>
+      <text x="8" y="237" fill="#ffffff" font-size="13" font-weight="800">✓</text>
+      <text x="32" y="234" font-size="13.5" font-weight="700" fill="#166534">Full Lower-Limb Muscle Strength</text>
+      <text x="32" y="250" font-size="12" fill="#475569">Able to walk on heels and tiptoes without leg buckling.</text>
+    </g>
+
+    <rect x="20" y="360" width="385" height="45" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1"/>
+    <text x="32" y="386" font-size="12" font-weight="700" fill="#15803d">ACTION: Clinical evaluation, directional loading, active rehab.</text>
+  </g>
+
+  <!-- Bottom Bar -->
+  <g transform="translate(50, 580)">
+    <rect width="900" height="45" rx="8" fill="#16324a"/>
+    <text x="30" y="28" fill="#ffffff" font-size="12.5" font-weight="600">If red flags are absent, skipping early MRI prevents unnecessary fear and accelerates recovery.</text>
+    <text x="760" y="28" fill="#fb7185" font-size="12.5" font-weight="700">drmidhunphysio.in</text>
+  </g>
+</svg>
+
