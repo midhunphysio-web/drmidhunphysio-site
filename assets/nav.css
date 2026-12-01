@@ -10,39 +10,46 @@
      1. Flow-Based Mobile Navigation: Occupies document layout space inside
         the sticky header; smoothly pushes the hero section downward without
         any overlap or clipping.
-     2. Stacking Context (Z-Index Specification):
-        - Main Header:     z-index: 1000
-        - Mobile Dropdown: z-index: 1001
-        - Desktop Menu:    z-index: 1001
-        - Hero Section:    normal document stacking
-     3. 100% Opaque Background: Clean white (#ffffff) ensures zero bleed-through.
-     4. Zero Horizontal Overflow: html, body constrained to 100vw.
+     2. Stacking Context: Header z-index 1000, Panels z-index 1001.
+     3. 100% Opaque Tinted Alabaster Background: Zero bleed-through.
+     4. Zero Horizontal Overflow: overflow-x: clip on html, body.
    ========================================================================== */
 
 :root {
   --nav-height-desktop: 76px;
-  --nav-height-tablet: 70px;
-  --nav-height-mobile: 66px;
+  --nav-height-tablet: 68px;
+  --nav-height-mobile: 64px;
   --nav-z-header: 1000;
   --nav-z-dropdown: 1001;
   --nav-z-mobile-panel: 1001;
-  --nav-teal-900: #102a43;
-  --nav-teal-700: #1a4d6e;
-  --nav-teal-600: #2a698f;
-  --nav-teal-100: #e8f1f5;
-  --nav-slate: #486581;
-  --nav-coral: #fb7185;
-  --nav-coral-hover: #f43f5e;
-  --nav-border: rgba(40, 85, 122, 0.12);
-  --nav-shadow-sm: 0 2px 8px rgba(16, 42, 67, 0.05);
-  --nav-shadow-md: 0 10px 25px -3px rgba(16, 42, 67, 0.10), 0 4px 6px -2px rgba(16, 42, 67, 0.05);
+  --nav-surface: var(--surface, #fcfdfe);
+  --nav-on-accent: var(--on-accent, #fdfdfe);
+  --nav-teal-900: var(--teal-900, #16324a);
+  --nav-teal-700: var(--teal-700, #254f73);
+  --nav-teal-600: var(--teal-600, #3d6b94);
+  --nav-teal-100: var(--teal-100, #e9f0f6);
+  --nav-teal-soft: rgba(37, 79, 115, 0.07);
+  --nav-slate: var(--slate, #4b5866);
+  --nav-coral: var(--coral, #be123c);
+  --nav-coral-hover: var(--coral-hover, #9f1239);
+  --nav-coral-shadow: rgba(190, 18, 60, 0.24);
+  --nav-coral-shadow-hover: rgba(190, 18, 60, 0.34);
+  --nav-border: var(--hairline, rgba(22, 50, 74, 0.13));
+  --nav-border-strong: var(--hairline-strong, rgba(22, 50, 74, 0.22));
+  --nav-wa-bg: var(--whatsapp-tint, rgba(21, 128, 61, 0.10));
+  --nav-wa-ink: var(--whatsapp-bg, #15803d);
+  --nav-wa-border: rgba(21, 128, 61, 0.25);
+  --nav-shadow-sm: 0 2px 8px rgba(14, 34, 53, 0.05);
+  --nav-shadow-md: 0 12px 28px -4px rgba(14, 34, 53, 0.12), 0 4px 8px -2px rgba(14, 34, 53, 0.05);
+  --nav-shadow-panel: 0 16px 28px rgba(14, 34, 53, 0.09);
+  --nav-logo-shadow: 0 3px 8px rgba(22, 50, 74, 0.22);
+  --nav-font-sans: var(--font-sans, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
 }
 
-/* Guarantee zero horizontal page overflow */
+/* Guarantee zero horizontal overflow without breaking position: sticky */
 html,
 body {
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
 }
 
 /* --------------------------------------------------------------------------
@@ -55,7 +62,7 @@ header.site-header {
   right: 0;
   width: 100%;
   z-index: var(--nav-z-header);
-  background: #ffffff;
+  background: var(--nav-surface);
   border-bottom: 1px solid var(--nav-border);
   box-shadow: var(--nav-shadow-sm);
   transition: box-shadow 0.2s ease;
@@ -78,10 +85,10 @@ header.site-header {
 .site-header .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: 'Poppins', sans-serif;
+  gap: 12px;
+  font-family: var(--nav-font-sans);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   color: var(--nav-teal-900);
   text-decoration: none;
   flex-shrink: 0;
@@ -91,18 +98,18 @@ header.site-header {
 .site-header .logo-mark {
   width: 40px;
   height: 40px;
-  border-radius: 11px;
+  border-radius: 10px;
   background: linear-gradient(135deg, var(--nav-teal-700), var(--nav-teal-600));
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 3px 8px rgba(26, 77, 110, 0.25);
+  box-shadow: var(--nav-logo-shadow);
 }
 
 .site-header .logo-text {
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   white-space: nowrap;
 }
 
@@ -117,17 +124,17 @@ header.site-header {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--nav-font-sans);
 }
 
 .desktop-link,
 .desktop-dropdown-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 8px 13px;
+  gap: 4px;
+  padding: 8px 12px;
   color: var(--nav-slate);
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   font-weight: 500;
   text-decoration: none;
   background: transparent;
@@ -144,28 +151,34 @@ header.site-header {
 .desktop-dropdown-btn:hover,
 .desktop-link:focus-visible,
 .desktop-dropdown-btn:focus-visible {
-  color: var(--nav-teal-700);
+  color: var(--nav-teal-900);
   background-color: var(--nav-teal-100);
   outline: none;
 }
 
-.desktop-link.active,
-.nav-dropdown-item.is-open > .desktop-dropdown-btn {
-  color: var(--nav-teal-700);
-  font-weight: 600;
+.desktop-link:focus-visible,
+.desktop-dropdown-btn:focus-visible {
+  outline: 2px solid var(--nav-teal-700);
+  outline-offset: 2px;
 }
 
-/* Dropdown Container */
+.desktop-link.active,
+.desktop-dropdown-btn.active {
+  color: var(--nav-teal-900);
+  font-weight: 600;
+  background-color: var(--nav-teal-100);
+}
+
+/* Dropdown Item Container */
 .nav-dropdown-item {
   position: relative;
+  display: inline-flex;
+  align-items: center;
 }
 
-/* Dropdown Chevron */
 .dropdown-chevron {
-  display: inline-block;
-  transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
-  color: currentColor;
-  opacity: 0.75;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.7;
   flex-shrink: 0;
 }
 
@@ -173,30 +186,26 @@ header.site-header {
 .nav-dropdown-item.is-open .dropdown-chevron,
 .desktop-dropdown-btn[aria-expanded="true"] .dropdown-chevron {
   transform: rotate(180deg);
+  opacity: 1;
 }
 
-/* Dropdown Menu Box */
+/* Desktop Dropdown Panel */
 .desktop-dropdown-menu {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   left: 0;
-  min-width: 240px;
-  background: #ffffff;
+  min-width: 248px;
+  background: var(--nav-surface);
   border: 1px solid var(--nav-border);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: var(--nav-shadow-md);
-  padding: 8px 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  padding: 8px;
   z-index: var(--nav-z-dropdown);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px);
+  transform: translateY(-6px);
   pointer-events: none;
-  transition: opacity 180ms cubic-bezier(0.4, 0, 0.2, 1),
-              transform 180ms cubic-bezier(0.4, 0, 0.2, 1),
-              visibility 180ms;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
 }
 
 /* Invisible hover bridge to eliminate pointer gap */
@@ -210,7 +219,6 @@ header.site-header {
   background: transparent;
 }
 
-/* Show Dropdown on Hover or Open class */
 .nav-dropdown-item:hover .desktop-dropdown-menu,
 .nav-dropdown-item:focus-within .desktop-dropdown-menu,
 .nav-dropdown-item.is-open .desktop-dropdown-menu {
@@ -223,27 +231,31 @@ header.site-header {
 /* Dropdown Submenu Links */
 .desktop-dropdown-menu .dropdown-item {
   display: block;
-  padding: 9px 14px;
+  padding: 8px 12px;
   color: var(--nav-teal-900);
   font-size: 0.90rem;
   font-weight: 500;
   text-decoration: none;
-  border-radius: 6px;
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-  line-height: 1.35;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  line-height: 1.4;
 }
 
 .desktop-dropdown-menu .dropdown-item:hover,
 .desktop-dropdown-menu .dropdown-item:focus-visible {
   background-color: var(--nav-teal-100);
-  color: var(--nav-teal-700);
+  color: var(--nav-teal-900);
   outline: none;
-  transform: translateX(2px);
+}
+
+.desktop-dropdown-menu .dropdown-item:focus-visible {
+  outline: 2px solid var(--nav-teal-700);
+  outline-offset: -2px;
 }
 
 .desktop-dropdown-menu .dropdown-item.active {
   background-color: var(--nav-teal-100);
-  color: var(--nav-teal-700);
+  color: var(--nav-teal-900);
   font-weight: 600;
 }
 
@@ -266,21 +278,26 @@ header.site-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 18px;
+  min-height: 40px;
+  padding: 8px 16px;
   font-size: 0.90rem;
   font-weight: 600;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--nav-coral), var(--nav-coral-hover));
-  color: #ffffff !important;
+  background: var(--nav-coral);
+  color: var(--nav-on-accent) !important;
   text-decoration: none !important;
-  box-shadow: 0 4px 14px rgba(251, 113, 133, 0.35);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 4px 12px var(--nav-coral-shadow);
+  transition: background-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
   white-space: nowrap;
 }
 
 .header-book-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(251, 113, 133, 0.45);
+  background: var(--nav-coral-hover);
+  box-shadow: 0 6px 16px var(--nav-coral-shadow-hover);
+}
+
+.header-book-btn:active {
+  transform: translateY(1px);
 }
 
 .header-book-btn:focus-visible {
@@ -289,18 +306,17 @@ header.site-header {
 }
 
 /* --------------------------------------------------------------------------
-   Three-Line Animated Hamburger Button
-   Area: >= 44x44px. Icon: 24px.
+   Three-Line Animated Hamburger Button (>= 44x44px)
    -------------------------------------------------------------------------- */
 .nav-hamburger {
-  display: none; /* Desktop default: hidden */
+  display: none;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
   min-width: 44px;
   min-height: 44px;
-  padding: 10px;
+  padding: 8px;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 10px;
@@ -308,11 +324,16 @@ header.site-header {
   box-sizing: border-box;
   transition: background-color 0.2s ease, border-color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .nav-hamburger:hover {
   background-color: var(--nav-teal-100);
-  border-color: rgba(40, 85, 122, 0.15);
+  border-color: var(--nav-border);
+}
+
+.nav-hamburger:active {
+  transform: scale(0.96);
 }
 
 .nav-hamburger:focus-visible {
@@ -332,7 +353,7 @@ header.site-header {
 .hamburger-line {
   display: block;
   width: 24px;
-  height: 2.2px;
+  height: 2px;
   background-color: var(--nav-teal-900);
   border-radius: 2px;
   transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1),
@@ -341,7 +362,6 @@ header.site-header {
   transform-origin: center;
 }
 
-/* Animated Open State: Transforms cleanly into an X */
 .nav-hamburger.is-active .line-top {
   transform: translateY(8px) rotate(45deg);
 }
@@ -357,8 +377,6 @@ header.site-header {
 
 /* --------------------------------------------------------------------------
    FLOW-BASED MOBILE NAVIGATION PANEL
-   Occupies document layout space inside <header>, smoothly pushing the
-   hero section downward when expanded. Zero overlap guaranteed!
    -------------------------------------------------------------------------- */
 .mobile-nav-panel {
   display: grid;
@@ -366,7 +384,7 @@ header.site-header {
   transition: grid-template-rows 260ms cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   z-index: var(--nav-z-mobile-panel);
-  background: #ffffff;
+  background: var(--nav-surface);
   width: 100%;
   box-sizing: border-box;
   border-top: 1px solid transparent;
@@ -375,7 +393,7 @@ header.site-header {
 .mobile-nav-panel.is-open {
   grid-template-rows: 1fr;
   border-top-color: var(--nav-border);
-  box-shadow: 0 16px 28px rgba(16, 42, 67, 0.08);
+  box-shadow: var(--nav-shadow-panel);
 }
 
 .mobile-nav-inner {
@@ -395,14 +413,13 @@ header.site-header {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Mobile Menu Items List */
 .mobile-menu-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   width: 100%;
 }
 
@@ -415,9 +432,10 @@ header.site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   width: 100%;
   min-height: 44px;
-  padding: 11px 14px;
+  padding: 12px;
   color: var(--nav-teal-900);
   font-size: 0.98rem;
   font-weight: 600;
@@ -433,13 +451,19 @@ header.site-header {
   box-sizing: border-box;
 }
 
+.mobile-link-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .mobile-link:hover,
 .mobile-accordion-btn:hover,
 .mobile-link:focus-visible,
 .mobile-accordion-btn:focus-visible,
 .mobile-link.active {
   background: var(--nav-teal-100);
-  color: var(--nav-teal-700);
+  color: var(--nav-teal-900);
 }
 
 .mobile-link:focus-visible,
@@ -448,7 +472,6 @@ header.site-header {
   outline-offset: -2px;
 }
 
-/* Accordion Chevron */
 .accordion-chevron {
   transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
   color: var(--nav-teal-700);
@@ -461,11 +484,10 @@ header.site-header {
 }
 
 .mobile-accordion-btn[aria-expanded="true"] {
-  background: rgba(40, 85, 122, 0.06);
-  color: var(--nav-teal-700);
+  background: var(--nav-teal-soft);
+  color: var(--nav-teal-900);
 }
 
-/* Accordion Panel (Smooth Grid Expansion) */
 .mobile-accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -480,8 +502,8 @@ header.site-header {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 0 0 6px 18px; /* 18px indentation for child items */
+  gap: 4px;
+  padding: 4px 0 8px 16px;
 }
 
 .mobile-sublink {
@@ -494,8 +516,7 @@ header.site-header {
   color: var(--nav-slate);
   text-decoration: none;
   border-radius: 8px;
-  border-left: 2px solid rgba(40, 85, 122, 0.15);
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
   line-height: 1.35;
 }
 
@@ -503,15 +524,17 @@ header.site-header {
 .mobile-sublink:focus-visible,
 .mobile-sublink.active {
   background: var(--nav-teal-100);
-  color: var(--nav-teal-700);
-  border-left-color: var(--nav-coral);
-  transform: translateX(3px);
+  color: var(--nav-teal-900);
   outline: none;
 }
 
-/* Prominent Book Appointment CTA in Flow Panel */
+.mobile-sublink:focus-visible {
+  outline: 2px solid var(--nav-teal-700);
+  outline-offset: -2px;
+}
+
 .mobile-nav-cta {
-  margin-top: 14px;
+  margin-top: 16px;
   width: 100%;
 }
 
@@ -519,23 +542,28 @@ header.site-header {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   width: 100%;
   min-height: 48px;
-  padding: 13px 20px;
+  padding: 12px 20px;
   font-size: 0.98rem;
   font-weight: 600;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--nav-coral), var(--nav-coral-hover));
-  color: #ffffff !important;
+  background: var(--nav-coral);
+  color: var(--nav-on-accent) !important;
   text-decoration: none !important;
-  box-shadow: 0 6px 18px rgba(251, 113, 133, 0.38);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 6px 18px var(--nav-coral-shadow);
+  transition: background-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
   box-sizing: border-box;
 }
 
 .mobile-book-cta:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(251, 113, 133, 0.48);
+  background: var(--nav-coral-hover);
+  box-shadow: 0 8px 22px var(--nav-coral-shadow-hover);
+}
+
+.mobile-book-cta:active {
+  transform: translateY(1px);
 }
 
 .mobile-book-cta:focus-visible {
@@ -543,13 +571,12 @@ header.site-header {
   outline-offset: 2px;
 }
 
-/* Quick Contact Shortcuts Grid */
 .mobile-shortcuts-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   margin-top: 12px;
-  padding-top: 14px;
+  padding-top: 16px;
   border-top: 1px solid var(--nav-border);
 }
 
@@ -558,22 +585,21 @@ header.site-header {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 10px 6px;
+  gap: 4px;
+  padding: 12px 8px;
   border-radius: 10px;
   background: var(--nav-teal-100);
-  border: 1px solid rgba(40, 85, 122, 0.10);
+  border: 1px solid var(--nav-border);
   color: var(--nav-teal-900);
   text-decoration: none !important;
-  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
   min-height: 44px;
   box-sizing: border-box;
 }
 
 .mobile-shortcut-btn:hover {
-  background: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: var(--nav-shadow-sm);
+  background: var(--nav-surface);
+  border-color: var(--nav-border-strong);
 }
 
 .mobile-shortcut-btn:focus-visible {
@@ -581,37 +607,27 @@ header.site-header {
   outline-offset: 2px;
 }
 
-.mobile-shortcut-btn .shortcut-icon {
-  font-size: 1.15rem;
-  line-height: 1;
-}
-
 .mobile-shortcut-btn .shortcut-text {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
   text-align: center;
 }
 
 .mobile-shortcut-btn.whatsapp {
-  background: rgba(37, 211, 102, 0.12);
-  color: #128c7e;
-  border-color: rgba(37, 211, 102, 0.25);
+  background: var(--nav-wa-bg);
+  color: var(--nav-wa-ink);
+  border-color: var(--nav-wa-border);
 }
 
 .mobile-shortcut-btn.whatsapp:hover {
-  background: #25d366;
-  color: #ffffff;
+  background: var(--nav-wa-ink);
+  color: var(--nav-on-accent);
 }
 
 /* --------------------------------------------------------------------------
    RESPONSIVE BREAKPOINTS
-   Exact Breakpoints:
-     - Desktop: min-width 1024px
-     - Tablet:  768px – 1023px
-     - Mobile:  max-width 767px
    -------------------------------------------------------------------------- */
 
-/* TABLET (768px to 1023px) */
 @media (min-width: 768px) and (max-width: 1023px) {
   .site-header .nav-wrap {
     height: var(--nav-height-tablet);
@@ -622,23 +638,17 @@ header.site-header {
     display: none !important;
   }
 
-  /* Compact Tablet Header: Logo on left, Book Appointment + Hamburger on right */
   .header-book-btn {
     display: inline-flex !important;
-    padding: 9px 16px;
+    padding: 8px 16px;
     font-size: 0.88rem;
   }
 
   .nav-hamburger {
     display: inline-flex !important;
   }
-
-  .mobile-shortcuts-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
-/* MOBILE (Below 768px: tested at 320, 360, 375, 390, 412, 414, 430px) */
 @media (max-width: 767px) {
   .site-header .nav-wrap {
     height: var(--nav-height-mobile);
@@ -649,18 +659,15 @@ header.site-header {
     display: none !important;
   }
 
-  /* Header CTA hidden to avoid overcrowding mobile header; placed in mobile panel */
   .header-book-btn {
     display: none !important;
   }
 
-  /* Only Hamburger icon on right */
   .nav-hamburger {
     display: inline-flex !important;
   }
 }
 
-/* DESKTOP (1024px and up) */
 @media (min-width: 1024px) {
   .desktop-nav {
     display: flex !important;
@@ -674,38 +681,33 @@ header.site-header {
     display: inline-flex !important;
   }
 
-  /* Completely remove mobile flow panel on desktop */
   .mobile-nav-panel {
     display: none !important;
   }
 }
 
-/* Ultra-compact desktop tweak for 1024px - 1160px */
 @media (min-width: 1024px) and (max-width: 1180px) {
   .site-header .nav-wrap {
     padding: 0 12px;
   }
 
   .desktop-nav {
-    gap: 1px;
+    gap: 2px;
   }
 
   .desktop-link,
   .desktop-dropdown-btn {
     padding: 6px 8px;
-    font-size: 0.82rem;
-    gap: 3px;
+    font-size: 0.84rem;
+    gap: 4px;
   }
 
   .header-book-btn {
     padding: 8px 12px;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
   }
 }
 
-/* --------------------------------------------------------------------------
-   Accessibility & Reduced Motion
-   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
