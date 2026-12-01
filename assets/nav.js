@@ -277,7 +277,7 @@
       });
     });
 
-    // Auto-close mobile nav on resize to desktop (>= 1024px)
+    // Resize + font settle recalculation
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
@@ -285,8 +285,193 @@
         if (window.innerWidth >= 1024 && isMobileNavOpen) {
           closeMobileNav();
         }
+        if (typeof syncActiveGlide === 'function') {
+          syncActiveGlide();
+        }
       }, 100);
     });
+
+    /* ------------------------------------------------------------------------
+       4. INTERACTIVE HOVER GLIDE, POINTER SPOTLIGHT, CLICK RIPPLE & SCROLL SPY
+       ------------------------------------------------------------------------ */
+    const desktopNav = document.querySelector('.desktop-nav');
+    let syncActiveGlide = null;
+
+    // Header elevation on scroll
+    function updateHeaderScroll() {
+      if (!siteHeader) return;
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+    }
+    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+    updateHeaderScroll();
+
+    // Tactile click ripple helper
+    function triggerRipple(el, event) {
+      if (!el || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = (event && typeof event.clientX === 'number' && event.clientX !== 0)
+        ? event.clientX - rect.left - size / 2
+        : rect.width / 2 - size / 2;
+      const y = (event && typeof event.clientY === 'number' && event.clientY !== 0)
+        ? event.clientY - rect.top - size / 2
+        : rect.height / 2 - size / 2;
+
+      const ripple = document.createElement('span');
+      ripple.className = 'nav-ripple';
+      ripple.style.width = size + 'px';
+      ripple.style.height = size + 'px';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      el.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+    }
+
+    // Bind pointer spotlight + ripple to desktop items & header CTAs
+    const interactiveTargets = document.querySelectorAll(
+      '.site-header .logo, .desktop-link, .desktop-dropdown-btn, .dropdown-item, .header-book-btn, .header-call-btn, .mobile-link, .mobile-accordion-btn, .mobile-sublink, .mobile-book-cta'
+    );
+    interactiveTargets.forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+      el.addEventListener('click', (e) => {
+        triggerRipple(el, e);
+      });
+    });
+
+    if (desktopNav) {
+      const glidePill = document.createElement('span');
+      glidePill.className = 'nav-glide-pill';
+      glidePill.setAttribute('aria-hidden', 'true');
+      desktopNav.prepend(glidePill);
+      desktopNav.classList.add('has-glide');
+
+      const navTriggers = Array.from(
+        desktopNav.querySelectorAll('.desktop-link, .desktop-dropdown-btn')
+      );
+      let isHoveringNav = false;
+
+      function moveGlideTo(targetEl) {
+        if (!targetEl || window.innerWidth < 1024) {
+          glidePill.classList.remove('is-visible');
+          return;
+        }
+        const navRect = desktopNav.getBoundingClientRect();
+        const itemRect = targetEl.getBoundingClientRect();
+        if (itemRect.width === 0) return;
+
+        glidePill.style.width = itemRect.width + 'px';
+        glidePill.style.transform =
+          'translate3d(' + (itemRect.left - navRect.left) + 'px, -50%, 0)';
+        glidePill.classList.add('is-visible');
+      }
+
+      function getCurrentActiveTrigger() {
+        return desktopNav.querySelector('.desktop-link.active, .desktop-dropdown-btn.active');
+      }
+
+      syncActiveGlide = function () {
+        const activeTrigger = getCurrentActiveTrigger();
+        if (activeTrigger) {
+          moveGlideTo(activeTrigger);
+        } else {
+          glidePill.classList.remove('is-visible');
+        }
+      };
+
+      navTriggers.forEach((trigger) => {
+        trigger.addEventListener('mouseenter', () => {
+          isHoveringNav = true;
+          moveGlideTo(trigger);
+        });
+        trigger.addEventListener('focus', () => moveGlideTo(trigger));
+        trigger.addEventListener('pointerdown', () => glidePill.classList.add('is-pressing'));
+        trigger.addEventListener('pointerup', () => glidePill.classList.remove('is-pressing'));
+        trigger.addEventListener('pointercancel', () => glidePill.classList.remove('is-pressing'));
+      });
+
+      desktopNav.addEventListener('mouseleave', () => {
+        isHoveringNav = false;
+        glidePill.classList.remove('is-pressing');
+        syncActiveGlide();
+      });
+
+      // Set active nav state for section hash links on click + IntersectionObserver scroll-spy
+      const sectionTargets = [];
+      navTriggers.forEach((trigger) => {
+        const href = trigger.getAttribute('href');
+        if (href && href.startsWith('#') && href.length > 1) {
+          const sec = document.getElementById(href.slice(1));
+          if (sec) sectionTargets.push({ el: sec, trigger: trigger });
+        }
+      });
+
+      // Also map dropdown submenu section hashes (#expertise, #areas) to parent dropdown buttons
+      dropdownContainers.forEach((container) => {
+        const btn = container.querySelector('.desktop-dropdown-btn');
+        const firstHashLink = container.querySelector('.dropdown-item[href^="#"]');
+        if (btn && firstHashLink) {
+          const id = firstHashLink.getAttribute('href').slice(1);
+          const sec = document.getElementById(id);
+          if (sec) sectionTargets.push({ el: sec, trigger: btn });
+        }
+      });
+
+      function setActiveTrigger(targetTrigger, forceGlide) {
+        navTriggers.forEach((t) => t.classList.remove('active'));
+        if (targetTrigger) {
+          targetTrigger.classList.add('active');
+          if (!isHoveringNav || forceGlide) {
+            moveGlideTo(targetTrigger);
+          }
+        }
+      }
+
+      // Update immediately when clicking in-page nav or dropdown links
+      desktopNav.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', () => {
+          const parentDropdown = anchor.closest('.nav-dropdown-item');
+          const ownerTrigger = parentDropdown
+            ? parentDropdown.querySelector('.desktop-dropdown-btn')
+            : anchor;
+          setActiveTrigger(ownerTrigger, true);
+        });
+      });
+
+      if (sectionTargets.length > 0 && 'IntersectionObserver' in window) {
+        // Default Home active at top of index page if nothing else is marked active
+        if (!getCurrentActiveTrigger()) {
+          setActiveTrigger(sectionTargets[0].trigger);
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top));
+            if (visible.length > 0) {
+              const match = sectionTargets.find((s) => s.el === visible[0].target);
+              if (match) setActiveTrigger(match.trigger);
+            }
+          },
+          { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+        );
+
+        sectionTargets.forEach((s) => observer.observe(s.el));
+      }
+
+      // Sync once after fonts finish loading so width is pixel-accurate
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => syncActiveGlide());
+      } else {
+        setTimeout(syncActiveGlide, 60);
+      }
+    }
   }
 
   if (document.readyState === 'loading') {
