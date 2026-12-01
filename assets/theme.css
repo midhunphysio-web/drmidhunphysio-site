@@ -18,6 +18,8 @@
   --teal-100: #e9f1f7;
   --teal-50:  #f4f7f9;
   --powder-blue: #a8bcd1;
+  --navy-cta: #173a5e;
+  --navy-cta-hover: #0f2b47;
 
   /* Warm Terracotta Coral Accent (from scraped vibrantHex #d06c67; deepened button fill for WCAG AA) */
   --coral:       #b04440;
@@ -49,6 +51,7 @@
   --star:        #b45309;
 
   /* Typography */
+  --font-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-sans:    'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
 
@@ -266,6 +269,34 @@ section {
 
 .btn-whatsapp:hover {
   background: var(--whatsapp-hover);
+}
+
+/* Editorial Rectangular Navy CTAs (from scraped layout) */
+.btn-navy {
+  background: var(--navy-cta);
+  color: var(--on-accent);
+  border-radius: 2px;
+  border-color: var(--navy-cta);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.btn-navy:hover {
+  background: var(--navy-cta-hover);
+  border-color: var(--navy-cta-hover);
+}
+
+.btn-navy-outline {
+  background: var(--bg);
+  color: var(--navy-cta);
+  border-radius: 2px;
+  border: 1.5px solid var(--navy-cta);
+}
+
+.btn-navy-outline:hover {
+  background: var(--teal-50);
+  color: var(--teal-950);
 }
 
 /* Inline Icon Alignment */
