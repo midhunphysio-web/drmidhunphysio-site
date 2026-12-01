@@ -47,7 +47,7 @@
   "@context": "https://schema.org",
   "@type": ["Physician", "MedicalBusiness"],
   "name": "Dr. Midhun Valiya Parambil",
-  "image": "https://drmidhunphysio.in/assets/midhun-profile.jpg",
+  "image": "https://drmidhunphysio.in/assets/dr-midhun-physiotherapist-bangalore.jpg",
   "medicalSpecialty": "PhysicalTherapy",
   "description": "Licensed Doctor of Physical Therapy based in Bangalore, specializing in orthopaedic physiotherapy, manual therapy, sports rehabilitation, McKenzie MDT and Mulligan Mobilization. In-person consultations in Bangalore; online video consultations available worldwide.",
   "telephone": "+91-9901370168",
@@ -196,44 +196,157 @@
 <link rel="stylesheet" href="assets/nav.css">
 
 <style>
-  /* ===== Editorial Frame (1320px widescreen layout aligned with header) ===== */
+  /* ===== Google Stitch Clinical-Editorial Architectural Grid (1320px) ===== */
   .editorial-container {
     max-width: 1320px;
     margin: 0 auto;
     padding: 0 32px;
   }
 
+  .stitch-kicker {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-700);
+    margin-bottom: 10px;
+  }
+
   .editorial-upper-title {
     font-family: var(--font-sans);
     font-size: clamp(1.32rem, 2.2vw, 1.56rem);
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--teal-950);
-    line-height: 1.28;
+    line-height: 1.25;
     margin-bottom: 12px;
   }
 
-  /* ===== Hero: Composite Banner + Centered Editorial Intro + 3-Col Modes ===== */
+  /* ===== Hero: Asymmetric Stitch Bento (Authority Panel + Visual Stage + 4-Cell Bar) ===== */
   .hero {
     position: relative;
     background: var(--bg);
     color: var(--ink);
-    padding: 28px 0 64px;
+    padding: 32px 0 56px;
     border-bottom: 1px solid var(--hairline);
   }
 
-  .hero-banner-stage {
-    position: relative;
+  .hero-bento-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .hero-authority-panel {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-top: 3px solid var(--navy-cta);
+    border-radius: 2px;
+    padding: 40px 40px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hero h1 {
+    font-family: var(--font-editorial);
+    font-size: clamp(2.25rem, 3.6vw, 3.1rem);
+    font-weight: 600;
+    color: var(--teal-950);
+    line-height: 1.12;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero .role {
+    font-family: var(--font-editorial);
+    font-size: clamp(1.16rem, 1.8vw, 1.36rem);
+    font-weight: 600;
+    color: var(--coral);
+    margin-bottom: 18px;
+  }
+
+  .hero p.lead {
+    font-size: 1.03rem;
+    color: var(--slate);
+    max-width: 62ch;
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+
+  .hero-credentials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 28px;
+    list-style: none;
+  }
+
+  .hero-cred-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface-alt);
+    border: 1px solid var(--hairline);
+    padding: 6px 12px;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--teal-900);
+  }
+
+  .hero-cred-item svg {
+    width: 15px;
+    height: 15px;
+    color: var(--teal-700);
+    flex-shrink: 0;
+  }
+
+  .hero-cta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .hero-main-cta {
     width: 100%;
-    min-height: 480px;
+    min-height: 54px;
+    font-size: 1.12rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    border-radius: 2px;
+    min-height: 44px;
+    padding: 9px 16px;
+    width: 100%;
+  }
+
+  /* Right Visual Stage */
+  .hero-visual-stage {
+    position: relative;
     border: 1px solid var(--hairline);
     border-radius: 2px;
     overflow: hidden;
     background: var(--teal-50);
+    min-height: 460px;
     display: flex;
-    align-items: center;
-    padding: 40px 44px;
+    flex-direction: column;
+    justify-content: flex-end;
   }
 
   .hero-video-wrap {
@@ -252,30 +365,27 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.22;
+    opacity: 0.16;
   }
 
   .hero-banner-photo {
     position: absolute;
-    top: 0;
-    right: 0;
-    width: 68%;
+    inset: 0;
+    width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 16%;
+    object-position: center 15%;
     z-index: 2;
   }
 
-  .hero-banner-scrim {
+  .hero-stage-scrim {
     position: absolute;
     inset: 0;
     z-index: 3;
     background: linear-gradient(
-      90deg,
-      rgba(250, 250, 250, 0.96) 0%,
-      rgba(250, 250, 250, 0.88) 34%,
-      rgba(250, 250, 250, 0.25) 54%,
-      rgba(250, 250, 250, 0.0) 70%
+      180deg,
+      rgba(27, 42, 58, 0.02) 45%,
+      rgba(27, 42, 58, 0.32) 100%
     );
     pointer-events: none;
   }
@@ -286,78 +396,61 @@
     }
   }
 
-  .hero-identity-card {
+  .hero-identity-bar {
     position: relative;
     z-index: 4;
-    width: 100%;
-    max-width: 440px;
-    background: rgba(250, 250, 250, 0.94);
+    background: rgba(250, 250, 250, 0.95);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid var(--hairline);
-    border-radius: 2px;
-    padding: 36px 34px;
-    box-shadow: var(--shadow-md);
-    text-align: center;
+    border-top: 1px solid var(--hairline);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-id-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
   .hero-crest {
-    width: 54px;
-    height: 54px;
-    margin: 0 auto 14px;
-    border-radius: 10px;
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
     background: linear-gradient(135deg, var(--navy-cta), var(--teal-700));
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
   }
 
   .hero-brand-name {
     font-family: var(--font-editorial);
-    font-size: 1.48rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--navy-cta);
     line-height: 1.2;
   }
 
-  .hero-brand-divider {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 10px 0 14px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--slate);
-  }
-
-  .hero-brand-divider::before,
-  .hero-brand-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--hairline-strong);
-  }
-
   .hero-location-tag {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 7px;
-    font-size: 0.85rem;
+    gap: 6px;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--teal-700);
-    margin-bottom: 10px;
+    margin-top: 2px;
   }
 
   .hero-caption-bar {
-    padding-top: 10px;
-    border-top: 1px solid var(--hairline);
-    font-size: 0.84rem;
+    text-align: right;
+    font-size: 0.82rem;
     color: var(--slate);
   }
 
@@ -367,151 +460,69 @@
     font-weight: 700;
   }
 
-  /* Centered Editorial Intro Below Composite Banner */
-  .hero-editorial-intro {
-    text-align: center;
-    padding-top: 32px;
-  }
-
-  .hero h1 {
-    font-family: var(--font-editorial);
-    font-size: clamp(2.1rem, 3.8vw, 2.75rem);
-    font-weight: 600;
-    color: var(--teal-950);
-    line-height: 1.15;
-    margin-bottom: 8px;
-    letter-spacing: -0.005em;
-  }
-
-  .hero .role {
-    font-family: var(--font-editorial);
-    font-size: clamp(1.15rem, 1.9vw, 1.32rem);
-    font-weight: 600;
-    color: var(--teal-900);
-    margin-bottom: 14px;
-  }
-
-  .hero p.lead {
-    font-size: 1.05rem;
-    color: var(--slate);
-    max-width: 78ch;
-    margin: 0 auto 22px;
-    line-height: 1.7;
-  }
-
-  .hero-credentials {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin: 0 auto 28px;
-    list-style: none;
-  }
-
-  .hero-cred-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    padding: 6px 12px;
-    border-radius: 2px;
-    font-size: 0.83rem;
-    font-weight: 600;
-    color: var(--teal-900);
-  }
-
-  .hero-cred-item svg {
-    width: 15px;
-    height: 15px;
-    color: var(--teal-700);
-    flex-shrink: 0;
-  }
-
-  .hero-cta-block {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 40px;
-  }
-
-  .hero-main-cta {
-    width: 100%;
-    max-width: 485px;
-    min-height: 60px;
-    font-size: 1.25rem;
-    font-family: var(--font-sans);
-    font-weight: 500;
-    letter-spacing: 0.01em;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .hero-actions .btn {
-    border-radius: 2px;
-    min-height: 44px;
-    padding: 9px 18px;
-  }
-
-  /* 3-Column Care Modes Strip + Rating Line */
+  /* 4-Cell Clinical Telemetry Bar Below Hero */
   .hero-modes-grid {
+    margin-top: 24px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    padding-top: 28px;
-    border-top: 1px solid var(--hairline);
-    text-align: center;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    background: var(--surface);
+  }
+
+  .hero-mode-item {
+    padding: 20px 22px;
+    border-right: 1px solid var(--hairline);
+    text-align: left;
+  }
+
+  .hero-mode-item:last-child {
+    border-right: none;
+  }
+
+  .hero-mode-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-700);
+    margin-bottom: 6px;
   }
 
   .hero-mode-item h2 {
     font-family: var(--font-sans);
-    font-size: 1.06rem;
+    font-size: 1.02rem;
     font-weight: 700;
     color: var(--teal-950);
     margin-bottom: 4px;
   }
 
   .hero-mode-item p {
-    font-size: 0.94rem;
+    font-size: 0.9rem;
     color: var(--slate);
-    line-height: 1.5;
-  }
-
-  .hero-rating-line {
-    margin-top: 26px;
-    text-align: center;
+    line-height: 1.45;
   }
 
   .hero-rating-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 1rem;
-    font-weight: 600;
+    gap: 7px;
+    font-size: 0.98rem;
+    font-weight: 700;
     color: var(--teal-950);
-    padding: 6px 14px;
-    border-radius: 2px;
-    transition: background-color 0.16s ease;
-  }
-
-  .hero-rating-link:hover {
-    background: var(--teal-50);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .hero-rating-stars {
     color: var(--star);
-    letter-spacing: 2px;
+    letter-spacing: 1px;
   }
 
-  /* ===== Band 2: Clinical Assessment Steps (Split Sticky-Title + Vertical Steps) ===== */
+  /* ===== Band 2: Clinical Process (Sticky Left + 2x2 Architectural Grid) ===== */
   .clinical {
-    background: var(--bg);
+    background: var(--surface-alt);
     border-bottom: 1px solid var(--hairline);
   }
 
@@ -527,63 +538,64 @@
     top: 104px;
   }
 
-  .clinical-steps-list {
-    display: flex;
-    flex-direction: column;
+  .clinical-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    background: var(--surface);
   }
 
   .clinical-item {
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    padding: 28px 0;
+    padding: 30px 28px;
+    border-right: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
-  .clinical-item:first-child {
-    padding-top: 0;
+  .clinical-item:nth-child(2n) {
+    border-right: none;
   }
 
-  .clinical-item:last-child {
+  .clinical-item:nth-last-child(-n+2) {
     border-bottom: none;
-    padding-bottom: 0;
   }
 
   .clinical-step {
-    font-family: var(--font-sans);
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-family: var(--font-editorial);
+    font-size: 2rem;
+    font-weight: 600;
     color: var(--navy-cta);
-    flex-shrink: 0;
-    line-height: 1.3;
-    min-width: 38px;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
   }
 
   .clinical-item h3 {
     font-family: var(--font-sans);
-    font-size: 1.28rem;
-    font-weight: 600;
+    font-size: 1.16rem;
+    font-weight: 700;
     color: var(--teal-950);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     line-height: 1.3;
   }
 
   .clinical-item p {
     color: var(--slate);
-    font-size: 1rem;
+    font-size: 0.96rem;
     line-height: 1.65;
   }
 
-  /* ===== Band 3: Portrait + About & Credentials Ledger ===== */
+  /* ===== Band 3: Bio & Credentials (Landscape Clinical Photo Left + Prose & Ledger Right) ===== */
   .about {
-    background: var(--surface-alt);
+    background: var(--bg);
     border-bottom: 1px solid var(--hairline);
   }
 
   .about-editorial-grid {
     display: grid;
-    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
     gap: 64px;
     align-items: start;
   }
@@ -595,32 +607,51 @@
 
   .about-portrait-frame {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 2;
     border-radius: 2px;
     overflow: hidden;
     background: var(--teal-100);
     border: 1px solid var(--hairline);
-    box-shadow: var(--shadow-md);
   }
 
   .about-portrait-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center 15%;
   }
 
-  .about-portrait-caption {
-    margin-top: 12px;
-    font-size: 0.85rem;
+  .about-portrait-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-top: none;
+    padding: 18px 20px;
+  }
+
+  .about-portrait-card strong {
+    display: block;
+    color: var(--teal-950);
+    font-size: 0.98rem;
+    margin-bottom: 3px;
+  }
+
+  .about-portrait-card span {
+    display: block;
+    font-size: 0.86rem;
     color: var(--slate);
     line-height: 1.45;
   }
 
-  .about-portrait-caption strong {
-    display: block;
-    color: var(--teal-950);
-    font-size: 0.92rem;
+  .about-cta-stack {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .about-cta-stack .btn {
+    width: 100%;
+    min-height: 46px;
+    font-size: 0.98rem;
   }
 
   .about-prose p {
@@ -643,9 +674,9 @@
   }
 
   .qual-ledger-title {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--teal-900);
     margin-bottom: 14px;
@@ -655,15 +686,25 @@
     list-style: none;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 24px;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
   }
 
   .qual-row {
     display: flex;
     gap: 12px;
     align-items: flex-start;
-    padding: 10px 0;
+    padding: 14px 16px;
+    border-right: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
+  }
+
+  .qual-row:nth-child(2n) {
+    border-right: none;
+  }
+
+  .qual-row:nth-last-child(-n+2) {
+    border-bottom: none;
   }
 
   .qual-icon-wrap {
@@ -671,7 +712,7 @@
     height: 30px;
     border-radius: 2px;
     flex-shrink: 0;
-    background: var(--surface);
+    background: var(--surface-alt);
     border: 1px solid var(--hairline);
     color: var(--navy-cta);
     display: flex;
@@ -687,7 +728,7 @@
 
   .qual-text strong {
     display: block;
-    font-size: 0.91rem;
+    font-size: 0.9rem;
     font-weight: 700;
     color: var(--teal-950);
     line-height: 1.35;
@@ -695,40 +736,28 @@
 
   .qual-text span {
     display: block;
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     color: var(--slate);
     margin-top: 2px;
   }
 
-  .about-cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 30px;
-  }
-
-  .about-cta-row .btn {
-    min-width: 228px;
-    min-height: 46px;
-    font-size: 1.02rem;
-  }
-
   /* ===== Band 4: Featured Clinical Guide Spotlight ===== */
   .spotlight {
-    background: var(--bg);
-    padding: 64px 0;
+    background: var(--surface-alt);
+    padding: 56px 0;
     border-bottom: 1px solid var(--hairline);
   }
 
   .spotlight-grid {
     display: grid;
-    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-    gap: 48px;
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    gap: 44px;
     align-items: center;
     background: var(--surface);
     border: 1px solid var(--hairline);
+    border-left: 3px solid var(--teal-700);
     border-radius: 2px;
-    padding: 36px;
+    padding: 32px;
   }
 
   .spotlight-thumb {
@@ -747,9 +776,9 @@
   }
 
   .spotlight-body h2 {
-    font-family: var(--font-sans);
-    font-size: 1.38rem;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
     color: var(--teal-950);
     margin-bottom: 10px;
   }
@@ -766,13 +795,13 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
   }
 
   .spotlight-actions .btn-navy {
-    min-width: 260px;
+    min-width: 240px;
     min-height: 46px;
-    font-size: 1.02rem;
+    font-size: 1rem;
   }
 
   .spotlight-secondary-link {
@@ -785,7 +814,7 @@
 
   /* ===== Band 5: Expertise Matrix ===== */
   .expertise {
-    background: var(--surface-alt);
+    background: var(--bg);
     border-bottom: 1px solid var(--hairline);
   }
 
@@ -800,7 +829,7 @@
   }
 
   .exp-cell {
-    padding: 26px 24px;
+    padding: 28px 26px;
     border-right: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
     display: flex;
@@ -831,7 +860,7 @@
   .exp-cell .exp-code {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.32rem;
+    font-size: 1.38rem;
     color: var(--teal-950);
     line-height: 1.25;
   }
@@ -842,9 +871,9 @@
     font-weight: 500;
   }
 
-  /* ===== Band 6: Treatment Areas (Split Sticky Intro + Indexed List) ===== */
+  /* ===== Band 6: Treatment Areas (Sticky Intro + 2-Col Hairline Grid, Zero Orphan) ===== */
   .areas {
-    background: var(--bg);
+    background: var(--surface-alt);
     border-bottom: 1px solid var(--hairline);
   }
 
@@ -884,32 +913,39 @@
   }
 
   .area-index-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    background: var(--surface);
   }
 
   .area-row {
     display: flex;
-    gap: 18px;
+    gap: 16px;
     align-items: flex-start;
-    padding: 22px 0;
+    padding: 24px 24px;
+    border-right: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
   }
 
-  .area-row:first-child {
-    padding-top: 4px;
+  .area-row:nth-child(2n) {
+    border-right: none;
   }
 
   .area-row:last-child {
+    grid-column: 1 / -1;
+    border-right: none;
     border-bottom: none;
+    background: var(--teal-50);
   }
 
   .area-icon {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 2px;
     flex-shrink: 0;
-    background: var(--surface);
+    background: var(--surface-alt);
     border: 1px solid var(--hairline);
     color: var(--navy-cta);
     display: flex;
@@ -918,27 +954,31 @@
     margin-top: 2px;
   }
 
+  .area-row:last-child .area-icon {
+    background: var(--surface);
+  }
+
   .area-icon svg {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
   }
 
   .area-row h3 {
-    font-size: 1.12rem;
+    font-size: 1.08rem;
     font-weight: 700;
     color: var(--teal-950);
     margin-bottom: 5px;
   }
 
   .area-row p {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     color: var(--slate);
-    line-height: 1.65;
+    line-height: 1.62;
   }
 
-  /* ===== Band 7: Approach (Split Editorial Rhythm) ===== */
+  /* ===== Band 7: Approach (Split Architectural Ledger) ===== */
   .approach {
-    background: var(--surface-alt);
+    background: var(--bg);
     border-bottom: 1px solid var(--hairline);
   }
 
@@ -957,18 +997,17 @@
   .approach-list {
     display: flex;
     flex-direction: column;
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    background: var(--surface);
   }
 
   .approach-row {
     display: flex;
     gap: 18px;
     align-items: flex-start;
-    padding: 22px 0;
+    padding: 22px 26px;
     border-bottom: 1px solid var(--hairline);
-  }
-
-  .approach-row:first-child {
-    padding-top: 4px;
   }
 
   .approach-row:last-child {
@@ -976,11 +1015,11 @@
   }
 
   .approach-icon {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 2px;
     flex-shrink: 0;
-    background: var(--surface);
+    background: var(--surface-alt);
     border: 1px solid var(--hairline);
     color: var(--navy-cta);
     display: flex;
@@ -990,90 +1029,89 @@
   }
 
   .approach-icon svg {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
   }
 
   .approach-row h3 {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     font-weight: 700;
     color: var(--teal-950);
     margin-bottom: 4px;
   }
 
   .approach-row p {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     color: var(--slate);
     line-height: 1.65;
   }
 
-  /* ===== Band 8: Reviews (3-Column Centered Minimal Strip matching scraped layout) ===== */
+  /* ===== Band 8: Reviews (3-Column Bordered Editorial Testimonial Cards) ===== */
   .reviews {
-    background: var(--bg);
+    background: var(--surface-alt);
     border-bottom: 1px solid var(--hairline);
   }
 
   .reviews-header {
-    text-align: center;
-    max-width: 620px;
-    margin: 0 auto 44px;
-  }
-
-  .reviews-header .section-title::after {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .reviews-header .section-sub {
-    margin: 0 auto;
+    margin-bottom: 36px;
   }
 
   .reviews-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 36px;
-    align-items: start;
+    gap: 24px;
+    align-items: stretch;
   }
 
   .review-item {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 0 18px;
-    border-right: 1px solid var(--hairline);
-  }
-
-  .review-item:last-child {
-    border-right: none;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 32px 28px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
   }
 
   .review-badge-icon {
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: var(--teal-700);
-    margin-bottom: 18px;
+    margin-bottom: 14px;
+  }
+
+  .review-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.02rem;
+    line-height: 1.72;
+    color: var(--ink);
+  }
+
+  .review-footer {
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
   }
 
   .review-name {
     font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 1.25rem;
+    font-weight: 700;
+    font-size: 1.05rem;
     color: var(--teal-950);
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
 
   .review-stars-line {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     font-weight: 600;
-    color: var(--teal-900);
-    margin-bottom: 14px;
+    color: var(--slate);
   }
 
   .review-stars-glyphs {
@@ -1081,22 +1119,13 @@
     letter-spacing: 1px;
   }
 
-  .review-text {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.02rem;
-    line-height: 1.7;
-    color: var(--slate);
-  }
-
   .reviews-more-wrap {
-    margin-top: 34px;
-    text-align: center;
+    margin-top: 28px;
   }
 
   .reviews-more-link {
-    font-size: 0.98rem;
-    font-weight: 600;
+    font-size: 0.96rem;
+    font-weight: 700;
     color: var(--navy-cta);
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -1104,7 +1133,7 @@
 
   /* ===== Band 9: Practice Locations ===== */
   .locations {
-    background: var(--surface-alt);
+    background: var(--bg);
     border-bottom: 1px solid var(--hairline);
   }
 
@@ -1119,7 +1148,7 @@
     background: var(--surface);
     border: 1px solid var(--hairline);
     border-radius: 2px;
-    padding: 28px;
+    padding: 30px 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1128,7 +1157,7 @@
 
   .loc-card h3 {
     font-family: var(--font-display);
-    font-size: 1.42rem;
+    font-size: 1.44rem;
     color: var(--teal-950);
     margin-bottom: 6px;
   }
@@ -1201,7 +1230,7 @@
 
   /* ===== Band 10: FAQ ===== */
   .faq {
-    background: var(--bg);
+    background: var(--surface-alt);
     border-bottom: 1px solid var(--hairline);
   }
 
@@ -1221,7 +1250,9 @@
     margin-top: 0;
     display: flex;
     flex-direction: column;
-    border-top: 1px solid var(--hairline);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
     max-width: none;
   }
 
@@ -1229,8 +1260,12 @@
     border-bottom: 1px solid var(--hairline);
   }
 
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
   .faq-item summary {
-    padding: 20px 4px;
+    padding: 20px 24px;
     cursor: pointer;
     list-style: none;
     display: flex;
@@ -1254,7 +1289,6 @@
     font-weight: 500;
     color: var(--navy-cta);
     flex-shrink: 0;
-    transition: transform 0.18s ease;
   }
 
   .faq-item[open] summary::after {
@@ -1262,44 +1296,48 @@
   }
 
   .faq-item p {
-    padding: 0 4px 20px;
+    padding: 0 24px 20px;
     font-size: 0.96rem;
     color: var(--slate);
     line-height: 1.72;
     max-width: 76ch;
   }
 
-  /* ===== Band 11: Contact (Bottom 2-Column Split matching scraped layout) ===== */
+  /* ===== Band 11: Contact ===== */
   .contact {
-    background: var(--surface-alt);
+    background: var(--bg);
   }
 
   .contact-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    gap: 48px;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 56px;
     align-items: start;
   }
 
   .contact-cards {
     margin-top: 24px;
     display: grid;
-    gap: 10px;
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    background: var(--surface);
   }
 
   .contact-card {
     display: flex;
     align-items: center;
     gap: 16px;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 2px;
-    padding: 15px 18px;
-    transition: border-color 0.16s ease;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--hairline);
+    transition: background-color 0.16s ease;
+  }
+
+  .contact-card:last-child {
+    border-bottom: none;
   }
 
   .contact-card:hover {
-    border-color: var(--navy-cta);
+    background: var(--teal-50);
   }
 
   .contact-icon {
@@ -1307,7 +1345,7 @@
     height: 40px;
     border-radius: 2px;
     flex-shrink: 0;
-    background: var(--teal-50);
+    background: var(--surface-alt);
     color: var(--navy-cta);
     display: flex;
     align-items: center;
@@ -1337,14 +1375,14 @@
     background: var(--surface);
     color: var(--ink);
     border: 1px solid var(--hairline-strong);
+    border-top: 3px solid var(--navy-cta);
     border-radius: 2px;
-    padding: 36px 30px;
-    box-shadow: var(--shadow-sm);
+    padding: 36px 32px;
   }
 
   .contact-cta-box h3 {
     font-family: var(--font-display);
-    font-size: 1.65rem;
+    font-size: 1.68rem;
     color: var(--teal-950);
     margin-bottom: 10px;
   }
@@ -1384,26 +1422,8 @@
   }
 
   /* ===== Responsive ===== */
-  @media (max-width: 980px) {
-    .hero-banner-stage {
-      min-height: auto;
-      padding: 24px;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .hero-banner-photo {
-      position: relative;
-      width: 100%;
-      height: 300px;
-      order: -1;
-      border-radius: 2px;
-    }
-    .hero-banner-scrim {
-      display: none;
-    }
-    .hero-identity-card {
-      max-width: 100%;
-    }
+  @media (max-width: 1024px) {
+    .hero-bento-grid,
     .clinical-split,
     .about-editorial-grid,
     .spotlight-grid,
@@ -1414,15 +1434,24 @@
       grid-template-columns: 1fr;
       gap: 32px;
     }
+    .hero-visual-stage {
+      min-height: 360px;
+    }
+    .hero-modes-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero-mode-item:nth-child(2n) {
+      border-right: none;
+    }
+    .hero-mode-item:nth-child(-n+2) {
+      border-bottom: 1px solid var(--hairline);
+    }
     .clinical-intro,
     .about-portrait-col,
     .areas-intro,
     .approach-intro,
     .faq-intro {
       position: static;
-    }
-    .about-portrait-frame {
-      max-width: 280px;
     }
     .exp-matrix {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1441,16 +1470,7 @@
     }
     .reviews-grid {
       grid-template-columns: 1fr;
-      gap: 28px;
-    }
-    .review-item {
-      border-right: none;
-      border-bottom: 1px solid var(--hairline);
-      padding: 0 0 28px;
-    }
-    .review-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+      gap: 20px;
     }
   }
 
@@ -1462,28 +1482,50 @@
       padding: 56px 0;
     }
     .hero {
-      padding: 18px 0 48px;
+      padding: 18px 0 44px;
     }
+    .hero-authority-panel {
+      padding: 26px 22px;
+    }
+    .hero-actions,
     .hero-modes-grid,
+    .clinical-grid,
     .qual-list,
     .exp-matrix,
+    .area-index-list,
     .loc-grid {
       grid-template-columns: 1fr;
     }
-    .exp-cell {
+    .hero-mode-item,
+    .clinical-item,
+    .qual-row,
+    .exp-cell,
+    .area-row {
       border-right: none !important;
       border-bottom: 1px solid var(--hairline) !important;
     }
-    .exp-cell:last-child {
+    .hero-mode-item:last-child,
+    .clinical-item:last-child,
+    .qual-row:last-child,
+    .exp-cell:last-child,
+    .area-row:last-child {
       border-bottom: none !important;
+    }
+    .hero-caption-bar {
+      text-align: left;
     }
     .spotlight-grid {
       padding: 22px;
     }
-    .about-cta-row .btn,
     .spotlight-actions .btn-navy {
       width: 100%;
       min-width: 0;
+    }
+    .faq-item summary {
+      padding: 18px 18px;
+    }
+    .faq-item p {
+      padding: 0 18px 18px;
     }
     .contact-cta-box {
       padding: 28px 20px;
@@ -1673,113 +1715,128 @@
 </header>
 
 <main id="main-content">
-  <!-- ===== HERO (Scraped Composite Banner + Centered Editorial Intro + 3-Col Strip) ===== -->
+  <!-- ===== HERO (Google Stitch Asymmetric Clinical Bento) ===== -->
   <section class="hero" id="top">
     <div class="editorial-container">
-      <div class="hero-banner-stage">
-        <div class="hero-video-wrap" aria-hidden="true">
-          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/dr-midhun-physiotherapist-bangalore.jpg">
-            <source src="assets/hero-bg.mp4" type="video/mp4">
-          </video>
-        </div>
-        <img class="hero-banner-photo" src="assets/dr-midhun-physiotherapist-bangalore.jpg" alt="Dr. Midhun Valiya Parambil, Doctor of Physical Therapy in Bangalore, writing clinical assessment notes" width="2048" height="1366" fetchpriority="high">
-        <div class="hero-banner-scrim" aria-hidden="true"></div>
+      <div class="hero-bento-grid">
+        <div class="hero-authority-panel">
+          <div>
+            <span class="stitch-kicker">Orthopaedic &amp; Sports Physiotherapy</span>
+            <h1>Dr. Midhun Valiya Parambil (PT)</h1>
+            <p class="role">Doctor of Physical Therapy (DPT) &nbsp;&middot;&nbsp; Orthopaedic &amp; Sports Rehabilitation</p>
+            <p class="lead">Evidence-based, hands-on physiotherapy in Bengaluru for sports injuries, spinal and joint pain, and everyday movement problems, combining precise manual therapy with a holistic, whole-body approach to recovery.</p>
 
-        <div class="hero-identity-card">
-          <div class="hero-crest" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5.5 19 L12 12 L19.5 5.5" stroke="#fdfdfe" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 15.9 A 6 6 0 0 1 15.9 8.6" stroke="#fdfdfe" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.75"/><circle cx="12" cy="12" r="1.9" fill="#fb7185"/></svg>
+            <ul class="hero-credentials" aria-label="Clinical credentials">
+              <li class="hero-cred-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>DPT, University of Montana, USA</span>
+              </li>
+              <li class="hero-cred-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                <span>Certified MDT</span>
+              </li>
+              <li class="hero-cred-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></svg>
+                <span>Mulligan Trained</span>
+              </li>
+              <li class="hero-cred-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>MSc Yoga</span>
+              </li>
+              <li class="hero-cred-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                <span>Video Consults, Worldwide</span>
+              </li>
+            </ul>
           </div>
-          <div class="hero-brand-name">Dr. Midhun Valiya Parambil</div>
-          <div class="hero-brand-divider">Physiotherapy</div>
-          <div class="hero-location-tag">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Bengaluru &middot; In-Person &amp; Worldwide Video Consults</span>
-          </div>
-          <div class="hero-caption-bar">
-            <strong>Jayanagar &amp; JP Nagar</strong>
-            <span>Adventha &amp; GVG InVivo Hospitals</span>
-          </div>
-        </div>
-      </div>
 
-      <div class="hero-editorial-intro">
-        <h1>Dr. Midhun Valiya Parambil (PT)</h1>
-        <p class="role">Doctor of Physical Therapy (DPT) &nbsp;&middot;&nbsp; Orthopaedic &amp; Sports Rehabilitation</p>
-        <p class="lead">Evidence-based, hands-on physiotherapy in Bengaluru for sports injuries, spinal and joint pain, and everyday movement problems, combining precise manual therapy with a holistic, whole-body approach to recovery.</p>
-
-        <ul class="hero-credentials" aria-label="Clinical credentials">
-          <li class="hero-cred-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <span>DPT, University of Montana, USA</span>
-          </li>
-          <li class="hero-cred-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-            <span>Certified MDT</span>
-          </li>
-          <li class="hero-cred-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></svg>
-            <span>Mulligan Trained</span>
-          </li>
-          <li class="hero-cred-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            <span>MSc Yoga</span>
-          </li>
-          <li class="hero-cred-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-            <span>Video Consults, Worldwide</span>
-          </li>
-        </ul>
-
-        <div class="hero-cta-block">
-          <a href="tel:+919901370168" class="btn btn-navy hero-main-cta">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span>Call +91-9901370168</span>
-          </a>
-          <div class="hero-actions">
-            <a href="https://wa.me/919901370168" target="_blank" rel="noopener" class="btn btn-navy-outline">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              <span>WhatsApp</span>
+          <div class="hero-cta-block">
+            <a href="tel:+919901370168" class="btn btn-navy hero-main-cta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Call +91-9901370168</span>
             </a>
-            <a href="mailto:drmidhunphysio@gmail.com" class="btn btn-navy-outline">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <span>Email</span>
-            </a>
+            <div class="hero-actions">
+              <a href="https://wa.me/919901370168" target="_blank" rel="noopener" class="btn btn-navy-outline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>WhatsApp</span>
+              </a>
+              <a href="mailto:drmidhunphysio@gmail.com" class="btn btn-navy-outline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-stage">
+          <div class="hero-video-wrap" aria-hidden="true">
+            <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/dr-midhun-physiotherapist-bangalore.jpg">
+              <source src="assets/hero-bg.mp4" type="video/mp4">
+            </video>
+          </div>
+          <img class="hero-banner-photo" src="assets/dr-midhun-physiotherapist-bangalore.jpg" alt="Dr. Midhun Valiya Parambil, Doctor of Physical Therapy in Bangalore, writing clinical assessment notes" width="2048" height="1366" fetchpriority="high">
+          <div class="hero-stage-scrim" aria-hidden="true"></div>
+
+          <div class="hero-identity-bar">
+            <div class="hero-id-left">
+              <div class="hero-crest" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5.5 19 L12 12 L19.5 5.5" stroke="#fdfdfe" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 15.9 A 6 6 0 0 1 15.9 8.6" stroke="#fdfdfe" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.75"/><circle cx="12" cy="12" r="1.9" fill="#fb7185"/></svg>
+              </div>
+              <div>
+                <div class="hero-brand-name">Dr. Midhun Physiotherapy</div>
+                <div class="hero-location-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Bengaluru &middot; In-Person &amp; Worldwide Video Consults</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-caption-bar">
+              <strong>Jayanagar &amp; JP Nagar</strong>
+              <span>Adventha &amp; GVG InVivo Hospitals</span>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="hero-modes-grid">
         <div class="hero-mode-item">
+          <span class="hero-mode-label">In-Person Clinics</span>
           <h2>Bengaluru Hospitals</h2>
           <p>Adventha (Jayanagar) &amp; GVG InVivo (JP Nagar)</p>
         </div>
         <div class="hero-mode-item">
+          <span class="hero-mode-label">Methodology</span>
           <h2>Hands-On Diagnosis</h2>
           <p>McKenzie MDT, Mulligan &amp; Manual Therapy</p>
         </div>
         <div class="hero-mode-item">
+          <span class="hero-mode-label">Telehealth</span>
           <h2>Video Consults</h2>
           <p>Online physiotherapy worldwide</p>
         </div>
-      </div>
-
-      <div class="hero-rating-line">
-        <a href="#reviews" class="hero-rating-link">
-          <span class="hero-rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-          <span>5.0 on Google</span>
-        </a>
+        <div class="hero-mode-item">
+          <span class="hero-mode-label">Patient Reviews</span>
+          <h2>
+            <a href="#reviews" class="hero-rating-link">
+              <span class="hero-rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span>5.0 on Google</span>
+            </a>
+          </h2>
+          <p>Verified patient recovery outcomes</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== CLINICAL APPROACH (Split Sticky Title + Vertical Steps) ===== -->
+  <!-- ===== CLINICAL APPROACH (Sticky Intro + 2x2 Architectural Grid) ===== -->
   <section class="clinical" id="clinical-approach">
     <div class="editorial-container clinical-split">
       <div class="clinical-intro">
+        <span class="stitch-kicker">01 &middot; Clinical Process</span>
         <h2 class="editorial-upper-title">How Dr. Midhun Assesses, Treats, and Guides Patients</h2>
         <p class="section-sub">A clear path from detailed assessment to lasting self-management.</p>
       </div>
-      <div class="clinical-steps-list">
+      <div class="clinical-grid">
         <div class="clinical-item">
           <div class="clinical-step">01 /</div>
           <div>
@@ -1812,21 +1869,26 @@
     </div>
   </section>
 
-  <!-- ===== ABOUT (Portrait Left + Bio, Credentials & Dual Navy CTAs Right) ===== -->
+  <!-- ===== ABOUT (Landscape Clinical Photo Left + Bio & Credentials Ledger Right) ===== -->
   <section class="about" id="about">
     <div class="editorial-container about-editorial-grid">
       <div class="about-portrait-col">
         <div class="about-portrait-frame">
-          <img src="assets/midhun-profile.jpg" alt="Dr. Midhun Valiya Parambil, DPT, Physiotherapist in Bangalore" width="800" height="1000" loading="lazy">
+          <img src="assets/dr-midhun-physiotherapist-bangalore.jpg" alt="Dr. Midhun Valiya Parambil, DPT, Physiotherapist in Bangalore" width="2048" height="1366" loading="lazy">
         </div>
-        <div class="about-portrait-caption">
+        <div class="about-portrait-card">
           <strong>Dr. Midhun Valiya Parambil (PT)</strong>
           <span>DPT (USA) &middot; Cert. MDT &middot; Mulligan &middot; MSc Yoga</span>
+        </div>
+        <div class="about-cta-stack">
+          <a href="#contact" class="btn btn-navy">Book a Consultation</a>
+          <a href="#areas" class="btn btn-navy-outline">View Conditions Treated</a>
         </div>
       </div>
 
       <div>
         <div class="about-prose">
+          <span class="stitch-kicker">02 &middot; Clinical Bio &amp; Credentials</span>
           <h2 class="editorial-upper-title">Dedicated to Getting You Moving Again</h2>
           <p>Dr. Midhun Valiya Parambil is a licensed physiotherapist with a Doctor of Physical Therapy (DPT) from the University of Montana, USA. He is credentialed in Mechanical Diagnosis and Therapy (MDT) by the McKenzie Institute International and trained in Mulligan Mobilization, two of the most respected manual therapy systems worldwide for resolving spinal and joint pain. A Master of Science in Yoga adds a holistic dimension to his practice, addressing how the whole body moves and recovers, not just the site of injury.</p>
           <p>Every consultation begins with a precise, hands-on diagnosis, pinpointing the exact movement and pain pattern behind a patient’s symptoms rather than defaulting to a generic exercise sheet. That diagnosis drives an evidence-based treatment plan in orthopaedic physiotherapy, manual therapy, and sports rehabilitation, tailored to each patient’s specific condition and recovery goals.</p>
@@ -1886,16 +1948,11 @@
             </li>
           </ul>
         </div>
-
-        <div class="about-cta-row">
-          <a href="#contact" class="btn btn-navy">Book a Consultation</a>
-          <a href="#areas" class="btn btn-navy">View Conditions Treated</a>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== FEATURED CLINICAL GUIDE SPOTLIGHT (Matches Scraped Spotlight Row) ===== -->
+  <!-- ===== FEATURED CLINICAL GUIDE SPOTLIGHT ===== -->
   <section class="spotlight" aria-label="Featured Clinical Guide">
     <div class="editorial-container">
       <div class="spotlight-grid">
@@ -1903,6 +1960,7 @@
           <img src="assets/blog/hero-mri-degenerative-changes.jpg" alt="Lumbar spine MRI clinical guide illustration" width="800" height="600" loading="lazy">
         </div>
         <div class="spotlight-body">
+          <span class="stitch-kicker">Clinical Guide &middot; Spine MRI Evidence</span>
           <h2>Degenerative Changes on Your Spine MRI?</h2>
           <p>Understand why common MRI findings such as disc bulges and age-related degeneration frequently appear in pain-free adults, and how clinical correlation and McKenzie MDT assessment guide lasting recovery.</p>
           <div class="spotlight-actions">
@@ -1917,6 +1975,7 @@
   <!-- ===== EXPERTISE MATRIX ===== -->
   <section class="expertise" id="expertise">
     <div class="editorial-container">
+      <span class="stitch-kicker">03 &middot; Specialized Modalities</span>
       <h2 class="section-title">Specialized, Hands-On Techniques</h2>
       <p class="section-sub">Combining specialized therapy methods, clinical expertise, and movement science.</p>
       <div class="exp-matrix">
@@ -1954,10 +2013,11 @@
     </div>
   </section>
 
-  <!-- ===== TREATMENT AREAS ===== -->
+  <!-- ===== TREATMENT AREAS (Sticky Intro + 2-Col Hairline Grid, Zero Orphan) ===== -->
   <section class="areas" id="areas">
     <div class="editorial-container areas-layout">
       <div class="areas-intro">
+        <span class="stitch-kicker">04 &middot; Conditions Treated</span>
         <h2 class="section-title">Conditions We Treat</h2>
         <p class="section-sub">Targeted assessment and treatment plans for the following conditions, each addressed with a specific, evidence-based protocol rather than a one-size-fits-all routine.</p>
         <a href="#contact" class="areas-cta-link">
@@ -2044,6 +2104,7 @@
   <section class="approach" id="approach">
     <div class="editorial-container approach-split">
       <div class="approach-intro">
+        <span class="stitch-kicker">05 &middot; Care Philosophy</span>
         <h2 class="section-title">Why Patients Choose This Care</h2>
         <p class="section-sub">Care built on accurate mechanical diagnosis, active patient participation, and internationally validated clinical systems.</p>
       </div>
@@ -2102,49 +2163,62 @@
     </div>
   </section>
 
-  <!-- ===== REVIEWS (3-Column Centered Minimal Strip matching scraped layout) ===== -->
+  <!-- ===== REVIEWS (3-Column Bordered Editorial Testimonial Cards) ===== -->
   <section class="reviews" id="reviews">
-    <div class="container">
+    <div class="editorial-container">
       <div class="reviews-header">
+        <span class="stitch-kicker">06 &middot; Patient Outcomes</span>
         <h2 class="section-title">What Patients Say</h2>
         <p class="section-sub">Real reviews from Google, shared with the patients’ permission.</p>
       </div>
 
       <div class="reviews-grid">
         <article class="review-item">
-          <div class="review-badge-icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+          <div>
+            <div class="review-badge-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+            </div>
+            <p class="review-text">&ldquo;Thanks a lot Dr. Midhun, for your care and finding out root cause of my 5yr old pain of my legs, knees and lumbar spine issues. I’m so pleased with every session I got from you for my sciatica pain. My sciatica pain is reduced to almost nil, and now I can carry weights, especially a 20 litre water container, after treatment. I personally recommend him to all.&rdquo;</p>
           </div>
-          <div class="review-name">Murugan J</div>
-          <div class="review-stars-line" aria-label="5 out of 5 stars on Google">
-            <span class="review-stars-glyphs" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            <span>5.0 on Google</span>
+          <div class="review-footer">
+            <div class="review-name">Murugan J</div>
+            <div class="review-stars-line" aria-label="5 out of 5 stars on Google">
+              <span class="review-stars-glyphs" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span>5.0 on Google</span>
+            </div>
           </div>
-          <p class="review-text">&ldquo;Thanks a lot Dr. Midhun, for your care and finding out root cause of my 5yr old pain of my legs, knees and lumbar spine issues. I’m so pleased with every session I got from you for my sciatica pain. My sciatica pain is reduced to almost nil, and now I can carry weights, especially a 20 litre water container, after treatment. I personally recommend him to all.&rdquo;</p>
         </article>
 
         <article class="review-item">
-          <div class="review-badge-icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+          <div>
+            <div class="review-badge-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+            </div>
+            <p class="review-text">&ldquo;I had severe shoulder pain and consulted an orthopaedic doctor. After an X-ray and MRI, he said there was a problem with my shoulder and advised immediate keyhole surgery, warning that I might lose full use of my hand otherwise. Then I consulted Dr. Midhun, and after just 6 sessions of physiotherapy, my pain completely disappeared. I highly recommend him to anyone suffering from pain.&rdquo;</p>
           </div>
-          <div class="review-name">Smitha K.N.</div>
-          <div class="review-stars-line" aria-label="5 out of 5 stars on Google">
-            <span class="review-stars-glyphs" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            <span>5.0 on Google</span>
+          <div class="review-footer">
+            <div class="review-name">Smitha K.N.</div>
+            <div class="review-stars-line" aria-label="5 out of 5 stars on Google">
+              <span class="review-stars-glyphs" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span>5.0 on Google</span>
+            </div>
           </div>
-          <p class="review-text">&ldquo;I had severe shoulder pain and consulted an orthopaedic doctor. After an X-ray and MRI, he said there was a problem with my shoulder and advised immediate keyhole surgery, warning that I might lose full use of my hand otherwise. Then I consulted Dr. Midhun, and after just 6 sessions of physiotherapy, my pain completely disappeared. I highly recommend him to anyone suffering from pain.&rdquo;</p>
         </article>
 
         <article class="review-item">
-          <div class="review-badge-icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+          <div>
+            <div class="review-badge-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+            </div>
+            <p class="review-text">&ldquo;I run a photocopy shop and had been suffering from severe headaches for the past three years. I visited multiple hospitals and consulted a neurologist, but despite tests like an MRI, nothing helped. Then I came to Dr. Midhun for treatment. After addressing neck-related issues through targeted exercises and mobilization, my headaches completely disappeared, without any medication at all. I am now completely pain-free and sincerely thank Dr. Midhun for his expert care.&rdquo;</p>
           </div>
-          <div class="review-name">Lasya Shashank</div>
-          <div class="review-stars-line" aria-label="5 out of 5 stars on Google">
-            <span class="review-stars-glyphs" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            <span>5.0 on Google</span>
+          <div class="review-footer">
+            <div class="review-name">Lasya Shashank</div>
+            <div class="review-stars-line" aria-label="5 out of 5 stars on Google">
+              <span class="review-stars-glyphs" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span>5.0 on Google</span>
+            </div>
           </div>
-          <p class="review-text">&ldquo;I run a photocopy shop and had been suffering from severe headaches for the past three years. I visited multiple hospitals and consulted a neurologist, but despite tests like an MRI, nothing helped. Then I came to Dr. Midhun for treatment. After addressing neck-related issues through targeted exercises and mobilization, my headaches completely disappeared, without any medication at all. I am now completely pain-free and sincerely thank Dr. Midhun for his expert care.&rdquo;</p>
         </article>
       </div>
 
@@ -2157,6 +2231,7 @@
   <!-- ===== LOCATIONS ===== -->
   <section class="locations" id="locations">
     <div class="editorial-container">
+      <span class="stitch-kicker">07 &middot; Practice Locations</span>
       <h2 class="section-title">Currently Consulting At</h2>
       <p class="section-sub">In person, Dr. Midhun practices across two hospitals in Bengaluru. Outside Bangalore? Online video consultations are available for patients anywhere in the world.</p>
       <div class="loc-grid">
@@ -2202,6 +2277,7 @@
   <section class="faq" id="faq">
     <div class="editorial-container faq-split">
       <div class="faq-intro">
+        <span class="stitch-kicker">08 &middot; Patient Questions</span>
         <h2 class="section-title">Common Questions, Answered</h2>
         <p class="section-sub">Everything patients usually ask before their first physiotherapy session in Bangalore.</p>
       </div>
@@ -2250,6 +2326,7 @@
   <section class="contact" id="contact">
     <div class="editorial-container contact-grid">
       <div>
+        <span class="stitch-kicker">09 &middot; Appointments</span>
         <h2 class="section-title">Book a Consultation</h2>
         <p class="section-sub">Reach out directly by phone, WhatsApp, or email. Most queries get a same-day response.</p>
         <div class="contact-cards">
