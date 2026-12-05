@@ -799,15 +799,29 @@ footer.site-footer .social-row {
    Layout & Spatial Scale (Clean Surface Elevation, Colors Retained)
    ========================================================================== */
 body .container,
-body .editorial-container,
-header.site-header .nav-wrap {
+body .editorial-container {
   max-width: 100%;
   padding: var(--pad-container);
 }
 
+@media (min-width: 1024px) {
+  header.site-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(250, 250, 250, 0.98);
+  }
+  header.site-header .nav-wrap {
+    max-width: 100%;
+    padding: var(--pad-container);
+  }
+}
+
 body section {
   padding: var(--pad-section);
-  border-bottom: none;
+}
+
+body .stitch-kicker {
+  font-size: var(--fs-xs);
 }
 
 body .section-title {

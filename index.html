@@ -1301,12 +1301,13 @@
     padding: 0 24px 20px;
     font-size: 0.96rem;
     color: var(--slate);
-    line-height: 1.7;
+    line-height: 1.72;
+    max-width: 76ch;
   }
 
   /* ===== Band 11: Contact ===== */
   .contact {
-    background: var(--teal-50);
+    background: var(--bg);
   }
 
   .contact-grid {
@@ -1412,12 +1413,10 @@
   }
 
   .contact-social .social-label {
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     font-weight: 700;
-    color: var(--slate);
+    color: var(--teal-900);
     margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
   }
 
   .contact-social .social-row {
@@ -1550,10 +1549,10 @@
       <span class="logo-mark">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 19 L12 12 L19.5 5.5" stroke="#fdfdfe" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 15.9 A 6 6 0 0 1 15.9 8.6" stroke="#fdfdfe" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.75"/><circle cx="12" cy="12" r="1.9" fill="#fb7185"/></svg>
       </span>
-      <span>Dr. Midhun</span>
+      <span class="logo-text">Dr. Midhun</span>
     </a>
-    <nav class="desktop-nav" aria-label="Primary Navigation">
-      <a href="#top" class="desktop-link active">Home</a>
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <a href="#top" class="desktop-link">Home</a>
       <a href="#about" class="desktop-link">About</a>
       <div class="nav-dropdown-item">
         <button class="desktop-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="desktop-drop-expertise">
@@ -1722,7 +1721,7 @@
 </header>
 
 <main id="main-content">
-  <!-- ===== HERO: Asymmetric Bento + Clinical Mode Bar ===== -->
+  <!-- ===== HERO ===== -->
   <section class="hero" id="top">
     <div class="editorial-container">
       <div class="hero-bento-grid">
