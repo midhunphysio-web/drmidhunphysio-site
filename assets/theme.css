@@ -596,10 +596,14 @@ footer.site-footer .social-row {
   overflow: hidden;
 }
 
-/* Appointments / Contact Section (#0d9e7a background with WCAG AA ink contrast) */
+/* Appointments / Contact Section (#0d9e7a background with harmonized emerald-forest palette & WCAG AA/AAA contrast) */
 #contact.contact {
   background: #0d9e7a;
   color: #04120e;
+}
+
+#contact.contact a:focus-visible {
+  outline-color: #04120e;
 }
 
 #contact.contact .stitch-kicker {
@@ -623,10 +627,92 @@ footer.site-footer .social-row {
   box-shadow: var(--shadow-md);
 }
 
+#contact.contact .contact-card {
+  border-bottom-color: rgba(6, 78, 59, 0.12);
+}
+
+#contact.contact .contact-card::before {
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(13, 158, 122, 0.10),
+    transparent 65%
+  );
+}
+
+#contact.contact .contact-card:hover {
+  background: #effaf6;
+  box-shadow: inset 3px 0 0 #0d9e7a;
+}
+
+#contact.contact .contact-icon {
+  background: #e4f7f1;
+  color: #064e3b;
+  border-color: rgba(13, 158, 122, 0.28);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+#contact.contact .contact-card:hover .contact-icon {
+  background: #064e3b;
+  color: #ffffff;
+  border-color: #064e3b;
+}
+
+#contact.contact .contact-card strong {
+  color: #06281f;
+}
+
+#contact.contact .contact-card span {
+  color: #35534b;
+}
+
 #contact.contact .contact-cta-box {
   border-color: rgba(4, 18, 14, 0.14);
-  border-top: 3px solid var(--navy-cta);
+  border-top: 3px solid #064e3b;
   box-shadow: var(--shadow-md);
+}
+
+#contact.contact .contact-cta-box h3 {
+  color: #06281f;
+}
+
+#contact.contact .contact-cta-box p {
+  color: #35534b;
+}
+
+#contact.contact .btn-navy {
+  background: #064e3b;
+  border-color: #064e3b;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(6, 78, 59, 0.22);
+}
+
+#contact.contact .btn-navy:hover {
+  background: #053e2f;
+  border-color: #053e2f;
+}
+
+#contact.contact .btn-whatsapp {
+  background: #0c7a58;
+  border-color: #0c7a58;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(12, 122, 88, 0.22);
+}
+
+#contact.contact .btn-whatsapp:hover {
+  background: #096347;
+  border-color: #096347;
+}
+
+#contact.contact .btn-navy-outline {
+  background: #f4fbf8;
+  color: #064e3b;
+  border-color: #064e3b;
+}
+
+#contact.contact .btn-navy-outline:hover {
+  background: #e4f7f1;
+  color: #04382a;
+  border-color: #04382a;
 }
 
 #contact.contact .contact-social .social-label {
@@ -634,7 +720,8 @@ footer.site-footer .social-row {
 }
 
 #contact.contact .social-icon {
-  border-color: rgba(4, 18, 14, 0.14);
+  color: #064e3b;
+  border-color: rgba(4, 18, 14, 0.16);
 }
 
 #contact.contact .social-icon:hover {
