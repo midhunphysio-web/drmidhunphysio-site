@@ -1,10 +1,5 @@
 /* ==========================================================================
-   Dr. Midhun Physiotherapy: Clinical-Editorial Design Tokens & Base System
-   Synthesized from anti-slop clinical & editorial design guidelines:
-   - Single-source :root tokens (tinted clinical alabaster surfaces, deep navy ink, accessible crimson CTA)
-   - WCAG AA contrast (>= 4.5:1 body & CTA text)
-   - Serif display authority (Playfair Display) + Clinical humanist sans (Plus Jakarta Sans / Inter)
-   - Browser surface polish (selection, focus-visible, scroll-margin-top, reduced-motion)
+   Dr. Midhun Physiotherapy — Core Design System & Layout
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
@@ -82,8 +77,6 @@
   --shadow-xl:  0px 18px 45px 0px rgba(13, 31, 51, 0.22);
   --shadow-2xl: 0px 10px 15px -3px rgba(0, 0, 0, 0.10), 0px 4px 6px -4px rgba(0, 0, 0, 0.10);
   --shadow-ambient: 0px 4px 16px 6px rgba(13, 31, 51, 0.08);
-  --backdrop-blur-sm: blur(8px);
-  --backdrop-blur-lg: blur(18.75px);
   --pad-container: 0px 48px;
   --pad-section:   80px 0px;
   --pad-card:      25px;
@@ -624,7 +617,8 @@ footer.site-footer .social-row {
 .approach-row:hover,
 .faq-item:hover,
 .contact-card:hover {
-  box-shadow: inset 3px 0 0 var(--teal-700);
+  box-shadow: none;
+  background-color: var(--teal-50);
 }
 
 .hero-mode-item.is-mouse-selected,
@@ -712,7 +706,7 @@ footer.site-footer .social-row {
 
 #contact.contact .contact-card:hover {
   background: #effaf6;
-  box-shadow: inset 3px 0 0 #0d9e7a;
+  box-shadow: none;
 }
 
 #contact.contact .contact-icon {
@@ -739,8 +733,7 @@ footer.site-footer .social-row {
 #contact.contact .contact-cta-box {
   background: linear-gradient(160deg, #074736 0%, #053327 100%);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.16);
-  border-top: 3px solid #34d399;
+  border: none;
   box-shadow: 0 20px 44px -12px rgba(4, 18, 14, 0.36);
 }
 
@@ -823,10 +816,7 @@ footer.site-footer .social-row {
 }
 
 /* ==========================================================================
-   Design-Analysis Layout System (Physio Logic NYC Spatial Architecture)
-   Applies design-analysis.css spacing, directional hero scrim, frosted glass
-   overlays (blur 18.75px / 8px), radii, and ambient shadows while preserving
-   100% of existing HTML content and the site's color palette.
+   Layout & Spatial Scale (Clean Surface Elevation, Colors Retained)
    ========================================================================== */
 body .container,
 body .editorial-container {
@@ -835,8 +825,9 @@ body .editorial-container {
 
 @media (min-width: 1024px) {
   header.site-header {
-    backdrop-filter: var(--backdrop-blur-lg);
-    -webkit-backdrop-filter: var(--backdrop-blur-lg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(250, 250, 250, 0.98);
   }
   header.site-header .nav-wrap {
     padding: var(--pad-container);
@@ -882,6 +873,7 @@ main .hero-cred-item {
 }
 
 main .hero-authority-panel {
+  border: none;
   border-radius: var(--radius-lg);
   padding: 36px 38px 34px;
   box-shadow: var(--shadow-sm);
@@ -889,11 +881,12 @@ main .hero-authority-panel {
 }
 
 main .hero-visual-stage {
+  border: none;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xl);
 }
 
-/* Panoramic Full-Bleed Hero Stage with Frosted Authority Card & Floating Identity Tag */
+/* Panoramic Full-Bleed Hero Stage */
 @media (min-width: 1025px) {
   main .hero-bento-grid {
     position: relative;
@@ -901,7 +894,7 @@ main .hero-visual-stage {
     min-height: 590px;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 1px solid var(--hairline);
+    border: none;
     box-shadow: var(--shadow-xl);
     background: var(--surface);
   }
@@ -938,11 +931,10 @@ main .hero-visual-stage {
     position: relative;
     z-index: 4;
     margin: 28px 0 42px 28px;
-    background: rgba(253, 253, 254, 0.88);
-    backdrop-filter: var(--backdrop-blur-lg);
-    -webkit-backdrop-filter: var(--backdrop-blur-lg);
-    border: 1px solid rgba(39, 58, 79, 0.14);
-    border-top: 3px solid var(--navy-cta);
+    background: rgba(253, 253, 254, 0.95);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
     box-shadow: var(--shadow-md);
   }
 
@@ -951,10 +943,10 @@ main .hero-visual-stage {
     width: auto;
     max-width: min(470px, 43%);
     border-radius: var(--radius-md);
-    border: 1px solid var(--hairline);
-    background: rgba(250, 250, 250, 0.90);
-    backdrop-filter: var(--backdrop-blur-sm);
-    -webkit-backdrop-filter: var(--backdrop-blur-sm);
+    border: none;
+    background: rgba(250, 250, 250, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     box-shadow: var(--shadow-sm);
     padding: 14px 18px;
   }
@@ -963,13 +955,15 @@ main .hero-visual-stage {
     position: relative;
     z-index: 5;
     margin: -22px 28px 0;
+    border: none;
     box-shadow: var(--shadow-ambient);
   }
 }
 
 main .hero-modes-grid {
+  border: none;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-2xl);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 
@@ -993,10 +987,16 @@ main .qual-list,
 main .exp-matrix,
 main .area-index-list,
 main .approach-list,
-main .faq-list,
-main .loc-note-video {
+main .faq-list {
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-2xl);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+main .loc-note-video {
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 
@@ -1011,15 +1011,18 @@ main .approach-row h3 {
 }
 
 main .about-portrait-frame {
+  border: none;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 main .about-portrait-card {
+  border: none;
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
 
 main .spotlight-grid {
+  border: none;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-ambient);
   padding: 36px;
@@ -1057,6 +1060,7 @@ main .review-item,
 main .loc-card,
 main .contact-cards,
 main .blog-card {
+  border: none;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
@@ -1067,6 +1071,11 @@ main .review-badge-icon {
   height: 42px;
   border-radius: var(--radius-round);
   background: var(--teal-100);
+}
+
+main .review-badge-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 main .qual-icon-wrap,
