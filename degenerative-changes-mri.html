@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/theme.css?v=20261205b">
-<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/theme.css?v=20261205c">
+<link rel="stylesheet" href="assets/nav.css?v=20261205c">
 
 <!-- JSON-LD Article + FAQ Schema -->
 <script type="application/ld+json">
@@ -405,8 +405,8 @@
 
   /* CTA Banner */
   .cta-banner {
-    background: linear-gradient(135deg, var(--teal-950), var(--teal-800));
-    color: var(--on-accent);
+    background: var(--emerald, #0d9e7a);
+    color: #ffffff;
     border-radius: var(--radius-lg);
     padding: 36px;
     margin: 48px 0 20px;
@@ -421,9 +421,9 @@
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid var(--teal-200);
+    border: 3px solid var(--emerald-dark, #053327);
     max-width: 140px;
-    background: var(--teal-900);
+    background: var(--emerald-dark, #053327);
   }
 
   .cta-banner-avatar img {
@@ -436,12 +436,14 @@
   .cta-banner h3 {
     font-family: var(--font-display);
     font-size: 1.55rem;
-    color: var(--on-accent);
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(5, 51, 39, 0.22);
     margin: 0 0 10px;
   }
 
   .cta-banner p {
-    color: var(--teal-100);
+    color: #f4fffb;
+    font-weight: 500;
     font-size: 0.98rem;
     margin-bottom: 22px;
   }
@@ -452,22 +454,49 @@
     gap: 10px;
   }
 
+  .cta-banner .btn-primary {
+    background: var(--emerald-dark, #053327);
+    border-color: var(--emerald-dark, #053327);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.30);
+  }
+
+  .cta-banner .btn-primary:hover {
+    background: var(--emerald-deep, #074736);
+    border-color: var(--emerald-deep, #074736);
+  }
+
+  .cta-banner .btn-whatsapp {
+    background: var(--emerald-deep, #074736);
+    border-color: rgba(167, 243, 208, 0.35);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.26);
+  }
+
+  .cta-banner .btn-whatsapp:hover {
+    background: var(--emerald-dark, #053327);
+    border-color: var(--emerald-mint, #a7f3d0);
+  }
+
   .btn-banner-ghost {
     background: transparent;
-    border-color: var(--ghost-border);
-    color: var(--on-accent);
+    border-color: var(--emerald-ink, #041a14);
+    color: var(--emerald-ink, #041a14);
+    font-weight: 700;
   }
 
   .btn-banner-ghost:hover {
-    background: var(--ghost-bg-hover);
-    border-color: var(--on-accent);
+    background: rgba(5, 51, 39, 0.14);
+    border-color: var(--emerald-dark, #053327);
+    color: var(--emerald-ink, #041a14);
   }
 
   .cta-banner-meta {
     margin-top: 18px;
     margin-bottom: 0 !important;
     font-size: 0.86rem !important;
-    color: var(--teal-100);
+    color: var(--emerald-ink, #041a14) !important;
+    font-weight: 500 !important;
   }
 
   /* References */
