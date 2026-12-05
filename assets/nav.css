@@ -519,20 +519,21 @@ header.site-header.is-scrolled {
   min-height: 40px;
   padding: 8px 18px;
   font-size: 0.90rem;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 2px;
-  background: var(--navy-cta, #173a5e);
-  color: var(--nav-on-accent) !important;
+  background: var(--emerald, #0d9e7a);
+  border: 1px solid rgba(5, 51, 39, 0.16);
+  color: var(--emerald-ink, #041a14) !important;
   text-decoration: none !important;
-  box-shadow: none;
+  box-shadow: 0 2px 8px rgba(13, 158, 122, 0.18);
   transition: background-color 0.18s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
   white-space: nowrap;
 }
 
 .header-book-btn:hover {
-  background: var(--navy-cta-hover, #0f2b47);
+  background: var(--emerald-bright, #18c48d);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(23, 58, 94, 0.22);
+  box-shadow: 0 6px 16px rgba(13, 158, 122, 0.28);
 }
 
 .header-book-btn:active {
@@ -541,7 +542,7 @@ header.site-header.is-scrolled {
 }
 
 .header-book-btn:focus-visible {
-  outline: 2px solid var(--nav-coral);
+  outline: 2px solid var(--emerald-dark, #053327);
   outline-offset: 2px;
 }
 
@@ -794,18 +795,19 @@ header.site-header.is-scrolled {
   min-height: 48px;
   padding: 12px 20px;
   font-size: 0.98rem;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 2px;
-  background: var(--navy-cta, #173a5e);
-  color: var(--nav-on-accent) !important;
+  background: var(--emerald, #0d9e7a);
+  border: 1px solid rgba(5, 51, 39, 0.16);
+  color: var(--emerald-ink, #041a14) !important;
   text-decoration: none !important;
-  box-shadow: none;
+  box-shadow: 0 4px 12px rgba(13, 158, 122, 0.18);
   transition: background-color 0.18s ease, transform 0.16s ease;
   box-sizing: border-box;
 }
 
 .mobile-book-cta:hover {
-  background: var(--navy-cta-hover, #0f2b47);
+  background: var(--emerald-bright, #18c48d);
 }
 
 .mobile-book-cta:active {
@@ -813,7 +815,7 @@ header.site-header.is-scrolled {
 }
 
 .mobile-book-cta:focus-visible {
-  outline: 2px solid var(--nav-coral);
+  outline: 2px solid var(--emerald-dark, #053327);
   outline-offset: 2px;
 }
 

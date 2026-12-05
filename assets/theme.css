@@ -18,6 +18,18 @@
   --navy-cta: #173a5e;
   --navy-cta-hover: #0f2b47;
 
+  /* Consultation Emerald Accent (mirrors #contact "Book a Consultation" surface) */
+  --emerald: #0d9e7a;
+  --emerald-hover: #0aa882;
+  --emerald-bright: #18c48d;
+  --emerald-bright-hover: #22d39b;
+  --emerald-deep: #074736;
+  --emerald-dark: #053327;
+  --emerald-ink: #041a14;
+  --emerald-mint: #a7f3d0;
+  --emerald-soft: #e6f7f2;
+  --emerald-shadow: rgba(13, 158, 122, 0.28);
+
   /* Warm Terracotta Coral Accent (from scraped vibrantHex #d06c67; deepened button fill for WCAG AA) */
   --coral:       #b04440;
   --coral-hover: #963632;
@@ -138,33 +150,48 @@ strong::-moz-selection {
 
 #contact.contact ::selection,
 #contact.contact h2::selection,
-#contact.contact .stitch-kicker::selection {
+#contact.contact .stitch-kicker::selection,
+#contact.contact .contact-cards ::selection,
+#contact.contact .contact-cards strong::selection,
+.spotlight-grid ::selection,
+.spotlight-grid h2::selection,
+.spotlight-grid .stitch-kicker::selection,
+.loc-note-video ::selection,
+.loc-note-video strong::selection,
+.cta-banner ::selection,
+.cta-banner h3::selection,
+.cta-banner strong::selection,
+.blog-cta ::selection,
+.blog-cta h2::selection {
   background: #053327;
   color: #f2fbf8;
 }
 
 #contact.contact ::-moz-selection,
 #contact.contact h2::-moz-selection,
-#contact.contact .stitch-kicker::-moz-selection {
+#contact.contact .stitch-kicker::-moz-selection,
+#contact.contact .contact-cards ::-moz-selection,
+#contact.contact .contact-cards strong::-moz-selection,
+.spotlight-grid ::-moz-selection,
+.spotlight-grid h2::-moz-selection,
+.spotlight-grid .stitch-kicker::-moz-selection,
+.loc-note-video ::-moz-selection,
+.loc-note-video strong::-moz-selection,
+.cta-banner ::-moz-selection,
+.cta-banner h3::-moz-selection,
+.cta-banner strong::-moz-selection,
+.blog-cta ::-moz-selection,
+.blog-cta h2::-moz-selection {
   background: #053327;
   color: #f2fbf8;
 }
 
-#contact.contact .contact-cards ::selection,
-#contact.contact .contact-cards strong::selection,
 #contact.contact .contact-cta-box ::selection {
   background: #0d9e7a;
   color: #04120e;
 }
 
-#contact.contact .contact-cards ::-moz-selection,
-#contact.contact .contact-cards strong::-moz-selection,
 #contact.contact .contact-cta-box ::-moz-selection {
-  background: #0d9e7a;
-  color: #04120e;
-}
-
-.cta-banner ::selection {
   background: #0d9e7a;
   color: #04120e;
 }
@@ -443,7 +470,7 @@ footer.site-footer a:hover {
   line-height: 1.3;
 }
 
-.linkedin-badge-link .linkedin-primary-text {
+.linkedin-badge-link .linkedin-title {
   font-weight: 700;
   font-size: 0.92rem;
   color: var(--linkedin);
@@ -508,14 +535,14 @@ footer.site-footer .social-row {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 4px;
-  background: var(--navy-cta);
-  color: var(--on-accent);
-  border: 1px solid rgba(250, 250, 250, 0.22);
+  background: var(--emerald);
+  color: var(--emerald-ink);
+  border: 1px solid rgba(5, 51, 39, 0.22);
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.01em;
-  box-shadow: 0 10px 24px -6px rgba(23, 58, 94, 0.36);
+  box-shadow: 0 10px 24px -6px rgba(5, 51, 39, 0.34);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
@@ -530,11 +557,12 @@ footer.site-footer .social-row {
 }
 
 .agy-copy-pill:hover {
-  background: var(--navy-cta-hover);
+  background: var(--emerald-bright);
 }
 
 .agy-copy-pill.is-copied {
-  background: var(--whatsapp-bg);
+  background: var(--emerald-dark);
+  color: #ffffff;
 }
 
 /* Pointer Spotlight & Architectural Card Hover/Click Selection */
@@ -653,7 +681,7 @@ footer.site-footer .social-row {
 
 /* Appointments / Contact Section (#0d9e7a background with crisp white & mint-pill contrast) */
 #contact.contact {
-  background: #0d9e7a;
+  background: var(--emerald);
   color: #ffffff;
 }
 
@@ -663,8 +691,8 @@ footer.site-footer .social-row {
 
 #contact.contact .stitch-kicker {
   display: inline-block;
-  background: #053327;
-  color: #a7f3d0;
+  background: var(--emerald-dark);
+  color: var(--emerald-mint);
   border: 1px solid rgba(167, 243, 208, 0.28);
   border-radius: var(--radius-pill);
   padding: 5px 14px;
@@ -678,7 +706,7 @@ footer.site-footer .social-row {
 }
 
 #contact.contact .section-title::after {
-  background: #a7f3d0;
+  background: var(--emerald-mint);
 }
 
 #contact.contact .section-sub {
@@ -980,6 +1008,25 @@ main .loc-note-video {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+  background: var(--emerald);
+  color: var(--emerald-ink);
+  font-weight: 500;
+  align-items: center;
+}
+
+main .loc-note-video svg {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: var(--radius-sm);
+  background: var(--emerald-dark);
+  color: var(--emerald-mint);
+  margin-top: 0;
+}
+
+main .loc-note-video strong {
+  color: var(--emerald-dark);
+  font-weight: 700;
 }
 
 main .clinical-step {
@@ -1010,6 +1057,53 @@ main .spotlight-grid {
   padding: 36px;
   overflow: hidden;
   grid-template-columns: minmax(0, 1fr);
+  background: var(--emerald);
+  color: #ffffff;
+}
+
+main .spotlight-body .stitch-kicker {
+  display: inline-block;
+  width: fit-content;
+  background: var(--emerald-dark);
+  color: var(--emerald-mint);
+  border: 1px solid rgba(167, 243, 208, 0.28);
+  border-radius: var(--radius-pill);
+  padding: 5px 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+main .spotlight-body h2 {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(5, 51, 39, 0.22);
+}
+
+main .spotlight-body p {
+  color: #f4fffb;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(5, 51, 39, 0.16);
+}
+
+main .spotlight-actions .btn-navy {
+  background: var(--emerald-dark);
+  border-color: var(--emerald-dark);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.30);
+}
+
+main .spotlight-actions .btn-navy:hover {
+  background: var(--emerald-deep);
+  border-color: var(--emerald-deep);
+}
+
+main .spotlight-secondary-link {
+  color: var(--emerald-ink);
+  font-weight: 700;
+  text-decoration-color: var(--emerald-ink);
+}
+
+main .spotlight-secondary-link:hover {
+  color: var(--emerald-dark);
 }
 
 main .spotlight-grid:hover,
@@ -1077,6 +1171,28 @@ main .contact-cta-stack .btn {
 
 body .hero-main-cta {
   font-size: var(--fs-lg);
+}
+
+main .hero-main-cta,
+main .about-cta-stack .btn-navy {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: var(--emerald-ink);
+  font-weight: 700;
+  box-shadow: 0 6px 16px -4px var(--emerald-shadow);
+}
+
+main .hero-main-cta:hover,
+main .about-cta-stack .btn-navy:hover {
+  background: var(--emerald-bright);
+  border-color: var(--emerald-bright);
+  color: var(--emerald-ink);
+  box-shadow: 0 10px 22px -4px var(--emerald-shadow);
+}
+
+main .hero-main-cta .nav-ripple,
+main .about-cta-stack .btn-navy .nav-ripple {
+  background: rgba(4, 26, 20, 0.16);
 }
 
 #contact.contact .contact-cta-box {
