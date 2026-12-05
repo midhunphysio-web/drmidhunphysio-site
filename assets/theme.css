@@ -119,11 +119,7 @@ body {
   accent-color: var(--teal-700);
 }
 
-::selection {
-  background: var(--navy-cta);
-  color: var(--on-accent);
-}
-
+::selection,
 h1::selection,
 h2::selection,
 h3::selection,
@@ -131,13 +127,53 @@ h4::selection,
 .role::selection,
 .stitch-kicker::selection,
 strong::selection {
-  background: var(--coral);
-  color: var(--on-accent);
+  background: #0d9e7a;
+  color: #04120e;
+}
+
+::-moz-selection,
+h1::-moz-selection,
+h2::-moz-selection,
+h3::-moz-selection,
+h4::-moz-selection,
+.role::-moz-selection,
+.stitch-kicker::-moz-selection,
+strong::-moz-selection {
+  background: #0d9e7a;
+  color: #04120e;
+}
+
+#contact.contact ::selection,
+#contact.contact h2::selection,
+#contact.contact .stitch-kicker::selection {
+  background: #053327;
+  color: #f2fbf8;
+}
+
+#contact.contact ::-moz-selection,
+#contact.contact h2::-moz-selection,
+#contact.contact .stitch-kicker::-moz-selection {
+  background: #053327;
+  color: #f2fbf8;
+}
+
+#contact.contact .contact-cards ::selection,
+#contact.contact .contact-cards strong::selection,
+#contact.contact .contact-cta-box ::selection {
+  background: #0d9e7a;
+  color: #04120e;
+}
+
+#contact.contact .contact-cards ::-moz-selection,
+#contact.contact .contact-cards strong::-moz-selection,
+#contact.contact .contact-cta-box ::-moz-selection {
+  background: #0d9e7a;
+  color: #04120e;
 }
 
 .cta-banner ::selection {
-  background: var(--coral-accent);
-  color: var(--teal-950);
+  background: #0d9e7a;
+  color: #04120e;
 }
 
 /* Skip Link (Accessibility) */
