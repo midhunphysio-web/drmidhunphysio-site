@@ -666,53 +666,73 @@ footer.site-footer .social-row {
 }
 
 #contact.contact .contact-cta-box {
-  border-color: rgba(4, 18, 14, 0.14);
-  border-top: 3px solid #064e3b;
-  box-shadow: var(--shadow-md);
+  background: linear-gradient(160deg, #074736 0%, #053327 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+  border-top: 3px solid #34d399;
+  box-shadow: 0 20px 44px -12px rgba(4, 18, 14, 0.36);
+}
+
+#contact.contact .contact-cta-box a:focus-visible {
+  outline-color: #6ee7b7;
 }
 
 #contact.contact .contact-cta-box h3 {
-  color: #06281f;
+  color: #ffffff;
 }
 
 #contact.contact .contact-cta-box p {
-  color: #35534b;
+  color: #bfece0;
 }
 
 #contact.contact .btn-navy {
-  background: #064e3b;
-  border-color: #064e3b;
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(6, 78, 59, 0.22);
+  background: #f2fbf8;
+  border-color: #f2fbf8;
+  color: #053327;
+  box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.30);
 }
 
 #contact.contact .btn-navy:hover {
-  background: #053e2f;
-  border-color: #053e2f;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #04241b;
+}
+
+#contact.contact .btn-navy .nav-ripple {
+  background: rgba(5, 51, 39, 0.16);
 }
 
 #contact.contact .btn-whatsapp {
-  background: #0c7a58;
-  border-color: #0c7a58;
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(12, 122, 88, 0.22);
+  background: #18c48d;
+  border-color: #18c48d;
+  color: #041a14;
+  box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.28);
 }
 
 #contact.contact .btn-whatsapp:hover {
-  background: #096347;
-  border-color: #096347;
+  background: #22d39b;
+  border-color: #22d39b;
+  color: #041a14;
+}
+
+#contact.contact .btn-whatsapp .nav-ripple {
+  background: rgba(4, 26, 20, 0.16);
 }
 
 #contact.contact .btn-navy-outline {
-  background: #f4fbf8;
-  color: #064e3b;
-  border-color: #064e3b;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f2fbf8;
+  border-color: rgba(191, 236, 224, 0.45);
 }
 
 #contact.contact .btn-navy-outline:hover {
-  background: #e4f7f1;
-  color: #04382a;
-  border-color: #04382a;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: #6ee7b7;
+}
+
+#contact.contact .btn-navy-outline .nav-ripple {
+  background: rgba(242, 251, 248, 0.22);
 }
 
 #contact.contact .contact-social .social-label {
