@@ -657,30 +657,40 @@ footer.site-footer .social-row {
   overflow: hidden;
 }
 
-/* Appointments / Contact Section (#0d9e7a background with harmonized emerald-forest palette & WCAG AA/AAA contrast) */
+/* Appointments / Contact Section (#0d9e7a background with crisp white & mint-pill contrast) */
 #contact.contact {
   background: #0d9e7a;
-  color: #04120e;
+  color: #ffffff;
 }
 
 #contact.contact a:focus-visible {
-  outline-color: #04120e;
+  outline-color: #ffffff;
 }
 
 #contact.contact .stitch-kicker {
-  color: #04120e;
+  display: inline-block;
+  background: #053327;
+  color: #a7f3d0;
+  border: 1px solid rgba(167, 243, 208, 0.28);
+  border-radius: var(--radius-pill);
+  padding: 5px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
 }
 
 #contact.contact .section-title {
-  color: #04120e;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(5, 51, 39, 0.22);
 }
 
 #contact.contact .section-title::after {
-  background: #04120e;
+  background: #a7f3d0;
 }
 
 #contact.contact .section-sub {
-  color: #071a15;
+  color: #f4fffb;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(5, 51, 39, 0.18);
 }
 
 #contact.contact .contact-cards {
@@ -797,7 +807,8 @@ footer.site-footer .social-row {
 }
 
 #contact.contact .contact-social .social-label {
-  color: #04120e;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(5, 51, 39, 0.18);
 }
 
 #contact.contact .social-icon {
