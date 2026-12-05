@@ -81,6 +81,14 @@
   --shadow-lg:  0px 12px 30px 0px rgba(13, 31, 51, 0.28);
   --shadow-xl:  0px 18px 45px 0px rgba(13, 31, 51, 0.22);
   --shadow-2xl: 0px 10px 15px -3px rgba(0, 0, 0, 0.10), 0px 4px 6px -4px rgba(0, 0, 0, 0.10);
+  --shadow-ambient: 0px 4px 16px 6px rgba(13, 31, 51, 0.08);
+  --backdrop-blur-sm: blur(8px);
+  --backdrop-blur-lg: blur(18.75px);
+  --pad-container: 0px 48px;
+  --pad-section:   80px 0px;
+  --pad-card:      25px;
+  --gap-heading:   14px;
+  --gap-copy:      25px;
   --hero-mist-1: rgba(250, 250, 250, 0.94);
   --hero-mist-2: rgba(244, 247, 249, 0.88);
   --hero-mist-3: rgba(233, 241, 247, 0.92);
@@ -768,12 +776,28 @@ footer.site-footer .social-row {
 }
 
 /* ==========================================================================
-   Design-Tokens Layout System (Radii, Shadows, Type Scale — Colors Retained)
-   Higher-specificity selectors cleanly layer over inline page <style> rules
-   without removing any content or altering the site's color palette.
+   Design-Analysis Layout System (Physio Logic NYC Spatial Architecture)
+   Applies design-analysis.css spacing, directional hero scrim, frosted glass
+   overlays (blur 18.75px / 8px), radii, and ambient shadows while preserving
+   100% of existing HTML content and the site's color palette.
    ========================================================================== */
+body .container,
+body .editorial-container {
+  padding: var(--pad-container);
+}
+
+@media (min-width: 1024px) {
+  header.site-header {
+    backdrop-filter: var(--backdrop-blur-lg);
+    -webkit-backdrop-filter: var(--backdrop-blur-lg);
+  }
+  header.site-header .nav-wrap {
+    padding: var(--pad-container);
+  }
+}
+
 body section {
-  padding: 88px 0;
+  padding: var(--pad-section);
 }
 
 body .stitch-kicker {
@@ -782,6 +806,7 @@ body .stitch-kicker {
 
 body .section-title {
   font-size: clamp(1.85rem, 3.2vw, var(--fs-4xl));
+  margin-bottom: var(--gap-heading);
 }
 
 body .section-sub {
@@ -789,16 +814,18 @@ body .section-sub {
 }
 
 main .hero {
-  padding: 36px 0 64px;
+  padding: 28px 0 64px;
 }
 
 main .hero h1 {
-  font-size: clamp(2.25rem, 3.8vw, var(--fs-5xl));
+  font-size: clamp(2.25rem, 3.6vw, var(--fs-5xl));
   line-height: 1.08;
+  margin-bottom: var(--gap-heading);
 }
 
 main .hero p.lead {
   font-size: var(--fs-lg);
+  margin-bottom: var(--gap-copy);
 }
 
 main .hero-cred-item {
@@ -809,7 +836,7 @@ main .hero-cred-item {
 
 main .hero-authority-panel {
   border-radius: var(--radius-lg);
-  padding: 44px 42px 38px;
+  padding: 36px 38px 34px;
   box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
@@ -819,10 +846,94 @@ main .hero-visual-stage {
   box-shadow: var(--shadow-xl);
 }
 
+/* Panoramic Full-Bleed Hero Stage with Frosted Authority Card & Floating Identity Tag */
+@media (min-width: 1025px) {
+  main .hero-bento-grid {
+    position: relative;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    min-height: 590px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-xl);
+    background: var(--surface);
+  }
+
+  main .hero-visual-stage {
+    position: absolute;
+    inset: 0;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 100%;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 1;
+  }
+
+  main .hero-banner-photo {
+    object-position: 78% 15%;
+  }
+
+  main .hero-stage-scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(250, 250, 250, 0.95) 0%,
+      rgba(244, 247, 249, 0.80) 45%,
+      rgba(27, 42, 58, 0.14) 76%,
+      rgba(27, 42, 58, 0.34) 100%
+    );
+  }
+
+  main .hero-authority-panel {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    z-index: 4;
+    margin: 28px 0 42px 28px;
+    background: rgba(253, 253, 254, 0.88);
+    backdrop-filter: var(--backdrop-blur-lg);
+    -webkit-backdrop-filter: var(--backdrop-blur-lg);
+    border: 1px solid rgba(39, 58, 79, 0.14);
+    border-top: 3px solid var(--navy-cta);
+    box-shadow: var(--shadow-md);
+  }
+
+  main .hero-identity-bar {
+    margin: auto 28px 42px auto;
+    width: auto;
+    max-width: min(470px, 43%);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline);
+    background: rgba(250, 250, 250, 0.90);
+    backdrop-filter: var(--backdrop-blur-sm);
+    -webkit-backdrop-filter: var(--backdrop-blur-sm);
+    box-shadow: var(--shadow-sm);
+    padding: 14px 18px;
+  }
+
+  main .hero-modes-grid {
+    position: relative;
+    z-index: 5;
+    margin: -22px 28px 0;
+    box-shadow: var(--shadow-ambient);
+  }
+}
+
 main .hero-modes-grid {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-2xl);
   overflow: hidden;
+}
+
+main .hero-mode-item,
+main .clinical-item,
+main .exp-cell,
+main .area-row,
+main .approach-row,
+main .review-item,
+main .loc-card {
+  padding: var(--pad-card);
 }
 
 main .hero-mode-label,
@@ -863,7 +974,7 @@ main .about-portrait-card {
 
 main .spotlight-grid {
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-ambient);
   padding: 36px;
   overflow: hidden;
 }
@@ -882,6 +993,12 @@ main .spotlight-thumb {
 main .spotlight-body h2,
 main .contact-cta-box h3 {
   font-size: var(--fs-3xl);
+  margin-bottom: var(--gap-heading);
+}
+
+main .spotlight-body p,
+main .contact-cta-box p {
+  margin-bottom: var(--gap-copy);
 }
 
 main .exp-cell .exp-code,
@@ -931,7 +1048,18 @@ body .hero-main-cta {
   padding: 40px 36px;
 }
 
+@media (max-width: 1024px) {
+  body .container,
+  body .editorial-container {
+    padding: 0 24px;
+  }
+}
+
 @media (max-width: 720px) {
+  body .container,
+  body .editorial-container {
+    padding: 0 20px;
+  }
   body section {
     padding: 60px 0;
   }
