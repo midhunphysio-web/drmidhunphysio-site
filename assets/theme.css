@@ -77,7 +77,7 @@
   --shadow-xl:  0px 18px 45px 0px rgba(13, 31, 51, 0.22);
   --shadow-2xl: 0px 10px 15px -3px rgba(0, 0, 0, 0.10), 0px 4px 6px -4px rgba(0, 0, 0, 0.10);
   --shadow-ambient: 0px 4px 16px 6px rgba(13, 31, 51, 0.08);
-  --pad-container: 0px 48px;
+  --pad-container: 0px 36px;
   --pad-section:   80px 0px;
   --pad-card:      25px;
   --gap-heading:   14px;
@@ -609,7 +609,7 @@ footer.site-footer .social-row {
 .exp-cell:hover,
 .review-item:hover,
 .loc-card:hover {
-  box-shadow: inset 0 2.5px 0 var(--navy-cta);
+  box-shadow: inset 0 2.5px 0 #0d9e7a;
 }
 
 .qual-row:hover,
@@ -618,7 +618,7 @@ footer.site-footer .social-row {
 .faq-item:hover,
 .contact-card:hover {
   box-shadow: none;
-  background-color: var(--teal-50);
+  background-color: rgba(13, 158, 122, 0.08);
 }
 
 .hero-mode-item.is-mouse-selected,
@@ -629,14 +629,14 @@ footer.site-footer .social-row {
 .approach-row.is-mouse-selected,
 .review-item.is-mouse-selected,
 .loc-card.is-mouse-selected {
-  background-color: rgba(233, 241, 247, 0.55);
-  box-shadow: inset 3px 0 0 var(--coral), 0 8px 20px -12px rgba(23, 58, 94, 0.16);
+  background-color: rgba(13, 158, 122, 0.14);
+  box-shadow: inset 0 0 0 1.5px rgba(13, 158, 122, 0.60), 0 8px 20px -12px rgba(13, 158, 122, 0.28);
 }
 
 .btn .nav-ripple,
 .social-icon .nav-ripple,
 .linkedin-badge-link .nav-ripple {
-  background: rgba(23, 58, 94, 0.18);
+  background: rgba(13, 158, 122, 0.28);
 }
 
 .btn-primary .nav-ripple,
@@ -688,46 +688,51 @@ footer.site-footer .social-row {
 }
 
 #contact.contact .contact-cards {
-  border-color: rgba(4, 18, 14, 0.14);
-  box-shadow: var(--shadow-md);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 #contact.contact .contact-card {
-  border-bottom-color: rgba(6, 78, 59, 0.12);
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.20);
+  padding: 16px 10px;
+  border-radius: var(--radius-sm);
 }
 
 #contact.contact .contact-card::before {
   background: radial-gradient(
     240px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(13, 158, 122, 0.10),
+    rgba(255, 255, 255, 0.08),
     transparent 65%
   );
 }
 
 #contact.contact .contact-card:hover {
-  background: #effaf6;
+  background: rgba(5, 51, 39, 0.24);
   box-shadow: none;
 }
 
 #contact.contact .contact-icon {
-  background: #e4f7f1;
-  color: #064e3b;
-  border-color: rgba(13, 158, 122, 0.28);
+  background: #053327;
+  color: #a7f3d0;
+  border-color: rgba(167, 243, 208, 0.28);
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 #contact.contact .contact-card:hover .contact-icon {
-  background: #064e3b;
-  color: #ffffff;
-  border-color: #064e3b;
+  background: #ffffff;
+  color: #053327;
+  border-color: #ffffff;
 }
 
 #contact.contact .contact-card strong {
-  color: #06281f;
+  color: #ffffff;
 }
 
 #contact.contact .contact-card span {
-  color: #35534b;
+  color: #e6fff7;
 }
 
 #contact.contact .contact-cta-box {
@@ -820,6 +825,7 @@ footer.site-footer .social-row {
    ========================================================================== */
 body .container,
 body .editorial-container {
+  max-width: 100%;
   padding: var(--pad-container);
 }
 
@@ -830,6 +836,7 @@ body .editorial-container {
     background: rgba(250, 250, 250, 0.98);
   }
   header.site-header .nav-wrap {
+    max-width: 100%;
     padding: var(--pad-container);
   }
 }
@@ -852,30 +859,30 @@ body .section-sub {
 }
 
 main .hero {
-  padding: 28px 0 64px;
+  padding: 20px 0 48px;
 }
 
 main .hero h1 {
-  font-size: clamp(2.25rem, 3.6vw, var(--fs-5xl));
+  font-size: clamp(2.1rem, 3vw, 3.25rem);
   line-height: 1.08;
   margin-bottom: var(--gap-heading);
 }
 
 main .hero p.lead {
   font-size: var(--fs-lg);
-  margin-bottom: var(--gap-copy);
+  margin-bottom: 20px;
 }
 
 main .hero-cred-item {
   border-radius: var(--radius-pill);
   font-size: var(--fs-sm);
-  padding: 6px 14px;
+  padding: 5px 13px;
 }
 
 main .hero-authority-panel {
   border: none;
   border-radius: var(--radius-lg);
-  padding: 36px 38px 34px;
+  padding: 30px 32px 28px;
   box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
@@ -886,12 +893,12 @@ main .hero-visual-stage {
   box-shadow: var(--shadow-xl);
 }
 
-/* Panoramic Full-Bleed Hero Stage */
+/* Panoramic Full-Width Hero Stage (Unobstructed Right Photo) */
 @media (min-width: 1025px) {
   main .hero-bento-grid {
     position: relative;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    min-height: 590px;
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    min-height: 540px;
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: none;
@@ -912,16 +919,16 @@ main .hero-visual-stage {
   }
 
   main .hero-banner-photo {
-    object-position: 78% 15%;
+    object-position: 86% 18%;
   }
 
   main .hero-stage-scrim {
     background: linear-gradient(
       90deg,
-      rgba(250, 250, 250, 0.95) 0%,
-      rgba(244, 247, 249, 0.80) 45%,
-      rgba(27, 42, 58, 0.14) 76%,
-      rgba(27, 42, 58, 0.34) 100%
+      rgba(250, 250, 250, 0.94) 0%,
+      rgba(244, 247, 249, 0.72) 40%,
+      rgba(27, 42, 58, 0.08) 68%,
+      rgba(27, 42, 58, 0.28) 100%
     );
   }
 
@@ -930,7 +937,7 @@ main .hero-visual-stage {
     grid-row: 1;
     position: relative;
     z-index: 4;
-    margin: 28px 0 42px 28px;
+    margin: 24px 0 38px 24px;
     background: rgba(253, 253, 254, 0.95);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -939,22 +946,29 @@ main .hero-visual-stage {
   }
 
   main .hero-identity-bar {
-    margin: auto 28px 42px auto;
+    margin: auto 24px 38px auto;
     width: auto;
-    max-width: min(470px, 43%);
+    max-width: min(640px, 50%);
+    flex-wrap: nowrap;
+    gap: 20px;
     border-radius: var(--radius-md);
     border: none;
     background: rgba(250, 250, 250, 0.96);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow: var(--shadow-sm);
-    padding: 14px 18px;
+    padding: 14px 20px;
+  }
+
+  main .hero-brand-name {
+    font-size: 1.02rem;
+    white-space: nowrap;
   }
 
   main .hero-modes-grid {
     position: relative;
     z-index: 5;
-    margin: -22px 28px 0;
+    margin: -18px 24px 0;
     border: none;
     box-shadow: var(--shadow-ambient);
   }
@@ -1058,7 +1072,6 @@ main .loc-card h3 {
 
 main .review-item,
 main .loc-card,
-main .contact-cards,
 main .blog-card {
   border: none;
   border-radius: var(--radius-lg);
