@@ -196,7 +196,7 @@
 <link rel="stylesheet" href="assets/nav.css">
 
 <style>
-  /* ===== Google Stitch Clinical-Editorial Architectural Grid (1320px) ===== */
+  /* ===== Clinical Architectural Grid (1320px) ===== */
   .editorial-container {
     max-width: 1320px;
     margin: 0 auto;
@@ -399,9 +399,7 @@
   .hero-identity-bar {
     position: relative;
     z-index: 4;
-    background: rgba(250, 250, 250, 0.95);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(250, 250, 250, 0.96);
     border-top: 1px solid var(--hairline);
     padding: 18px 24px;
     display: flex;
@@ -889,10 +887,6 @@
     top: 104px;
   }
 
-  .areas-intro p {
-    margin-top: 10px;
-  }
-
   .areas-cta-link {
     display: inline-flex;
     align-items: center;
@@ -1266,17 +1260,15 @@
 
   .faq-item summary {
     padding: 20px 24px;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--teal-950);
     cursor: pointer;
     list-style: none;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 18px;
-    font-weight: 600;
-    font-size: 1.02rem;
-    color: var(--teal-950);
-    line-height: 1.45;
-    min-height: 44px;
+    justify-content: space-between;
+    gap: 16px;
   }
 
   .faq-item summary::-webkit-details-marker {
@@ -1288,6 +1280,7 @@
     font-size: 1.35rem;
     font-weight: 500;
     color: var(--navy-cta);
+    line-height: 1;
     flex-shrink: 0;
   }
 
@@ -1715,7 +1708,7 @@
 </header>
 
 <main id="main-content">
-  <!-- ===== HERO (Google Stitch Asymmetric Clinical Bento) ===== -->
+  <!-- ===== HERO ===== -->
   <section class="hero" id="top">
     <div class="editorial-container">
       <div class="hero-bento-grid">
@@ -1724,7 +1717,7 @@
             <span class="stitch-kicker">Orthopaedic &amp; Sports Physiotherapy</span>
             <h1>Dr. Midhun Valiya Parambil (PT)</h1>
             <p class="role">Doctor of Physical Therapy (DPT) &nbsp;&middot;&nbsp; Orthopaedic &amp; Sports Rehabilitation</p>
-            <p class="lead">Evidence-based, hands-on physiotherapy in Bengaluru for sports injuries, spinal and joint pain, and everyday movement problems, combining precise manual therapy with a holistic, whole-body approach to recovery.</p>
+            <p class="lead">Hands-on orthopaedic and sports physiotherapy in Bengaluru for back and neck pain, sports injuries, and joint recovery&mdash;pairing McKenzie MDT and Mulligan manual therapy with guided exercise.</p>
 
             <ul class="hero-credentials" aria-label="Clinical credentials">
               <li class="hero-cred-item">
@@ -1832,7 +1825,7 @@
   <section class="clinical" id="clinical-approach">
     <div class="editorial-container clinical-split">
       <div class="clinical-intro">
-        <span class="stitch-kicker">01 &middot; Clinical Process</span>
+        <span class="stitch-kicker">Clinical Process</span>
         <h2 class="editorial-upper-title">How Dr. Midhun Assesses, Treats, and Guides Patients</h2>
         <p class="section-sub">A clear path from detailed assessment to lasting self-management.</p>
       </div>
@@ -1888,11 +1881,11 @@
 
       <div>
         <div class="about-prose">
-          <span class="stitch-kicker">02 &middot; Clinical Bio &amp; Credentials</span>
+          <span class="stitch-kicker">About Dr. Midhun</span>
           <h2 class="editorial-upper-title">Dedicated to Getting You Moving Again</h2>
-          <p>Dr. Midhun Valiya Parambil is a licensed physiotherapist with a Doctor of Physical Therapy (DPT) from the University of Montana, USA. He is credentialed in Mechanical Diagnosis and Therapy (MDT) by the McKenzie Institute International and trained in Mulligan Mobilization, two of the most respected manual therapy systems worldwide for resolving spinal and joint pain. A Master of Science in Yoga adds a holistic dimension to his practice, addressing how the whole body moves and recovers, not just the site of injury.</p>
-          <p>Every consultation begins with a precise, hands-on diagnosis, pinpointing the exact movement and pain pattern behind a patient’s symptoms rather than defaulting to a generic exercise sheet. That diagnosis drives an evidence-based treatment plan in orthopaedic physiotherapy, manual therapy, and sports rehabilitation, tailored to each patient’s specific condition and recovery goals.</p>
-          <p>He currently consults at two hospitals in Bangalore (Bengaluru), Adventha Hospital in Jayanagar and GVG InVivo Hospital in JP Nagar, and is in the process of setting up his own dedicated physiotherapy clinic.</p>
+          <p>Dr. Midhun Valiya Parambil is a licensed physiotherapist with a Doctor of Physical Therapy (DPT) from the University of Montana, USA. He is credentialed in Mechanical Diagnosis and Therapy (MDT) by the McKenzie Institute International and trained in Mulligan Mobilization for spinal and joint pain. With a Master of Science in Yoga, he also evaluates posture, breathing, and full-body movement alongside the injured joint or muscle.</p>
+          <p>Every consultation starts with a hands-on physical assessment to find the movement pattern driving your pain. From there, Dr. Midhun builds a focused orthopaedic, manual therapy, and sports rehabilitation plan around your condition and recovery goals.</p>
+          <p>He currently consults at two hospitals in Bangalore (Bengaluru), Adventha Hospital in Jayanagar and GVG InVivo Hospital in JP Nagar, and is setting up his own dedicated physiotherapy clinic.</p>
         </div>
 
         <div class="qual-ledger-wrap">
@@ -1975,7 +1968,7 @@
   <!-- ===== EXPERTISE MATRIX ===== -->
   <section class="expertise" id="expertise">
     <div class="editorial-container">
-      <span class="stitch-kicker">03 &middot; Specialized Modalities</span>
+      <span class="stitch-kicker">Specialized Modalities</span>
       <h2 class="section-title">Specialized, Hands-On Techniques</h2>
       <p class="section-sub">Combining specialized therapy methods, clinical expertise, and movement science.</p>
       <div class="exp-matrix">
@@ -2017,9 +2010,9 @@
   <section class="areas" id="areas">
     <div class="editorial-container areas-layout">
       <div class="areas-intro">
-        <span class="stitch-kicker">04 &middot; Conditions Treated</span>
+        <span class="stitch-kicker">Conditions Treated</span>
         <h2 class="section-title">Conditions We Treat</h2>
-        <p class="section-sub">Targeted assessment and treatment plans for the following conditions, each addressed with a specific, evidence-based protocol rather than a one-size-fits-all routine.</p>
+        <p class="section-sub">Each condition below is assessed individually and treated with a targeted, evidence-based physiotherapy plan.</p>
         <a href="#contact" class="areas-cta-link">
           <span>Book a diagnostic evaluation</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -2073,7 +2066,7 @@
           </div>
           <div>
             <h3>Cervicogenic Headaches</h3>
-            <p>Headaches originating from neck dysfunction, treated by correcting the underlying cervical spine mechanics rather than just managing symptoms.</p>
+            <p>Headaches driven by cervical spine stiffness or joint dysfunction, treated by restoring neck mechanics at the source.</p>
           </div>
         </div>
 
@@ -2093,7 +2086,7 @@
           </div>
           <div>
             <h3>Chronic Pain Syndromes</h3>
-            <p>Long-standing pain that hasn’t responded to standard treatment, addressed through comprehensive pain management rather than a single quick fix.</p>
+            <p>Long-standing pain that has persisted despite prior treatment, managed through graded rehabilitation, pacing, and pain education.</p>
           </div>
         </div>
       </div>
@@ -2104,7 +2097,7 @@
   <section class="approach" id="approach">
     <div class="editorial-container approach-split">
       <div class="approach-intro">
-        <span class="stitch-kicker">05 &middot; Care Philosophy</span>
+        <span class="stitch-kicker">Care Philosophy</span>
         <h2 class="section-title">Why Patients Choose This Care</h2>
         <p class="section-sub">Care built on accurate mechanical diagnosis, active patient participation, and internationally validated clinical systems.</p>
       </div>
@@ -2116,7 +2109,7 @@
           </div>
           <div>
             <h3>Personalized Treatment</h3>
-            <p>No generic protocols. Every plan is built around your specific diagnosis, movement pattern, and recovery goals.</p>
+            <p>Every treatment plan is built around your physical assessment, movement pattern, and daily recovery goals.</p>
           </div>
         </div>
 
@@ -2126,7 +2119,7 @@
           </div>
           <div>
             <h3>Evidence-Based Methods</h3>
-            <p>Treatment grounded in internationally recognized systems (McKenzie MDT and Mulligan Concept), not guesswork.</p>
+            <p>Clinical care grounded in McKenzie MDT and the Mulligan Concept, guided by reproducible movement testing.</p>
           </div>
         </div>
 
@@ -2136,7 +2129,7 @@
           </div>
           <div>
             <h3>Holistic Recovery</h3>
-            <p>A yoga-informed perspective on movement and breath that supports long-term mobility, not just short-term pain relief.</p>
+            <p>Movement and breath integration informed by MSc Yoga training to support lasting mobility and prevent recurrence.</p>
           </div>
         </div>
 
@@ -2146,7 +2139,7 @@
           </div>
           <div>
             <h3>Video Consultations, Worldwide</h3>
-            <p>Based in Bangalore, but not limited to it: online video consultations bring the same assessment and exercise guidance to patients anywhere in the world.</p>
+            <p>Available for patients anywhere in the world through live video consultations covering movement assessment, posture coaching, and guided rehab.</p>
           </div>
         </div>
 
@@ -2156,7 +2149,7 @@
           </div>
           <div>
             <h3>Biopsychosocial Approach</h3>
-            <p>Whole-person pain care where factors like stress, sleep, and daily habits are addressed alongside the physical diagnosis, not treated as separate from it.</p>
+            <p>Pain care that accounts for sleep, stress, workload, and daily movement habits alongside your physical diagnosis.</p>
           </div>
         </div>
       </div>
@@ -2167,7 +2160,7 @@
   <section class="reviews" id="reviews">
     <div class="editorial-container">
       <div class="reviews-header">
-        <span class="stitch-kicker">06 &middot; Patient Outcomes</span>
+        <span class="stitch-kicker">Patient Outcomes</span>
         <h2 class="section-title">What Patients Say</h2>
         <p class="section-sub">Real reviews from Google, shared with the patients’ permission.</p>
       </div>
@@ -2231,7 +2224,7 @@
   <!-- ===== LOCATIONS ===== -->
   <section class="locations" id="locations">
     <div class="editorial-container">
-      <span class="stitch-kicker">07 &middot; Practice Locations</span>
+      <span class="stitch-kicker">Practice Locations</span>
       <h2 class="section-title">Currently Consulting At</h2>
       <p class="section-sub">In person, Dr. Midhun practices across two hospitals in Bengaluru. Outside Bangalore? Online video consultations are available for patients anywhere in the world.</p>
       <div class="loc-grid">
@@ -2277,7 +2270,7 @@
   <section class="faq" id="faq">
     <div class="editorial-container faq-split">
       <div class="faq-intro">
-        <span class="stitch-kicker">08 &middot; Patient Questions</span>
+        <span class="stitch-kicker">Patient Questions</span>
         <h2 class="section-title">Common Questions, Answered</h2>
         <p class="section-sub">Everything patients usually ask before their first physiotherapy session in Bangalore.</p>
       </div>
@@ -2290,7 +2283,7 @@
 
         <details class="faq-item">
           <summary>What conditions does a physiotherapist like Dr. Midhun treat?</summary>
-          <p>Sports injuries, spinal and radicular pain (including sciatica), joint-related issues, extremity injuries (shoulder, knee, ankle, and more), cervicogenic headaches, and TMJ (jaw) dysfunction, each treated with a protocol specific to the condition rather than a generic exercise sheet.</p>
+          <p>Sports injuries, spinal and radicular pain (including sciatica), joint-related issues, extremity injuries (shoulder, knee, ankle, and more), cervicogenic headaches, and TMJ (jaw) dysfunction. Each condition is treated with a protocol tailored to your assessment findings.</p>
         </details>
 
         <details class="faq-item">
@@ -2305,7 +2298,7 @@
 
         <details class="faq-item">
           <summary>What is the McKenzie Method (MDT) and how is it different?</summary>
-          <p>The McKenzie Method, or Mechanical Diagnosis and Therapy (MDT), is a system developed by the McKenzie Institute International that uses specific repeated movements and positions to diagnose and treat spinal and joint pain, often helping you learn to manage and reduce pain yourself with targeted exercises rather than relying only on passive treatments like massage or machines.</p>
+          <p>The McKenzie Method, or Mechanical Diagnosis and Therapy (MDT), is a system developed by the McKenzie Institute International that uses specific repeated movements and positions to diagnose and treat spinal and joint pain, helping you relieve pain and manage flare-ups independently with targeted exercises alongside hands-on care.</p>
         </details>
 
         <details class="faq-item">
@@ -2326,7 +2319,7 @@
   <section class="contact" id="contact">
     <div class="editorial-container contact-grid">
       <div>
-        <span class="stitch-kicker">09 &middot; Appointments</span>
+        <span class="stitch-kicker">Appointments</span>
         <h2 class="section-title">Book a Consultation</h2>
         <p class="section-sub">Reach out directly by phone, WhatsApp, or email. Most queries get a same-day response.</p>
         <div class="contact-cards">
