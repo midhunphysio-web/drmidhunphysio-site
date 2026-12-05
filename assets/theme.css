@@ -596,6 +596,53 @@ footer.site-footer .social-row {
   overflow: hidden;
 }
 
+/* Appointments / Contact Section (#0d9e7a background with WCAG AA ink contrast) */
+#contact.contact {
+  background: #0d9e7a;
+  color: #04120e;
+}
+
+#contact.contact .stitch-kicker {
+  color: #04120e;
+}
+
+#contact.contact .section-title {
+  color: #04120e;
+}
+
+#contact.contact .section-title::after {
+  background: #04120e;
+}
+
+#contact.contact .section-sub {
+  color: #071a15;
+}
+
+#contact.contact .contact-cards {
+  border-color: rgba(4, 18, 14, 0.14);
+  box-shadow: var(--shadow-md);
+}
+
+#contact.contact .contact-cta-box {
+  border-color: rgba(4, 18, 14, 0.14);
+  border-top: 3px solid var(--navy-cta);
+  box-shadow: var(--shadow-md);
+}
+
+#contact.contact .contact-social .social-label {
+  color: #04120e;
+}
+
+#contact.contact .social-icon {
+  border-color: rgba(4, 18, 14, 0.14);
+}
+
+#contact.contact .social-icon:hover {
+  background: #04120e;
+  border-color: #04120e;
+  color: var(--on-accent);
+}
+
 /* Reduced Motion Guard */
 @media (prefers-reduced-motion: reduce) {
   *,
