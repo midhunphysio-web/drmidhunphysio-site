@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dr. Midhun Physiotherapy — Core Design System & Layout
+   Dr. Midhun Physiotherapy - Core Design System & Layout
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
@@ -709,7 +709,8 @@ footer.site-footer .social-row {
   );
 }
 
-#contact.contact .contact-card:hover {
+#contact.contact .contact-card:hover,
+#contact.contact .contact-card.is-mouse-selected {
   background: rgba(5, 51, 39, 0.24);
   box-shadow: none;
 }
@@ -721,10 +722,11 @@ footer.site-footer .social-row {
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-#contact.contact .contact-card:hover .contact-icon {
-  background: #ffffff;
-  color: #053327;
-  border-color: #ffffff;
+#contact.contact .contact-card:hover .contact-icon,
+#contact.contact .contact-card.is-mouse-selected .contact-icon {
+  background: #074736;
+  color: #ffffff;
+  border-color: #a7f3d0;
 }
 
 #contact.contact .contact-card strong {
@@ -754,54 +756,27 @@ footer.site-footer .social-row {
   color: #bfece0;
 }
 
-#contact.contact .btn-navy {
-  background: #f2fbf8;
-  border-color: #f2fbf8;
-  color: #053327;
-  box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.30);
-}
-
-#contact.contact .btn-navy:hover {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #04241b;
-}
-
-#contact.contact .btn-navy .nav-ripple {
-  background: rgba(5, 51, 39, 0.16);
-}
-
-#contact.contact .btn-whatsapp {
+#contact.contact .contact-cta-stack .btn-navy,
+#contact.contact .contact-cta-stack .btn-whatsapp,
+#contact.contact .contact-cta-stack .btn-navy-outline {
   background: #18c48d;
-  border-color: #18c48d;
+  border: 1px solid #18c48d;
   color: #041a14;
   box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.28);
 }
 
-#contact.contact .btn-whatsapp:hover {
+#contact.contact .contact-cta-stack .btn-navy:hover,
+#contact.contact .contact-cta-stack .btn-whatsapp:hover,
+#contact.contact .contact-cta-stack .btn-navy-outline:hover {
   background: #22d39b;
   border-color: #22d39b;
   color: #041a14;
 }
 
-#contact.contact .btn-whatsapp .nav-ripple {
+#contact.contact .contact-cta-stack .btn-navy .nav-ripple,
+#contact.contact .contact-cta-stack .btn-whatsapp .nav-ripple,
+#contact.contact .contact-cta-stack .btn-navy-outline .nav-ripple {
   background: rgba(4, 26, 20, 0.16);
-}
-
-#contact.contact .btn-navy-outline {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f2fbf8;
-  border-color: rgba(191, 236, 224, 0.45);
-}
-
-#contact.contact .btn-navy-outline:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  border-color: #6ee7b7;
-}
-
-#contact.contact .btn-navy-outline .nav-ripple {
-  background: rgba(242, 251, 248, 0.22);
 }
 
 #contact.contact .contact-social .social-label {
@@ -824,29 +799,15 @@ footer.site-footer .social-row {
    Layout & Spatial Scale (Clean Surface Elevation, Colors Retained)
    ========================================================================== */
 body .container,
-body .editorial-container {
+body .editorial-container,
+header.site-header .nav-wrap {
   max-width: 100%;
   padding: var(--pad-container);
 }
 
-@media (min-width: 1024px) {
-  header.site-header {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(250, 250, 250, 0.98);
-  }
-  header.site-header .nav-wrap {
-    max-width: 100%;
-    padding: var(--pad-container);
-  }
-}
-
 body section {
   padding: var(--pad-section);
-}
-
-body .stitch-kicker {
-  font-size: var(--fs-xs);
+  border-bottom: none;
 }
 
 body .section-title {
@@ -890,74 +851,66 @@ main .hero-authority-panel {
 main .hero-visual-stage {
   border: none;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface);
+  justify-content: flex-start;
+  min-height: 0;
 }
 
-/* Panoramic Full-Width Hero Stage (Unobstructed Right Photo) */
+main .hero-media-frame {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 360px;
+  overflow: hidden;
+  background: var(--teal-50);
+}
+
+/* Split Non-Overlapping Full-Width Hero (Unobstructed Portrait & Anchored Identity Bar) */
 @media (min-width: 1025px) {
   main .hero-bento-grid {
-    position: relative;
     grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-    min-height: 540px;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    border: none;
-    box-shadow: var(--shadow-xl);
-    background: var(--surface);
-  }
-
-  main .hero-visual-stage {
-    position: absolute;
-    inset: 0;
-    grid-column: 1 / -1;
-    grid-row: 1;
-    min-height: 100%;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    z-index: 1;
-  }
-
-  main .hero-banner-photo {
-    object-position: 86% 18%;
-  }
-
-  main .hero-stage-scrim {
-    background: linear-gradient(
-      90deg,
-      rgba(250, 250, 250, 0.94) 0%,
-      rgba(244, 247, 249, 0.72) 40%,
-      rgba(27, 42, 58, 0.08) 68%,
-      rgba(27, 42, 58, 0.28) 100%
-    );
+    gap: 24px;
+    align-items: stretch;
   }
 
   main .hero-authority-panel {
     grid-column: 1;
     grid-row: 1;
-    position: relative;
-    z-index: 4;
-    margin: 24px 0 38px 24px;
-    background: rgba(253, 253, 254, 0.95);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    margin: 0;
+    background: var(--surface);
     border: none;
     box-shadow: var(--shadow-md);
   }
 
+  main .hero-visual-stage {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 100%;
+  }
+
+  main .hero-media-frame {
+    min-height: 440px;
+  }
+
+  main .hero-banner-photo {
+    object-position: 62% 18%;
+  }
+
   main .hero-identity-bar {
-    margin: auto 24px 38px auto;
-    width: auto;
-    max-width: min(640px, 50%);
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
     flex-wrap: nowrap;
     gap: 20px;
-    border-radius: var(--radius-md);
-    border: none;
-    background: rgba(250, 250, 250, 0.96);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: var(--shadow-sm);
-    padding: 14px 20px;
+    border-radius: 0;
+    border-top: 1px solid var(--hairline);
+    background: var(--surface);
+    box-shadow: none;
+    padding: 16px 24px;
   }
 
   main .hero-brand-name {
@@ -967,8 +920,7 @@ main .hero-visual-stage {
 
   main .hero-modes-grid {
     position: relative;
-    z-index: 5;
-    margin: -18px 24px 0;
+    margin: 20px 0 0;
     border: none;
     box-shadow: var(--shadow-ambient);
   }
@@ -1121,6 +1073,10 @@ body .hero-main-cta {
   body .container,
   body .editorial-container {
     padding: 0 24px;
+  }
+  main .hero-media-frame {
+    min-height: 240px;
+    aspect-ratio: 3 / 2;
   }
 }
 

@@ -1,5 +1,5 @@
 /**
- * Dr. Midhun Physiotherapy — Unified Responsive Navigation System
+ * Dr. Midhun Physiotherapy - Unified Responsive Navigation System
  * Handles:
  *   1. Desktop hover/click dropdowns with keyboard navigation (Escape, Arrows, Tab)
  *   2. Mobile & Tablet Flow-Based Navigation Menu (smooth layout expansion, pushes hero down)
@@ -529,8 +529,31 @@
     copyPill.type = 'button';
     copyPill.className = 'agy-copy-pill';
     copyPill.setAttribute('aria-label', 'Copy selected text');
-    copyPill.innerHTML =
-      '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span>';
+    const svgNs = 'http://www.w3.org/2000/svg';
+    const copyIcon = document.createElementNS(svgNs, 'svg');
+    copyIcon.setAttribute('width', '13');
+    copyIcon.setAttribute('height', '13');
+    copyIcon.setAttribute('viewBox', '0 0 24 24');
+    copyIcon.setAttribute('fill', 'none');
+    copyIcon.setAttribute('stroke', 'currentColor');
+    copyIcon.setAttribute('stroke-width', '2.2');
+    copyIcon.setAttribute('stroke-linecap', 'round');
+    copyIcon.setAttribute('stroke-linejoin', 'round');
+    copyIcon.setAttribute('aria-hidden', 'true');
+    const copyRect = document.createElementNS(svgNs, 'rect');
+    copyRect.setAttribute('x', '9');
+    copyRect.setAttribute('y', '9');
+    copyRect.setAttribute('width', '13');
+    copyRect.setAttribute('height', '13');
+    copyRect.setAttribute('rx', '2');
+    const copyPath = document.createElementNS(svgNs, 'path');
+    copyPath.setAttribute('d', 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1');
+    copyIcon.appendChild(copyRect);
+    copyIcon.appendChild(copyPath);
+    const copyLabel = document.createElement('span');
+    copyLabel.textContent = 'Copy';
+    copyPill.appendChild(copyIcon);
+    copyPill.appendChild(copyLabel);
     document.body.appendChild(copyPill);
 
     let activeSelectedText = '';
