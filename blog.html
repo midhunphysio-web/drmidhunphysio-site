@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/theme.css">
-<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/theme.css?v=20261205c">
+<link rel="stylesheet" href="assets/nav.css?v=20261205c">
 
 <style>
   /* ===== Blog Hero Banner ===== */
@@ -96,9 +96,10 @@
   }
 
   .filter-tag.active {
-    background: var(--teal-900);
-    color: var(--on-accent);
-    border-color: var(--teal-900);
+    background: var(--emerald, #0d9e7a);
+    color: var(--emerald-ink, #041a14);
+    border-color: var(--emerald, #0d9e7a);
+    font-weight: 700;
   }
 
   /* ===== Blog Grid & Cards ===== */
@@ -165,8 +166,9 @@
   }
 
   .blog-card-tag.is-featured {
-    background: var(--teal-900);
-    color: var(--on-accent);
+    background: var(--emerald, #0d9e7a);
+    color: var(--emerald-ink, #041a14);
+    font-weight: 700;
   }
 
   .blog-card-body h2 {
@@ -241,8 +243,9 @@
 
   /* ===== CTA Bar ===== */
   .blog-cta {
-    background: var(--surface);
-    border-top: 1px solid var(--hairline);
+    background: var(--emerald, #0d9e7a);
+    border-top: none;
+    color: #ffffff;
     padding: 64px 0;
     text-align: center;
   }
@@ -250,12 +253,14 @@
   .blog-cta h2 {
     font-family: var(--font-display);
     font-size: clamp(1.55rem, 3vw, 2.1rem);
-    color: var(--teal-900);
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(5, 51, 39, 0.22);
     margin-bottom: 10px;
   }
 
   .blog-cta p {
-    color: var(--slate);
+    color: #f4fffb;
+    font-weight: 500;
     font-size: 1rem;
     max-width: 56ch;
     margin: 0 auto 28px;
@@ -266,6 +271,43 @@
     gap: 12px;
     justify-content: center;
     flex-wrap: wrap;
+  }
+
+  .blog-cta .btn-primary {
+    background: var(--emerald-dark, #053327);
+    border-color: var(--emerald-dark, #053327);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.30);
+  }
+
+  .blog-cta .btn-primary:hover {
+    background: var(--emerald-deep, #074736);
+    border-color: var(--emerald-deep, #074736);
+  }
+
+  .blog-cta .btn-whatsapp {
+    background: var(--emerald-deep, #074736);
+    border-color: rgba(167, 243, 208, 0.35);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.26);
+  }
+
+  .blog-cta .btn-whatsapp:hover {
+    background: var(--emerald-dark, #053327);
+    border-color: var(--emerald-mint, #a7f3d0);
+  }
+
+  .blog-cta .btn-outline {
+    background: transparent;
+    border-color: var(--emerald-ink, #041a14);
+    color: var(--emerald-ink, #041a14);
+    font-weight: 700;
+  }
+
+  .blog-cta .btn-outline:hover {
+    background: rgba(5, 51, 39, 0.14);
+    border-color: var(--emerald-dark, #053327);
+    color: var(--emerald-ink, #041a14);
   }
 
   @media (max-width: 1024px) {

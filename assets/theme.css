@@ -470,7 +470,7 @@ footer.site-footer a:hover {
   line-height: 1.3;
 }
 
-.linkedin-badge-link .linkedin-title {
+.linkedin-badge-link .linkedin-primary-text {
   font-weight: 700;
   font-size: 0.92rem;
   color: var(--linkedin);
