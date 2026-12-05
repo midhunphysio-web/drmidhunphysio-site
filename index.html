@@ -192,7 +192,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/theme.css?v=20261205">
+<link rel="stylesheet" href="assets/theme.css?v=20261205b">
 <link rel="stylesheet" href="assets/nav.css">
 
 <style>
@@ -358,51 +358,16 @@
     background: var(--teal-50);
   }
 
-  .hero-video-wrap {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  .hero-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.16;
-  }
-
   .hero-banner-photo {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 15%;
+    object-position: 48% 14%;
+    opacity: 1;
+    filter: contrast(1.09) saturate(1.12) brightness(0.98);
     z-index: 2;
-  }
-
-  .hero-stage-scrim {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    background: linear-gradient(
-      180deg,
-      rgba(27, 42, 58, 0.02) 45%,
-      rgba(27, 42, 58, 0.32) 100%
-    );
-    pointer-events: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-video {
-      display: none;
-    }
   }
 
   .hero-identity-bar {
@@ -757,8 +722,7 @@
 
   .spotlight-grid {
     display: grid;
-    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-    gap: 44px;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     background: var(--surface);
     border: 1px solid var(--hairline);
@@ -767,42 +731,44 @@
     padding: 32px;
   }
 
-  .spotlight-thumb {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 2px;
-    overflow: hidden;
-    background: var(--teal-100);
-    border: 1px solid var(--hairline);
+  .spotlight-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 48px;
+    row-gap: 8px;
+    align-items: center;
   }
 
-  .spotlight-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .spotlight-body .stitch-kicker {
+    grid-column: 1;
+    margin-bottom: 2px;
   }
 
   .spotlight-body h2 {
+    grid-column: 1;
     font-family: var(--font-display);
     font-size: 1.65rem;
     font-weight: 700;
     color: var(--teal-950);
-    margin-bottom: 10px;
+    margin-bottom: 4px;
   }
 
   .spotlight-body p {
+    grid-column: 1;
     color: var(--slate);
     font-size: 1rem;
     line-height: 1.65;
-    margin-bottom: 22px;
+    margin-bottom: 0;
     max-width: 72ch;
   }
 
   .spotlight-actions {
+    grid-column: 2;
+    grid-row: 1 / span 3;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .spotlight-actions .btn-navy {
@@ -1429,6 +1395,7 @@
     .clinical-split,
     .about-editorial-grid,
     .spotlight-grid,
+    .spotlight-body,
     .areas-layout,
     .approach-split,
     .faq-split,
@@ -1438,6 +1405,17 @@
     }
     .hero-visual-stage {
       min-height: 0;
+    }
+    .spotlight-body {
+      gap: 16px;
+    }
+    .spotlight-actions {
+      grid-column: 1;
+      grid-row: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
     }
     .hero-media-frame {
       min-height: 240px;
@@ -1776,11 +1754,6 @@
 
         <div class="hero-visual-stage">
           <div class="hero-media-frame">
-            <div class="hero-video-wrap" aria-hidden="true">
-              <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/dr-midhun-physiotherapist-bangalore.jpg">
-                <source src="assets/hero-bg.mp4" type="video/mp4">
-              </video>
-            </div>
             <img class="hero-banner-photo" src="assets/dr-midhun-physiotherapist-bangalore.jpg" alt="Dr. Midhun Valiya Parambil, Doctor of Physical Therapy in Bangalore, writing clinical assessment notes" width="2048" height="1366" fetchpriority="high">
           </div>
 
@@ -1963,9 +1936,6 @@
   <section class="spotlight" aria-label="Featured Clinical Guide">
     <div class="editorial-container">
       <div class="spotlight-grid">
-        <div class="spotlight-thumb">
-          <img src="assets/blog/hero-mri-degenerative-changes.jpg" alt="Lumbar spine MRI clinical guide illustration" width="800" height="600" loading="lazy">
-        </div>
         <div class="spotlight-body">
           <span class="stitch-kicker">Clinical Guide &middot; Spine MRI Evidence</span>
           <h2>Degenerative Changes on Your Spine MRI?</h2>

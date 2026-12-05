@@ -908,7 +908,9 @@ main .hero-media-frame {
   }
 
   main .hero-banner-photo {
-    object-position: 62% 18%;
+    object-position: 48% 14%;
+    opacity: 1;
+    filter: contrast(1.09) saturate(1.12) brightness(0.98);
   }
 
   main .hero-identity-bar {
@@ -1007,6 +1009,7 @@ main .spotlight-grid {
   box-shadow: var(--shadow-ambient);
   padding: 36px;
   overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 main .spotlight-grid:hover,
@@ -1016,17 +1019,16 @@ main .loc-card:hover {
   transform: translateY(-2px);
 }
 
-main .spotlight-thumb {
-  border-radius: var(--radius-sm);
-}
-
 main .spotlight-body h2,
 main .contact-cta-box h3 {
   font-size: var(--fs-3xl);
   margin-bottom: var(--gap-heading);
 }
 
-main .spotlight-body p,
+main .spotlight-body p {
+  margin-bottom: 0;
+}
+
 main .contact-cta-box p {
   margin-bottom: var(--gap-copy);
 }
