@@ -30,6 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/theme.css?v=20261205c">
 <link rel="stylesheet" href="assets/nav.css?v=20261205c">
+<link rel="stylesheet" href="assets/ux.css?v=20261206">
 
 <!-- JSON-LD Article + FAQ Schema -->
 <script type="application/ld+json">
@@ -631,6 +632,11 @@
       <a href="index.html#contact" class="desktop-link">Contact</a>
     </nav>
     <div class="header-actions">
+      <button type="button" class="ux-cmdk-trigger" aria-label="Quick search and booking menu (Ctrl+K)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="ux-cmdk-label">Quick Jump</span>
+        <kbd class="ux-cmdk-kbd">Ctrl K</kbd>
+      </button>
       <a href="tel:+919895365932" class="btn btn-outline header-call-btn" aria-label="Call +91-9895365932">
         <span>+91-9895365932</span>
       </a>
@@ -1136,6 +1142,7 @@
 </footer>
 
 <script src="assets/nav.js"></script>
+<script src="assets/ux.js?v=20261206"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
