@@ -1076,4 +1076,170 @@
     touchStartY = 0;
     touchDeltaY = 0;
   }, { passive: true });
+
+  /* ------------------------------------------------------------------------
+     14. Mouse Pointer Follow Animation (Spring Ring + Morph + Magnetic CTAs)
+     ------------------------------------------------------------------------ */
+  const hasFinePointer = Boolean(
+    window.matchMedia &&
+    window.matchMedia('(pointer: fine) and (hover: hover)').matches
+  );
+
+  if (!reducedMotion && hasFinePointer) {
+    const cursorRing = document.createElement('div');
+    cursorRing.className = 'ux-cursor-ring';
+    cursorRing.setAttribute('aria-hidden', 'true');
+    const cursorLabel = document.createElement('span');
+    cursorLabel.className = 'ux-cursor-label';
+    cursorLabel.textContent = 'Zoom';
+    cursorRing.appendChild(cursorLabel);
+
+    const cursorDot = document.createElement('div');
+    cursorDot.className = 'ux-cursor-dot';
+    cursorDot.setAttribute('aria-hidden', 'true');
+
+    document.body.appendChild(cursorRing);
+    document.body.appendChild(cursorDot);
+
+    let targetX = -100;
+    let targetY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let dotX = -100;
+    let dotY = -100;
+    let cursorScale = 1;
+    let targetScale = 1;
+    let cursorRaf = null;
+    let cursorStarted = false;
+
+    function tickCursor() {
+      ringX += (targetX - ringX) * 0.18;
+      ringY += (targetY - ringY) * 0.18;
+      dotX += (targetX - dotX) * 0.42;
+      dotY += (targetY - dotY) * 0.42;
+      cursorScale += (targetScale - cursorScale) * 0.25;
+
+      cursorRing.style.transform =
+        'translate3d(' + ringX.toFixed(2) + 'px, ' + ringY.toFixed(2) + 'px, 0) scale(' + cursorScale.toFixed(3) + ')';
+      cursorDot.style.transform =
+        'translate3d(' + dotX.toFixed(2) + 'px, ' + dotY.toFixed(2) + 'px, 0)';
+
+      const dist = Math.abs(targetX - ringX) + Math.abs(targetY - ringY) + Math.abs(targetScale - cursorScale);
+      if (dist > 0.12) {
+        cursorRaf = requestAnimationFrame(tickCursor);
+      } else {
+        cursorRaf = null;
+      }
+    }
+
+    function scheduleCursorTick() {
+      if (!cursorRaf) {
+        cursorRaf = requestAnimationFrame(tickCursor);
+      }
+    }
+
+    function updateCursorState(target) {
+      if (!target || !target.closest) return;
+      const hiddenZone = target.closest('iframe, input, textarea, select, .loc-map-embed');
+      if (hiddenZone) {
+        cursorRing.classList.add('is-hidden');
+        cursorDot.classList.add('is-hidden');
+        return;
+      }
+      cursorRing.classList.remove('is-hidden');
+      cursorDot.classList.remove('is-hidden');
+
+      const isZoom = Boolean(target.closest('.ux-zoom-target'));
+      const isInteractive = !isZoom && Boolean(
+        target.closest('a, button, summary, .filter-tag, .ux-cmdk-item, [role="button"]')
+      );
+
+      cursorRing.classList.toggle('is-zoom', isZoom);
+      cursorDot.classList.toggle('is-zoom', isZoom);
+      cursorRing.classList.toggle('is-interactive', isInteractive);
+    }
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!cursorStarted) {
+        cursorStarted = true;
+        ringX = targetX;
+        ringY = targetY;
+        dotX = targetX;
+        dotY = targetY;
+        cursorRing.classList.add('is-visible');
+        cursorDot.classList.add('is-visible');
+      }
+      updateCursorState(e.target);
+      scheduleCursorTick();
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      targetScale = 0.82;
+      cursorRing.classList.add('is-pressed');
+      scheduleCursorTick();
+    }, { passive: true });
+
+    document.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      targetScale = 1;
+      cursorRing.classList.remove('is-pressed');
+      scheduleCursorTick();
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      cursorRing.classList.remove('is-visible');
+      cursorDot.classList.remove('is-visible');
+    });
+
+    document.addEventListener('mouseenter', () => {
+      if (cursorStarted) {
+        cursorRing.classList.add('is-visible');
+        cursorDot.classList.add('is-visible');
+      }
+    });
+
+    // Subtle magnetic attraction on key CTAs (max +/-4px)
+    const magneticSelectors = [
+      '.hero-main-cta',
+      '.header-book-btn',
+      '.ux-cmdk-trigger',
+      '.ux-top-btn',
+      '.spotlight-actions .btn-navy',
+      '.contact-cta-stack .btn',
+      '.ux-share-btn'
+    ];
+    document.querySelectorAll(magneticSelectors.join(', ')).forEach((el) => {
+      el.classList.add('ux-magnetic');
+      el.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const rect = el.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
+        el.style.transform = 'translate3d(' + dx.toFixed(2) + 'px, ' + dy.toFixed(2) + 'px, 0)';
+      }, { passive: true });
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = '';
+      });
+    });
+
+    // Subtle pointer-follow parallax on hero visual stage
+    const heroStage = document.querySelector('.hero-visual-stage');
+    const heroPhoto = heroStage ? heroStage.querySelector('.hero-banner-photo') : null;
+    if (heroStage && heroPhoto) {
+      heroStage.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const rect = heroStage.getBoundingClientRect();
+        const px = ((e.clientX - rect.left) / rect.width - 0.5) * -10;
+        const py = ((e.clientY - rect.top) / rect.height - 0.5) * -8;
+        heroPhoto.style.transform = 'scale(1.03) translate3d(' + px.toFixed(2) + 'px, ' + py.toFixed(2) + 'px, 0)';
+      }, { passive: true });
+      heroStage.addEventListener('pointerleave', () => {
+        heroPhoto.style.transform = '';
+      });
+    }
+  }
 })();

@@ -1045,6 +1045,110 @@ main .spotlight-grid::after {
   opacity: 0.85;
 }
 
+/* --------------------------------------------------------------------------
+   13. Mouse Pointer Follow Animation (Spring Ring, Morph Pill & Magnetic CTAs)
+   -------------------------------------------------------------------------- */
+.ux-cursor-ring,
+.ux-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: var(--ux-z-modal);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.22s ease;
+}
+
+.ux-cursor-ring {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(13, 158, 122, 0.55);
+  background: rgba(13, 158, 122, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.22s var(--ux-ease-out), height 0.22s var(--ux-ease-out), margin 0.22s var(--ux-ease-out), background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.ux-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: var(--emerald, #0d9e7a);
+  box-shadow: 0 0 8px rgba(13, 158, 122, 0.45);
+  transition: opacity 0.2s ease, background-color 0.16s ease;
+}
+
+.ux-cursor-label {
+  display: none;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.ux-cursor-ring.is-visible,
+.ux-cursor-dot.is-visible {
+  opacity: 1;
+}
+
+.ux-cursor-ring.is-interactive {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-color: rgba(13, 158, 122, 0.72);
+  background: rgba(13, 158, 122, 0.12);
+}
+
+.ux-cursor-ring.is-zoom {
+  width: 64px;
+  height: 30px;
+  margin: -15px 0 0 -32px;
+  border-color: var(--emerald-mint, #a7f3d0);
+  background: rgba(5, 51, 39, 0.92);
+  box-shadow: 0 8px 20px rgba(4, 18, 14, 0.28);
+}
+
+.ux-cursor-ring.is-zoom .ux-cursor-label {
+  display: inline;
+}
+
+.ux-cursor-dot.is-zoom {
+  opacity: 0;
+}
+
+.ux-cursor-ring.is-pressed {
+  border-color: var(--emerald-dark, #053327);
+  background: rgba(13, 158, 122, 0.22);
+}
+
+.ux-cursor-ring.is-hidden,
+.ux-cursor-dot.is-hidden {
+  opacity: 0 !important;
+}
+
+.ux-magnetic {
+  transition: transform 0.28s var(--ux-ease-out);
+}
+
+.hero-banner-photo {
+  transition: transform 0.35s var(--ux-ease-out);
+  will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ux-cursor-ring,
+  .ux-cursor-dot {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ux-reveal {
     opacity: 1 !important;
@@ -1054,5 +1158,10 @@ main .spotlight-grid::after {
 
   main .spotlight-grid::after {
     animation: none !important;
+  }
+
+  .ux-cursor-ring,
+  .ux-cursor-dot {
+    display: none !important;
   }
 }
