@@ -1,0 +1,1058 @@
+/* ==========================================================================
+   Dr. Midhun Physiotherapy - Advanced UX Layer (MIT Patterns)
+   Includes: View Transitions, Scroll Progress, Choreographed Reveals,
+   Spotlight Hover, Border Beam, Smooth FAQ Accordions, Blog Animated Reflow,
+   Medical Figure Lightbox, Mobile Reviews Carousel, Floating Tooltips,
+   Sonner-style Toasts, Command Palette (Cmd/Ctrl+K), Mobile Quick Sheet.
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --ux-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ux-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ux-z-progress: 1002;
+  --ux-z-float: 1020;
+  --ux-z-tooltip: 1030;
+  --ux-z-toast: 1040;
+  --ux-z-modal: 1060;
+}
+
+/* --------------------------------------------------------------------------
+   1. Scroll Reading Progress Bar & Back-to-Top FAB
+   -------------------------------------------------------------------------- */
+.ux-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: var(--ux-z-progress);
+  pointer-events: none;
+  background: transparent;
+}
+
+.ux-scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--emerald-dark, #053327) 0%, var(--emerald, #0d9e7a) 55%, var(--emerald-bright, #18c48d) 100%);
+  will-change: transform;
+}
+
+.ux-floating-actions {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: var(--ux-z-float);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.ux-top-btn,
+.ux-mobile-book-fab {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(5, 51, 39, 0.18);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  transition: opacity 0.24s var(--ux-ease-out), transform 0.24s var(--ux-ease-out), background-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+.ux-top-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: rgba(253, 253, 254, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--teal-950, #1b2a3a);
+  box-shadow: 0 8px 22px rgba(13, 31, 51, 0.16);
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+  visibility: hidden;
+}
+
+.ux-top-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+}
+
+.ux-top-btn:hover {
+  background: var(--emerald, #0d9e7a);
+  color: var(--emerald-ink, #041a14);
+  border-color: var(--emerald, #0d9e7a);
+  transform: translateY(-2px);
+}
+
+.ux-top-btn:focus-visible,
+.ux-mobile-book-fab:focus-visible,
+.ux-cmdk-trigger:focus-visible {
+  outline: 2px solid var(--emerald-dark, #053327);
+  outline-offset: 2px;
+}
+
+.ux-mobile-book-fab {
+  display: none;
+  padding: 11px 18px;
+  border-radius: 9999px;
+  background: var(--emerald, #0d9e7a);
+  color: var(--emerald-ink, #041a14);
+  font-size: 0.9rem;
+  box-shadow: 0 10px 26px rgba(5, 51, 39, 0.28);
+  opacity: 0;
+  transform: translateY(14px);
+  visibility: hidden;
+}
+
+.ux-mobile-book-fab.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+@media (max-width: 767px) {
+  .ux-floating-actions {
+    right: 14px;
+    left: 14px;
+    bottom: 14px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ux-mobile-book-fab {
+    display: inline-flex;
+    order: 1;
+  }
+
+  .ux-top-btn {
+    order: 2;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Header Command Palette Trigger Button
+   -------------------------------------------------------------------------- */
+.ux-cmdk-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.22));
+  background: rgba(253, 253, 254, 0.85);
+  color: var(--teal-900, #273a4f);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+  flex-shrink: 0;
+}
+
+.ux-cmdk-label,
+.ux-cmdk-kbd {
+  display: none;
+}
+
+@media (min-width: 1520px) {
+  .ux-cmdk-trigger {
+    width: auto;
+    padding: 6px 10px;
+  }
+
+  .ux-cmdk-kbd {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--hairline, rgba(39, 58, 79, 0.16));
+    background: var(--teal-50, #f4f7f9);
+    color: var(--slate, #4a5c6e);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1480px) {
+  header.site-header .nav-wrap {
+    gap: 8px;
+    padding: 0 18px;
+  }
+
+  header.site-header .desktop-nav {
+    gap: 2px;
+  }
+
+  header.site-header .desktop-link,
+  header.site-header .desktop-dropdown-btn {
+    padding: 6px 7px;
+    font-size: 0.83rem;
+    gap: 3px;
+  }
+
+  header.site-header .header-actions {
+    gap: 8px;
+  }
+
+  header.site-header .header-call-btn,
+  header.site-header .header-book-btn {
+    padding: 7px 11px;
+    font-size: 0.83rem;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1380px) {
+  header.site-header .logo {
+    gap: 8px;
+    font-size: 0.98rem;
+  }
+
+  header.site-header .desktop-link,
+  header.site-header .desktop-dropdown-btn {
+    padding: 6px 6px;
+    font-size: 0.81rem;
+  }
+
+  header.site-header .header-call-btn,
+  header.site-header .header-book-btn {
+    padding: 6px 10px;
+    font-size: 0.81rem;
+  }
+}
+
+.ux-cmdk-trigger:hover {
+  background: var(--emerald-soft, #e6f7f2);
+  border-color: var(--emerald, #0d9e7a);
+  color: var(--emerald-dark, #053327);
+}
+
+.ux-cmdk-trigger:active {
+  transform: scale(0.97);
+}
+
+/* --------------------------------------------------------------------------
+   3. Choreographed Scroll Reveals & Pointer Spotlight + Border Beam
+   -------------------------------------------------------------------------- */
+.ux-reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.52s var(--ux-ease-out), transform 0.52s var(--ux-ease-out);
+  transition-delay: var(--ux-delay, 0ms);
+}
+
+.ux-reveal.is-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.ux-spotlight-card {
+  position: relative;
+}
+
+.ux-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--ux-mx, 50%) var(--ux-my, 50%),
+    rgba(13, 158, 122, 0.10),
+    transparent 65%
+  );
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+.ux-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.ux-spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle emerald border-beam highlight on Spotlight clinical guide banner */
+main .spotlight-grid {
+  position: relative;
+}
+
+main .spotlight-grid::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 45%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #a7f3d0, #ffffff, transparent);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: uxBorderBeam 5.5s linear infinite;
+}
+
+@keyframes uxBorderBeam {
+  0% { left: -45%; }
+  100% { left: 105%; }
+}
+
+/* --------------------------------------------------------------------------
+   4. Medical Figure Lightbox Zoom (medium-zoom UX)
+   -------------------------------------------------------------------------- */
+.ux-zoom-target {
+  cursor: zoom-in;
+  transition: transform 0.28s var(--ux-ease-out), box-shadow 0.28s var(--ux-ease-out);
+}
+
+.infographic-wrap {
+  position: relative;
+}
+
+.ux-zoom-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: rgba(27, 42, 58, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0.88;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.infographic-wrap:hover .ux-zoom-badge {
+  opacity: 1;
+  background: var(--emerald-dark, #053327);
+}
+
+.ux-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ux-z-modal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 25, 36, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s var(--ux-ease-out), visibility 0.24s;
+}
+
+.ux-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ux-lightbox-stage {
+  position: relative;
+  max-width: min(1100px, 94vw);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transform: scale(0.95);
+  transition: transform 0.28s var(--ux-ease-out);
+}
+
+.ux-lightbox.is-open .ux-lightbox-stage {
+  transform: scale(1);
+}
+
+.ux-lightbox-img {
+  max-width: 100%;
+  max-height: calc(82vh - 64px);
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  cursor: zoom-out;
+  object-fit: contain;
+}
+
+.ux-lightbox-caption {
+  max-width: 78ch;
+  text-align: center;
+  color: #f4f7f9;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.ux-lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(27, 42, 58, 0.82);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.ux-lightbox-close:hover {
+  background: var(--emerald, #0d9e7a);
+  color: var(--emerald-ink, #041a14);
+  transform: scale(1.06);
+}
+
+/* --------------------------------------------------------------------------
+   5. Smooth FAQ Accordion & Blog Search / Reflow
+   -------------------------------------------------------------------------- */
+.faq-item {
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-item[open] {
+  border-color: rgba(13, 158, 122, 0.42);
+  box-shadow: 0 6px 20px rgba(13, 158, 122, 0.08);
+}
+
+.ux-blog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.ux-blog-toolbar .blog-filters {
+  margin-bottom: 0;
+}
+
+.ux-blog-search-wrap {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 320px;
+}
+
+.ux-blog-search-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--slate, #4a5c6e);
+  pointer-events: none;
+}
+
+.ux-blog-search {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px 8px 36px;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.22));
+  background: var(--surface, #fdfdfe);
+  color: var(--ink, #273a4f);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ux-blog-search:focus {
+  outline: none;
+  border-color: var(--emerald, #0d9e7a);
+  box-shadow: 0 0 0 3px rgba(13, 158, 122, 0.16);
+}
+
+.ux-filter-count {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 0.74rem;
+  opacity: 0.78;
+}
+
+.blog-card.ux-card-animating {
+  transition: opacity 0.24s var(--ux-ease-out), transform 0.24s var(--ux-ease-out);
+}
+
+.blog-card.ux-card-hidden-anim {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.ux-blog-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 24px;
+  border-radius: var(--radius-lg, 14px);
+  background: var(--surface, #fdfdfe);
+  border: 1px dashed var(--hairline-strong, rgba(39, 58, 79, 0.24));
+  color: var(--slate, #4a5c6e);
+}
+
+/* --------------------------------------------------------------------------
+   6. Mobile Reviews Carousel Controls (embla-carousel UX)
+   -------------------------------------------------------------------------- */
+.ux-reviews-controls {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .reviews-grid.ux-carousel-ready {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+
+  .reviews-grid.ux-carousel-ready::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reviews-grid.ux-carousel-ready > .review-item {
+    flex: 0 0 88%;
+    scroll-snap-align: center;
+  }
+
+  .ux-reviews-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .ux-carousel-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.22));
+    background: var(--surface, #fdfdfe);
+    color: var(--teal-950, #1b2a3a);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .ux-carousel-btn:hover {
+    border-color: var(--emerald, #0d9e7a);
+    color: var(--emerald-dark, #053327);
+  }
+
+  .ux-carousel-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .ux-carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    border: none;
+    padding: 0;
+    background: rgba(39, 58, 79, 0.22);
+    cursor: pointer;
+    transition: width 0.22s var(--ux-ease-out), background-color 0.22s ease;
+  }
+
+  .ux-carousel-dot.is-active {
+    width: 22px;
+    background: var(--emerald, #0d9e7a);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Article Table of Contents & Share Action (degenerative-changes-mri.html)
+   -------------------------------------------------------------------------- */
+.ux-article-toc {
+  margin: 0 0 28px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md, 12px);
+  background: var(--teal-50, #f4f7f9);
+  border: 1px solid var(--hairline, rgba(39, 58, 79, 0.14));
+}
+
+.ux-article-toc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ux-article-toc-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-700, #2b728d);
+}
+
+.ux-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(13, 158, 122, 0.34);
+  background: var(--emerald-soft, #e6f7f2);
+  color: var(--emerald-dark, #053327);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.14s ease;
+}
+
+.ux-share-btn:hover {
+  background: var(--emerald, #0d9e7a);
+  color: var(--emerald-ink, #041a14);
+}
+
+.ux-article-toc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ux-article-toc-link {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline, rgba(39, 58, 79, 0.14));
+  background: var(--surface, #fdfdfe);
+  color: var(--slate, #4a5c6e);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.ux-article-toc-link:hover,
+.ux-article-toc-link.is-active {
+  background: var(--emerald, #0d9e7a);
+  border-color: var(--emerald, #0d9e7a);
+  color: var(--emerald-ink, #041a14);
+}
+
+/* --------------------------------------------------------------------------
+   8. Inline Copy Chips in Contact Section
+   -------------------------------------------------------------------------- */
+.ux-contact-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ux-copy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(5, 51, 39, 0.28);
+  background: rgba(255, 255, 255, 0.90);
+  color: var(--emerald-ink, #041a14);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.ux-copy-chip:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   9. Floating Tooltip (floating-ui UX)
+   -------------------------------------------------------------------------- */
+.ux-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--ux-z-tooltip);
+  max-width: 260px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: var(--teal-950, #1b2a3a);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: 0 10px 24px rgba(13, 31, 51, 0.24);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 4px, 0) scale(0.96);
+  transition: opacity 0.15s ease, transform 0.15s var(--ux-ease-out);
+}
+
+.ux-tooltip.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   10. Stacked Toast Notifications (sonner UX)
+   -------------------------------------------------------------------------- */
+.ux-toaster {
+  position: fixed;
+  right: 20px;
+  bottom: 76px;
+  z-index: var(--ux-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(340px, calc(100vw - 28px));
+  pointer-events: none;
+}
+
+.ux-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(5, 51, 39, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(167, 243, 208, 0.28);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(4, 18, 14, 0.30);
+  animation: uxToastIn 0.24s var(--ux-ease-out);
+}
+
+.ux-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.ux-toast-icon {
+  color: var(--emerald-mint, #a7f3d0);
+  flex-shrink: 0;
+}
+
+@keyframes uxToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 767px) {
+  .ux-toaster {
+    right: auto;
+    left: 50%;
+    bottom: auto;
+    top: 74px;
+    transform: translateX(-50%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Command Palette Dialog (cmdk UX)
+   -------------------------------------------------------------------------- */
+.ux-cmdk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ux-z-modal);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(12vh, 88px) 16px 24px;
+  background: rgba(15, 25, 36, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s var(--ux-ease-out), visibility 0.2s;
+}
+
+.ux-cmdk-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ux-cmdk-dialog {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 14px;
+  background: rgba(253, 253, 254, 0.98);
+  border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.20));
+  box-shadow: 0 24px 60px rgba(13, 31, 51, 0.28);
+  overflow: hidden;
+  transform: translateY(-10px) scale(0.97);
+  transition: transform 0.22s var(--ux-ease-out);
+}
+
+.ux-cmdk-backdrop.is-open .ux-cmdk-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.ux-cmdk-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hairline, rgba(39, 58, 79, 0.12));
+}
+
+.ux-cmdk-head svg {
+  width: 18px;
+  height: 18px;
+  color: var(--emerald-dark, #053327);
+  flex-shrink: 0;
+}
+
+.ux-cmdk-input {
+  flex: 1 1 auto;
+  border: none;
+  background: transparent;
+  color: var(--teal-950, #1b2a3a);
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 500;
+  outline: none;
+}
+
+.ux-cmdk-input::placeholder {
+  color: var(--muted, #5c6f82);
+}
+
+.ux-cmdk-esc {
+  border: 1px solid var(--hairline, rgba(39, 58, 79, 0.18));
+  background: var(--teal-50, #f4f7f9);
+  color: var(--slate, #4a5c6e);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ux-cmdk-list {
+  max-height: min(56vh, 400px);
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.ux-cmdk-group {
+  padding: 6px 10px 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-700, #2b728d);
+}
+
+.ux-cmdk-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--ink, #273a4f);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.ux-cmdk-item.is-selected,
+.ux-cmdk-item:hover {
+  background: var(--emerald-soft, #e6f7f2);
+  color: var(--emerald-dark, #053327);
+}
+
+.ux-cmdk-item-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--slate, #4a5c6e);
+}
+
+.ux-cmdk-empty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--slate, #4a5c6e);
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. Mobile Quick-Book Bottom Sheet (vaul UX)
+   -------------------------------------------------------------------------- */
+.ux-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ux-z-modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(15, 25, 36, 0.52);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s;
+}
+
+.ux-sheet-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ux-sheet {
+  width: 100%;
+  max-width: 540px;
+  border-radius: 18px 18px 0 0;
+  background: var(--surface, #fdfdfe);
+  border-top: 3px solid var(--emerald, #0d9e7a);
+  padding: 10px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -16px 40px rgba(13, 31, 51, 0.24);
+  transform: translateY(100%);
+  transition: transform 0.28s var(--ux-ease-out);
+}
+
+.ux-sheet-backdrop.is-open .ux-sheet {
+  transform: translateY(0);
+}
+
+.ux-sheet-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(39, 58, 79, 0.22);
+  margin: 0 auto 14px;
+}
+
+.ux-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.ux-sheet-header h3 {
+  font-family: var(--font-editorial);
+  font-size: 1.35rem;
+  color: var(--teal-950, #1b2a3a);
+}
+
+.ux-sheet-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline, rgba(39, 58, 79, 0.16));
+  background: var(--teal-50, #f4f7f9);
+  color: var(--teal-950, #1b2a3a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ux-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ux-sheet-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline, rgba(39, 58, 79, 0.14));
+  background: var(--teal-50, #f4f7f9);
+  color: var(--teal-950, #1b2a3a);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.ux-sheet-action.is-primary {
+  background: var(--emerald, #0d9e7a);
+  border-color: var(--emerald, #0d9e7a);
+  color: var(--emerald-ink, #041a14);
+}
+
+.ux-sheet-action small {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ux-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  main .spotlight-grid::after {
+    animation: none !important;
+  }
+}
