@@ -779,7 +779,7 @@
   /* ------------------------------------------------------------------------
      12. Command Palette Modal (Cmd/Ctrl+K)
      ------------------------------------------------------------------------ */
-  const isHome = !window.location.pathname.endsWith('blog.html') && !window.location.pathname.endsWith('degenerative-changes-mri.html');
+  const isHome = !/\/(blog|degenerative-changes-mri|physiotherapist-jp-nagar|physiotherapist-jayanagar)(\.html)?$/i.test(window.location.pathname);
   const homePrefix = isHome ? '' : 'index.html';
 
   const cmdItems = [
@@ -788,8 +788,10 @@
     { group: 'Book & Contact', title: 'Send an Email (drmidhunphysio@gmail.com)', sub: 'Detailed queries', href: 'mailto:drmidhunphysio@gmail.com' },
     { group: 'Book & Contact', title: 'Copy Phone Number (+91-9895365932)', sub: 'Copy to clipboard', action: () => copyWithToast('+91-9895365932', 'Phone copied') },
     { group: 'Book & Contact', title: 'Copy Email (drmidhunphysio@gmail.com)', sub: 'Copy to clipboard', action: () => copyWithToast('drmidhunphysio@gmail.com', 'Email copied') },
-    { group: 'Locations & Maps', title: 'Adhventha Hospital (Jayanagar)', sub: 'Get Google Maps directions', href: 'https://www.google.com/maps/dir/?api=1&destination=12.9177546,77.5772003', external: true },
-    { group: 'Locations & Maps', title: 'GVG InVivo Hospital (JP Nagar)', sub: 'Get Google Maps directions', href: 'https://www.google.com/maps/dir/?api=1&destination=12.8918876,77.5797124', external: true },
+    { group: 'Locations & Maps', title: 'Physiotherapist in JP Nagar (GVG InVivo Hospital)', sub: 'JP Nagar 7th Phase clinic guide & directions', href: 'physiotherapist-jp-nagar.html' },
+    { group: 'Locations & Maps', title: 'Physiotherapist in Jayanagar (Adhventha Hospital)', sub: 'Jayanagar 8th Block clinic guide & directions', href: 'physiotherapist-jayanagar.html' },
+    { group: 'Locations & Maps', title: 'Directions: Adhventha Hospital (Jayanagar)', sub: 'Get Google Maps directions', href: 'https://www.google.com/maps/dir/?api=1&destination=12.9177546,77.5772003', external: true },
+    { group: 'Locations & Maps', title: 'Directions: GVG InVivo Hospital (JP Nagar)', sub: 'Get Google Maps directions', href: 'https://www.google.com/maps/dir/?api=1&destination=12.8918876,77.5797124', external: true },
     { group: 'Locations & Maps', title: 'Hospital Locations & Mini Maps', sub: 'View clinic details', href: homePrefix + '#locations' },
     { group: 'Treatments & Conditions', title: 'McKenzie Method (MDT) & Mulligan MWM', sub: 'Specialized techniques', href: homePrefix + '#expertise' },
     { group: 'Treatments & Conditions', title: 'Sports Injuries, Back/Neck Pain & Sciatica', sub: 'Conditions we treat', href: homePrefix + '#areas' },

@@ -1175,24 +1175,24 @@ body .hero-main-cta {
 
 main .hero-main-cta,
 main .about-cta-stack .btn-navy {
-  background: var(--emerald);
-  border-color: var(--emerald);
-  color: var(--emerald-ink);
+  background: var(--emerald-surface);
+  border-color: var(--emerald-surface);
+  color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 6px 16px -4px var(--emerald-shadow);
+  box-shadow: 0 6px 16px -4px rgba(7, 71, 54, 0.28);
 }
 
 main .hero-main-cta:hover,
 main .about-cta-stack .btn-navy:hover {
-  background: var(--emerald-bright);
-  border-color: var(--emerald-bright);
-  color: var(--emerald-ink);
-  box-shadow: 0 10px 22px -4px var(--emerald-shadow);
+  background: var(--emerald-deep);
+  border-color: var(--emerald-deep);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -4px rgba(7, 71, 54, 0.36);
 }
 
 main .hero-main-cta .nav-ripple,
 main .about-cta-stack .btn-navy .nav-ripple {
-  background: rgba(4, 26, 20, 0.16);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 #contact.contact .contact-cta-box {

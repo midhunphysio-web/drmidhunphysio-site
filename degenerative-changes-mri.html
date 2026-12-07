@@ -39,9 +39,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/theme.css?v=20261207">
-<link rel="stylesheet" href="assets/nav.css?v=20261207">
-<link rel="stylesheet" href="assets/ux.css?v=20261207">
+<link rel="stylesheet" href="assets/theme.css?v=20261207-2">
+<link rel="stylesheet" href="assets/nav.css?v=20261207-2">
+<link rel="stylesheet" href="assets/ux.css?v=20261207-2">
 
 <!-- JSON-LD Article + FAQ Schema -->
 <script type="application/ld+json">
@@ -630,7 +630,19 @@
       </div>
       <a href="index.html#approach" class="desktop-link">Approach</a>
       <a href="index.html#reviews" class="desktop-link">Reviews</a>
-      <a href="index.html#locations" class="desktop-link">Locations</a>
+      <div class="nav-dropdown-item">
+        <button class="desktop-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="desktop-drop-locations">
+          <span>Locations</span>
+          <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="desktop-dropdown-menu" id="desktop-drop-locations" role="menu" aria-label="Locations Submenu">
+          <a href="physiotherapist-jp-nagar.html" class="dropdown-item" role="menuitem">JP Nagar (GVG InVivo Hospital)</a>
+          <a href="physiotherapist-jayanagar.html" class="dropdown-item" role="menuitem">Jayanagar (Adhventha Hospital)</a>
+          <a href="index.html#locations" class="dropdown-item" role="menuitem">All Locations &amp; Video Consults</a>
+        </div>
+      </div>
       <a href="index.html#faq" class="desktop-link">FAQ</a>
       <div class="nav-dropdown-item">
         <button class="desktop-dropdown-btn active" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="desktop-drop-blog">
@@ -721,8 +733,18 @@
         <li class="mobile-menu-item">
           <a href="index.html#reviews" class="mobile-link">Patient Reviews</a>
         </li>
-        <li class="mobile-menu-item">
-          <a href="index.html#locations" class="mobile-link">Hospital Locations</a>
+        <li class="mobile-menu-item mobile-accordion">
+          <button class="mobile-accordion-btn" type="button" aria-expanded="false" aria-controls="mobile-acc-locations">
+            <span>Hospital Locations</span>
+            <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="mobile-accordion-panel" id="mobile-acc-locations" hidden>
+            <div class="mobile-sublinks-wrapper">
+              <a href="physiotherapist-jp-nagar.html" class="mobile-sublink">JP Nagar (GVG InVivo Hospital)</a>
+              <a href="physiotherapist-jayanagar.html" class="mobile-sublink">Jayanagar (Adhventha Hospital)</a>
+              <a href="index.html#locations" class="mobile-sublink">Maps &amp; Video Consults</a>
+            </div>
+          </div>
         </li>
         <li class="mobile-menu-item">
           <a href="index.html#faq" class="mobile-link">FAQ</a>
@@ -1192,14 +1214,16 @@
     </div>
     <div class="footer-meta">
       <span>&copy; <span id="year"></span> Dr. Midhun Valiya Parambil, Physiotherapist, Bengaluru</span>
+      <a href="physiotherapist-jp-nagar.html">JP Nagar Clinic</a>
+      <a href="physiotherapist-jayanagar.html">Jayanagar Clinic</a>
       <a href="tel:+919895365932">+91-9895365932</a>
       <a href="mailto:drmidhunphysio@gmail.com">drmidhunphysio@gmail.com</a>
     </div>
   </div>
 </footer>
 
-<script src="assets/nav.js?v=20261207"></script>
-<script src="assets/ux.js?v=20261207"></script>
+<script src="assets/nav.js?v=20261207-2"></script>
+<script src="assets/ux.js?v=20261207-2"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>

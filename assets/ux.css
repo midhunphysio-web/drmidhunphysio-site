@@ -114,9 +114,9 @@
 }
 
 .ux-top-btn:hover {
-  background: var(--emerald, #0d9e7a);
-  color: var(--emerald-ink, #041a14);
-  border-color: var(--emerald, #0d9e7a);
+  background: var(--emerald-surface, #075e48);
+  color: #ffffff;
+  border-color: var(--emerald-surface, #075e48);
   transform: translateY(-2px);
 }
 
@@ -131,8 +131,9 @@
   display: none;
   padding: 11px 18px;
   border-radius: 9999px;
-  background: var(--emerald, #0d9e7a);
-  color: var(--emerald-ink, #041a14);
+  background: var(--emerald-surface, #075e48);
+  color: #ffffff;
+  border: 1px solid rgba(5, 51, 39, 0.32);
   font-size: 0.9rem;
   box-shadow: 0 10px 26px rgba(5, 51, 39, 0.28);
   opacity: 0;
@@ -1099,9 +1100,9 @@ dialog::backdrop {
 }
 
 .ux-sheet-action.is-primary {
-  background: var(--emerald, #0d9e7a);
-  border-color: var(--emerald, #0d9e7a);
-  color: var(--emerald-ink, #041a14);
+  background: var(--emerald-surface, #075e48);
+  border-color: var(--emerald-surface, #075e48);
+  color: #ffffff;
 }
 
 .ux-sheet-action small {
