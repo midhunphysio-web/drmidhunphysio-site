@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/theme.css?v=20261205c">
+<link rel="stylesheet" href="assets/theme.css?v=20261207">
 <link rel="stylesheet" href="assets/nav.css?v=20261207">
 <link rel="stylesheet" href="assets/ux.css?v=20261207">
 
@@ -406,8 +406,9 @@
 
   /* CTA Banner */
   .cta-banner {
-    background: var(--emerald, #0d9e7a);
+    background: linear-gradient(135deg, var(--emerald-surface, #075e48) 0%, var(--emerald-deep, #074736) 100%);
     color: #ffffff;
+    border: 1px solid rgba(167, 243, 208, 0.22);
     border-radius: var(--radius-lg);
     padding: 36px;
     margin: 48px 0 20px;
@@ -443,7 +444,7 @@
   }
 
   .cta-banner p {
-    color: #f4fffb;
+    color: #e8fbf4;
     font-weight: 500;
     font-size: 0.98rem;
     margin-bottom: 22px;
@@ -481,22 +482,22 @@
 
   .btn-banner-ghost {
     background: transparent;
-    border-color: var(--emerald-ink, #041a14);
-    color: var(--emerald-ink, #041a14);
+    border-color: rgba(167, 243, 208, 0.55);
+    color: #ffffff;
     font-weight: 700;
   }
 
   .btn-banner-ghost:hover {
-    background: rgba(5, 51, 39, 0.14);
-    border-color: var(--emerald-dark, #053327);
-    color: var(--emerald-ink, #041a14);
+    background: rgba(167, 243, 208, 0.14);
+    border-color: var(--emerald-mint, #a7f3d0);
+    color: #ffffff;
   }
 
   .cta-banner-meta {
     margin-top: 18px;
     margin-bottom: 0 !important;
     font-size: 0.86rem !important;
-    color: var(--emerald-ink, #041a14) !important;
+    color: var(--emerald-mint, #a7f3d0) !important;
     font-weight: 500 !important;
   }
 

@@ -729,8 +729,9 @@ dialog::backdrop {
 }
 
 .ux-share-btn:hover {
-  background: var(--emerald, #0d9e7a);
-  color: var(--emerald-ink, #041a14);
+  background: var(--emerald-surface, #075e48);
+  border-color: var(--emerald-surface, #075e48);
+  color: #ffffff;
 }
 
 .ux-article-toc-list {
@@ -758,9 +759,9 @@ dialog::backdrop {
 
 .ux-article-toc-link:hover,
 .ux-article-toc-link:is(:target-current, .target-current, .is-active) {
-  background: var(--emerald, #0d9e7a);
-  border-color: var(--emerald, #0d9e7a);
-  color: var(--emerald-ink, #041a14);
+  background: var(--emerald-surface, #075e48);
+  border-color: var(--emerald-surface, #075e48);
+  color: #ffffff;
 }
 
 /* --------------------------------------------------------------------------

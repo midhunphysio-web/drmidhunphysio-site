@@ -24,6 +24,7 @@
   --emerald-bright: #18c48d;
   --emerald-bright-hover: #22d39b;
   --emerald-deep: #074736;
+  --emerald-surface: #075e48;
   --emerald-dark: #053327;
   --emerald-ink: #041a14;
   --emerald-mint: #a7f3d0;
@@ -671,9 +672,9 @@ footer.site-footer .social-row {
   overflow: hidden;
 }
 
-/* Appointments / Contact Section (#0d9e7a background with crisp white & mint-pill contrast) */
+/* Appointments / Contact Section (deep emerald surface with crisp AAA white & mint contrast) */
 #contact.contact {
-  background: var(--emerald);
+  background: linear-gradient(135deg, var(--emerald-surface) 0%, var(--emerald-deep) 100%);
   color: #ffffff;
 }
 
@@ -702,7 +703,7 @@ footer.site-footer .social-row {
 }
 
 #contact.contact .section-sub {
-  color: #f4fffb;
+  color: #e8fbf4;
   font-weight: 500;
   text-shadow: 0 1px 2px rgba(5, 51, 39, 0.18);
 }
@@ -754,7 +755,7 @@ footer.site-footer .social-row {
 }
 
 #contact.contact .contact-card span {
-  color: #e6fff7;
+  color: #e8fbf4;
 }
 
 #contact.contact .contact-cta-box {
@@ -775,7 +776,7 @@ footer.site-footer .social-row {
 }
 
 #contact.contact .contact-cta-box p {
-  color: #f4fffb;
+  color: #e8fbf4;
   font-weight: 500;
   text-shadow: 0 1px 2px rgba(5, 51, 39, 0.18);
 }
@@ -809,14 +810,15 @@ footer.site-footer .social-row {
 }
 
 #contact.contact .social-icon {
-  color: #064e3b;
-  border-color: rgba(4, 18, 14, 0.16);
+  background: rgba(5, 51, 39, 0.65);
+  color: #e8fbf4;
+  border-color: rgba(167, 243, 208, 0.32);
 }
 
 #contact.contact .social-icon:hover {
-  background: #04120e;
-  border-color: #04120e;
-  color: var(--on-accent);
+  background: var(--emerald-ink);
+  border-color: var(--emerald-mint);
+  color: #ffffff;
 }
 
 /* ==========================================================================
@@ -1000,12 +1002,12 @@ main .faq-list {
 }
 
 main .loc-note-video {
-  border: none;
+  border: 1px solid rgba(167, 243, 208, 0.22);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  background: var(--emerald);
-  color: var(--emerald-ink);
+  background: linear-gradient(135deg, var(--emerald-surface) 0%, var(--emerald-deep) 100%);
+  color: #e8fbf4;
   font-weight: 500;
   align-items: center;
 }
@@ -1015,13 +1017,14 @@ main .loc-note-video svg {
   height: 34px;
   padding: 7px;
   border-radius: var(--radius-sm);
-  background: var(--emerald-dark);
+  background: rgba(167, 243, 208, 0.14);
+  border: 1px solid rgba(167, 243, 208, 0.30);
   color: var(--emerald-mint);
   margin-top: 0;
 }
 
 main .loc-note-video strong {
-  color: var(--emerald-dark);
+  color: #ffffff;
   font-weight: 700;
 }
 
@@ -1047,13 +1050,13 @@ main .about-portrait-card {
 }
 
 main .spotlight-grid {
-  border: none;
+  border: 1px solid rgba(167, 243, 208, 0.22);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-ambient);
   padding: 36px;
   overflow: hidden;
   grid-template-columns: minmax(0, 1fr);
-  background: var(--emerald);
+  background: linear-gradient(135deg, var(--emerald-surface) 0%, var(--emerald-deep) 100%);
   color: #ffffff;
 }
 
@@ -1075,7 +1078,7 @@ main .spotlight-body h2 {
 }
 
 main .spotlight-body p {
-  color: #f4fffb;
+  color: #e8fbf4;
   font-weight: 500;
   text-shadow: 0 1px 2px rgba(5, 51, 39, 0.16);
 }
@@ -1093,13 +1096,14 @@ main .spotlight-actions .btn-navy:hover {
 }
 
 main .spotlight-secondary-link {
-  color: var(--emerald-ink);
+  color: var(--emerald-mint);
   font-weight: 700;
-  text-decoration-color: var(--emerald-ink);
+  text-decoration-color: rgba(167, 243, 208, 0.65);
 }
 
 main .spotlight-secondary-link:hover {
-  color: var(--emerald-dark);
+  color: #ffffff;
+  text-decoration-color: #ffffff;
 }
 
 main .spotlight-grid:hover,
