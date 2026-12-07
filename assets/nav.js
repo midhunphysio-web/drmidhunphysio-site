@@ -297,13 +297,16 @@
     const desktopNav = document.querySelector('.desktop-nav');
     let syncActiveGlide = null;
 
-    // Header elevation on scroll
-    function updateHeaderScroll() {
-      if (!siteHeader) return;
-      siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+    // Header elevation fallback for browsers without @container scroll-state(scrollable: top)
+    const supportsScrollState = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('container-type', 'scroll-state');
+    if (!supportsScrollState) {
+      function updateHeaderScroll() {
+        if (!siteHeader) return;
+        siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+      }
+      window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+      updateHeaderScroll();
     }
-    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-    updateHeaderScroll();
 
     // Tactile click ripple helper
     function triggerRipple(el, event) {
@@ -345,11 +348,15 @@
     });
 
     if (desktopNav) {
+      const supportsScrollTargetGroup = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('scroll-target-group', 'auto');
       const glidePill = document.createElement('span');
       glidePill.className = 'nav-glide-pill';
       glidePill.setAttribute('aria-hidden', 'true');
       desktopNav.prepend(glidePill);
       desktopNav.classList.add('has-glide');
+      if (supportsScrollTargetGroup) {
+        desktopNav.classList.add('has-native-scrollspy');
+      }
 
       const navTriggers = Array.from(
         desktopNav.querySelectorAll('.desktop-link, .desktop-dropdown-btn')
@@ -372,7 +379,17 @@
       }
 
       function getCurrentActiveTrigger() {
-        return desktopNav.querySelector('.desktop-link.active, .desktop-dropdown-btn.active');
+        const clsActive = desktopNav.querySelector('.desktop-link.active, .desktop-dropdown-btn.active');
+        if (clsActive) return clsActive;
+        if (supportsScrollTargetGroup) {
+          try {
+            const nativeTarget = desktopNav.querySelector('.desktop-link:target-current');
+            if (nativeTarget) return nativeTarget;
+            const subTarget = desktopNav.querySelector('.nav-dropdown-item:has(.dropdown-item:target-current) .desktop-dropdown-btn');
+            if (subTarget) return subTarget;
+          } catch (_e) {}
+        }
+        return null;
       }
 
       syncActiveGlide = function () {
@@ -423,9 +440,15 @@
       });
 
       function setActiveTrigger(targetTrigger, forceGlide) {
-        navTriggers.forEach((t) => t.classList.remove('active'));
+        navTriggers.forEach((t) => {
+          t.classList.remove('active', 'target-current');
+          t.removeAttribute('aria-current');
+        });
         if (targetTrigger) {
-          targetTrigger.classList.add('active');
+          targetTrigger.classList.add('active', 'target-current');
+          if (targetTrigger.tagName === 'A') {
+            targetTrigger.setAttribute('aria-current', 'location');
+          }
           if (!isHoveringNav || forceGlide) {
             moveGlideTo(targetTrigger);
           }
@@ -433,18 +456,20 @@
       }
 
       // Update immediately when clicking in-page nav or dropdown links
-      desktopNav.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', () => {
-          const parentDropdown = anchor.closest('.nav-dropdown-item');
-          const ownerTrigger = parentDropdown
-            ? parentDropdown.querySelector('.desktop-dropdown-btn')
-            : anchor;
-          setActiveTrigger(ownerTrigger, true);
+      if (!supportsScrollTargetGroup) {
+        desktopNav.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', () => {
+            const parentDropdown = anchor.closest('.nav-dropdown-item');
+            const ownerTrigger = parentDropdown
+              ? parentDropdown.querySelector('.desktop-dropdown-btn')
+              : anchor;
+            setActiveTrigger(ownerTrigger, true);
+          });
         });
-      });
+      }
 
-      if (sectionTargets.length > 0 && 'IntersectionObserver' in window) {
-        // Default Home active at top of index page if nothing else is marked active
+      if (!supportsScrollTargetGroup && sectionTargets.length > 0 && 'IntersectionObserver' in window) {
+        // Fallback scroll-spy for browsers without CSS scroll-target-group: auto
         if (!getCurrentActiveTrigger()) {
           setActiveTrigger(sectionTargets[0].trigger);
         }

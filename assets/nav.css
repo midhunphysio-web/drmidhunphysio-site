@@ -76,6 +76,16 @@ header.site-header.is-scrolled {
   box-shadow: 0 8px 24px -10px rgba(27, 42, 58, 0.14);
 }
 
+@supports (container-type: scroll-state) {
+  @container scroll-state(scrollable: top) {
+    header.site-header {
+      background: rgba(250, 250, 250, 0.98);
+      border-bottom-color: var(--nav-border-strong);
+      box-shadow: 0 8px 24px -10px rgba(27, 42, 58, 0.14);
+    }
+  }
+}
+
 .site-header .nav-wrap {
   display: flex;
   align-items: center;
@@ -182,6 +192,7 @@ header.site-header.is-scrolled {
   margin: 0;
   padding: 0;
   font-family: var(--nav-font-sans);
+  scroll-target-group: auto;
 }
 
 /* Fluid gliding highlight & active ink bar managed by nav.js */
@@ -275,6 +286,12 @@ header.site-header.is-scrolled {
   display: none;
 }
 
+.desktop-nav.has-native-scrollspy .desktop-link:is(:target-current, .target-current)::after,
+.desktop-nav.has-native-scrollspy .nav-dropdown-item:has(.dropdown-item:is(:target-current, .target-current)) .desktop-dropdown-btn::after {
+  display: block;
+  transform: scaleX(1);
+}
+
 .desktop-link:hover,
 .desktop-dropdown-btn:hover,
 .desktop-link:focus-visible,
@@ -291,7 +308,9 @@ header.site-header.is-scrolled {
 .desktop-link:hover::after,
 .desktop-dropdown-btn:hover::after,
 .desktop-link.active::after,
-.desktop-dropdown-btn.active::after {
+.desktop-dropdown-btn.active::after,
+.desktop-link:is(:target-current, .target-current)::after,
+.nav-dropdown-item:has(.dropdown-item:is(:target-current, .target-current)) .desktop-dropdown-btn::after {
   transform: scaleX(1);
 }
 
@@ -309,6 +328,8 @@ header.site-header.is-scrolled {
 
 .desktop-link.active,
 .desktop-dropdown-btn.active,
+.desktop-link:is(:target-current, .target-current),
+.nav-dropdown-item:has(.dropdown-item:is(:target-current, .target-current)) .desktop-dropdown-btn,
 .nav-dropdown-item.is-open .desktop-dropdown-btn {
   color: var(--navy-cta, #173a5e);
   font-weight: 700;
@@ -317,7 +338,9 @@ header.site-header.is-scrolled {
 .desktop-nav:not(.has-glide) .desktop-link:hover,
 .desktop-nav:not(.has-glide) .desktop-dropdown-btn:hover,
 .desktop-nav:not(.has-glide) .desktop-link.active,
-.desktop-nav:not(.has-glide) .desktop-dropdown-btn.active {
+.desktop-nav:not(.has-glide) .desktop-dropdown-btn.active,
+.desktop-nav.has-native-scrollspy .desktop-link:is(:target-current, .target-current),
+.desktop-nav.has-native-scrollspy .nav-dropdown-item:has(.dropdown-item:is(:target-current, .target-current)) .desktop-dropdown-btn {
   background-color: var(--nav-teal-100);
 }
 

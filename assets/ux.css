@@ -43,6 +43,30 @@
   will-change: transform;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes ux-grow-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .ux-scroll-progress-bar {
+      animation: ux-grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+.ux-scroll-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 420px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 .ux-floating-actions {
   position: fixed;
   right: 20px;
@@ -120,6 +144,21 @@
   opacity: 1;
   transform: translateY(0);
   visibility: visible;
+}
+
+@supports (container-type: scroll-state) {
+  html {
+    container-type: scroll-state;
+  }
+
+  @container scroll-state(scrollable: top) {
+    .ux-top-btn,
+    .ux-mobile-book-fab {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      visibility: visible;
+    }
+  }
 }
 
 @media (max-width: 767px) {
@@ -356,42 +395,85 @@ main .spotlight-grid::after {
   background: var(--emerald-dark, #053327);
 }
 
+/* Pure CSS background scroll lock on native modal <dialog> top-layer */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes ux-dialog-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ux-dialog-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ux-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .ux-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: var(--ux-z-modal);
+  border: none;
+  padding: 24px;
+  margin: auto;
+  max-width: min(1100px, 94vw);
+  max-height: 92vh;
+  background: transparent;
+  color: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ux-lightbox::backdrop {
+  background: rgba(15, 25, 36, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: ux-dialog-fade 0.22s var(--ux-ease-out);
+}
+
+.ux-lightbox[open] {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: rgba(15, 25, 36, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.24s var(--ux-ease-out), visibility 0.24s;
-}
-
-.ux-lightbox.is-open {
-  opacity: 1;
-  visibility: visible;
 }
 
 .ux-lightbox-stage {
   position: relative;
-  max-width: min(1100px, 94vw);
+  max-width: min(1100px, 90vw);
   max-height: 82vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  transform: scale(0.95);
-  transition: transform 0.28s var(--ux-ease-out);
 }
 
-.ux-lightbox.is-open .ux-lightbox-stage {
-  transform: scale(1);
+.ux-lightbox[open] .ux-lightbox-stage {
+  animation: ux-dialog-pop 0.26s var(--ux-ease-out);
 }
 
 .ux-lightbox-img {
@@ -658,6 +740,7 @@ main .spotlight-grid::after {
   list-style: none;
   margin: 0;
   padding: 0;
+  scroll-target-group: auto;
 }
 
 .ux-article-toc-link {
@@ -674,7 +757,7 @@ main .spotlight-grid::after {
 }
 
 .ux-article-toc-link:hover,
-.ux-article-toc-link.is-active {
+.ux-article-toc-link:is(:target-current, .target-current, .is-active) {
   background: var(--emerald, #0d9e7a);
   border-color: var(--emerald, #0d9e7a);
   color: var(--emerald-ink, #041a14);
@@ -807,43 +890,32 @@ main .spotlight-grid::after {
 }
 
 /* --------------------------------------------------------------------------
-   11. Command Palette Dialog (cmdk UX)
+   11. Command Palette Dialog (cmdk UX - Native Top-Layer <dialog>)
    -------------------------------------------------------------------------- */
-.ux-cmdk-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--ux-z-modal);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: min(12vh, 88px) 16px 24px;
-  background: rgba(15, 25, 36, 0.52);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s var(--ux-ease-out), visibility 0.2s;
-}
-
-.ux-cmdk-backdrop.is-open {
-  opacity: 1;
-  visibility: visible;
-}
-
 .ux-cmdk-dialog {
-  width: 100%;
+  width: min(600px, calc(100vw - 32px));
   max-width: 600px;
+  max-height: calc(100dvh - 120px);
+  margin: min(12vh, 88px) auto auto;
+  padding: 0;
   border-radius: 14px;
   background: rgba(253, 253, 254, 0.98);
   border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.20));
   box-shadow: 0 24px 60px rgba(13, 31, 51, 0.28);
+  color: var(--teal-950, #1b2a3a);
   overflow: hidden;
-  transform: translateY(-10px) scale(0.97);
-  transition: transform 0.22s var(--ux-ease-out);
+  overscroll-behavior: contain;
 }
 
-.ux-cmdk-backdrop.is-open .ux-cmdk-dialog {
-  transform: translateY(0) scale(1);
+.ux-cmdk-dialog::backdrop {
+  background: rgba(15, 25, 36, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: ux-dialog-fade 0.2s var(--ux-ease-out);
+}
+
+.ux-cmdk-dialog[open] {
+  animation: ux-dialog-pop 0.22s var(--ux-ease-out);
 }
 
 .ux-cmdk-head {
@@ -941,42 +1013,33 @@ main .spotlight-grid::after {
 }
 
 /* --------------------------------------------------------------------------
-   12. Mobile Quick-Book Bottom Sheet (vaul UX)
+   12. Mobile Quick-Book Bottom Sheet (vaul UX - Native Top-Layer <dialog>)
    -------------------------------------------------------------------------- */
-.ux-sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--ux-z-modal);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  background: rgba(15, 25, 36, 0.52);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.22s ease, visibility 0.22s;
-}
-
-.ux-sheet-backdrop.is-open {
-  opacity: 1;
-  visibility: visible;
-}
-
 .ux-sheet {
-  width: 100%;
+  width: min(540px, 100vw);
   max-width: 540px;
+  max-height: 90dvh;
+  margin: auto auto 0;
+  border: none;
   border-radius: 18px 18px 0 0;
   background: var(--surface, #fdfdfe);
   border-top: 3px solid var(--emerald, #0d9e7a);
   padding: 10px 18px calc(20px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -16px 40px rgba(13, 31, 51, 0.24);
-  transform: translateY(100%);
-  transition: transform 0.28s var(--ux-ease-out);
+  color: var(--teal-950, #1b2a3a);
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
-.ux-sheet-backdrop.is-open .ux-sheet {
-  transform: translateY(0);
+.ux-sheet::backdrop {
+  background: rgba(15, 25, 36, 0.52);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: ux-dialog-fade 0.22s ease;
+}
+
+.ux-sheet[open] {
+  animation: ux-sheet-up 0.26s var(--ux-ease-out);
 }
 
 .ux-sheet-handle {
@@ -1147,6 +1210,40 @@ main .spotlight-grid::after {
   .ux-cursor-dot {
     display: none !important;
   }
+
+  .ux-lightbox::backdrop,
+  .ux-lightbox[open] .ux-lightbox-stage,
+  .ux-cmdk-dialog::backdrop,
+  .ux-cmdk-dialog[open],
+  .ux-sheet::backdrop,
+  .ux-sheet[open] {
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Below-the-Fold Rendering Deferral (content-visibility: auto)
+   Strictly applied below the initial viewport fold; paired with intrinsic size.
+   -------------------------------------------------------------------------- */
+.about,
+.spotlight,
+.expertise,
+.areas,
+.approach,
+.reviews,
+.locations,
+.faq,
+.contact,
+.cta-banner,
+.references-box,
+.blog-cta,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 520px;
+}
+
+picture {
+  display: contents;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1164,4 +1261,38 @@ main .spotlight-grid::after {
   .ux-cursor-dot {
     display: none !important;
   }
+
+  .ux-lightbox::backdrop,
+  .ux-lightbox[open] .ux-lightbox-stage,
+  .ux-cmdk-dialog::backdrop,
+  .ux-cmdk-dialog[open],
+  .ux-sheet::backdrop,
+  .ux-sheet[open] {
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Below-the-Fold Rendering Deferral (content-visibility: auto)
+   Strictly applied below the initial viewport fold; paired with intrinsic size.
+   -------------------------------------------------------------------------- */
+.about,
+.spotlight,
+.expertise,
+.areas,
+.approach,
+.reviews,
+.locations,
+.faq,
+.contact,
+.cta-banner,
+.references-box,
+.blog-cta,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 520px;
+}
+
+picture {
+  display: contents;
 }

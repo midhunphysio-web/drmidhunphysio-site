@@ -30,6 +30,23 @@
     return svg;
   }
 
+  // Fallback light-dismiss for Safari (browsers without <dialog closedby>)
+  function enableDialogLightDismissFallback(dialogEl) {
+    if ('closedBy' in HTMLDialogElement.prototype) return;
+    dialogEl.addEventListener('click', (event) => {
+      if (event.target !== dialogEl) return;
+      const rect = dialogEl.getBoundingClientRect();
+      const isDialogContent = (
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width
+      );
+      if (isDialogContent) return;
+      dialogEl.close();
+    });
+  }
+
   /* ------------------------------------------------------------------------
      1. Stacked Toast Notifications (Sonner UX)
      ------------------------------------------------------------------------ */
@@ -96,7 +113,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     3. Scroll Progress Bar, Smooth Lenis-Style Anchor Scroll & Back-to-Top
+     3. Scroll Progress Bar, Native Scroll-State FABs & Smooth Anchor Scroll
      ------------------------------------------------------------------------ */
   const progressWrap = document.createElement('div');
   progressWrap.className = 'ux-scroll-progress';
@@ -129,11 +146,6 @@
   floatActions.appendChild(mobileBookFab);
   document.body.appendChild(floatActions);
 
-  let lenisRafId = null;
-  let lenisTargetY = window.scrollY;
-  let lenisCurrentY = window.scrollY;
-  let modalOpenCount = 0;
-
   function smoothScrollToY(targetY) {
     const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const clamped = Math.max(0, Math.min(maxY, targetY));
@@ -144,51 +156,57 @@
     window.scrollTo({ top: clamped, behavior: 'smooth' });
   }
 
-  function stepLenisWheel() {
-    lenisCurrentY += (lenisTargetY - lenisCurrentY) * 0.14;
-    if (Math.abs(lenisTargetY - lenisCurrentY) < 0.6) {
-      window.scrollTo(0, lenisTargetY);
-      lenisRafId = null;
-      return;
+  // Fallback for scroll-driven progress bar when animation-timeline: scroll() is unsupported
+  const supportsScrollTimeline = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline', 'scroll()');
+  if (!supportsScrollTimeline && !reducedMotion) {
+    const updateScrollProgress = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+  }
+
+  // Fallback for @container scroll-state(scrollable: top) via IntersectionObserver top sentinel
+  const supportsScrollState = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('container-type', 'scroll-state');
+  if (!supportsScrollState) {
+    if ('IntersectionObserver' in window) {
+      const sentinel = document.createElement('div');
+      sentinel.className = 'ux-scroll-sentinel';
+      sentinel.setAttribute('aria-hidden', 'true');
+      document.body.prepend(sentinel);
+      const sentinelObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const showFloat = !entry.isIntersecting;
+          topBtn.classList.toggle('is-visible', showFloat);
+          mobileBookFab.classList.toggle('is-visible', showFloat);
+        });
+      });
+      sentinelObserver.observe(sentinel);
+    } else {
+      topBtn.classList.add('is-visible');
+      mobileBookFab.classList.add('is-visible');
     }
-    window.scrollTo(0, lenisCurrentY);
-    lenisRafId = requestAnimationFrame(stepLenisWheel);
   }
 
-  if (!reducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
-    window.addEventListener('wheel', (e) => {
-      if (modalOpenCount > 0 || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
-      if (e.target && e.target.closest && e.target.closest('.ux-cmdk-list, .mobile-nav-inner, .table-responsive, .reviews-grid')) {
-        return;
+  // Return focus to main region if a scroll-dependent floating control hides while focused
+  [topBtn, mobileBookFab].forEach((btn) => {
+    btn.addEventListener('focusout', (e) => {
+      if (e.relatedTarget) return;
+      if (window.getComputedStyle(btn).visibility === 'hidden') {
+        const focusTarget = document.getElementById('main-content') || document.querySelector('main') || document.body;
+        if (focusTarget && focusTarget !== document.body && !focusTarget.hasAttribute('tabindex')) {
+          focusTarget.setAttribute('tabindex', '-1');
+        }
+        if (focusTarget && typeof focusTarget.focus === 'function') {
+          focusTarget.focus({ preventScroll: true });
+        }
       }
-      if (Math.abs(e.deltaY) < 1) return;
-      e.preventDefault();
-      if (!lenisRafId) {
-        lenisCurrentY = window.scrollY;
-        lenisTargetY = window.scrollY;
-      }
-      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      lenisTargetY = Math.max(0, Math.min(maxY, lenisTargetY + e.deltaY));
-      if (!lenisRafId) {
-        lenisRafId = requestAnimationFrame(stepLenisWheel);
-      }
-    }, { passive: false });
-  }
-
-  function updateScrollUi() {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
-    progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
-    const showFloat = window.scrollY > 420;
-    topBtn.classList.toggle('is-visible', showFloat);
-    mobileBookFab.classList.toggle('is-visible', showFloat);
-  }
-
-  window.addEventListener('scroll', updateScrollUi, { passive: true });
-  updateScrollUi();
+    });
+  });
 
   topBtn.addEventListener('click', () => {
-    lenisRafId = null;
     smoothScrollToY(0);
   });
 
@@ -201,7 +219,6 @@
     const target = document.getElementById(hash.slice(1));
     if (!target) return;
     e.preventDefault();
-    lenisRafId = null;
     const header = document.getElementById('siteHeader');
     const offset = header ? header.getBoundingClientRect().height + 14 : 88;
     const y = target.getBoundingClientRect().top + window.scrollY - offset;
@@ -333,12 +350,10 @@
   );
 
   if (zoomImages.length > 0) {
-    const lightbox = document.createElement('div');
+    const lightbox = document.createElement('dialog');
     lightbox.className = 'ux-lightbox';
-    lightbox.setAttribute('role', 'dialog');
-    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('closedby', 'any');
     lightbox.setAttribute('aria-label', 'Enlarged clinical figure viewer');
-    lightbox.setAttribute('aria-hidden', 'true');
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
@@ -361,30 +376,22 @@
     lightbox.appendChild(closeBtn);
     lightbox.appendChild(stage);
     document.body.appendChild(lightbox);
-
-    let lastFocusedBeforeZoom = null;
+    enableDialogLightDismissFallback(lightbox);
 
     function closeLightbox() {
-      if (!lightbox.classList.contains('is-open')) return;
-      lightbox.classList.remove('is-open');
-      lightbox.setAttribute('aria-hidden', 'true');
-      modalOpenCount = Math.max(0, modalOpenCount - 1);
-      if (lastFocusedBeforeZoom && typeof lastFocusedBeforeZoom.focus === 'function') {
-        lastFocusedBeforeZoom.focus();
-      }
+      if (lightbox.open) lightbox.close();
     }
 
     function openLightbox(img) {
-      lastFocusedBeforeZoom = document.activeElement;
       stageImg.src = img.currentSrc || img.src;
       stageImg.alt = img.alt || 'Clinical image';
       const wrap = img.closest('.infographic-wrap');
       const capEl = wrap ? wrap.querySelector('.infographic-caption') : null;
       stageCaption.textContent = capEl ? capEl.textContent : (img.alt || '');
-      lightbox.classList.add('is-open');
-      lightbox.setAttribute('aria-hidden', 'false');
-      modalOpenCount += 1;
-      closeBtn.focus();
+      if (!lightbox.open) {
+        lightbox.showModal();
+        closeBtn.focus();
+      }
     }
 
     zoomImages.forEach((img) => {
@@ -416,12 +423,6 @@
 
     closeBtn.addEventListener('click', closeLightbox);
     stageImg.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
   }
 
   /* ------------------------------------------------------------------------
@@ -657,12 +658,20 @@
         articleContent.prepend(toc);
       }
 
-      if ('IntersectionObserver' in window) {
+      const supportsScrollTargetGroup = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('scroll-target-group', 'auto');
+      if (!supportsScrollTargetGroup && 'IntersectionObserver' in window) {
         const tocObserver = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             tocLinks.forEach((item) => {
-              item.link.classList.toggle('is-active', item.el === entry.target);
+              const active = item.el === entry.target;
+              item.link.classList.toggle('target-current', active);
+              item.link.classList.toggle('is-active', active);
+              if (active) {
+                item.link.setAttribute('aria-current', 'location');
+              } else {
+                item.link.removeAttribute('aria-current');
+              }
             });
           });
         }, { rootMargin: '-18% 0px -65% 0px' });
@@ -790,15 +799,10 @@
     { group: 'Guides & Articles', title: 'All Physiotherapy Articles & Blog', sub: 'Browse articles by topic', href: 'blog.html' }
   ];
 
-  const cmdBackdrop = document.createElement('div');
-  cmdBackdrop.className = 'ux-cmdk-backdrop';
-  cmdBackdrop.setAttribute('role', 'dialog');
-  cmdBackdrop.setAttribute('aria-modal', 'true');
-  cmdBackdrop.setAttribute('aria-label', 'Quick search and booking menu');
-  cmdBackdrop.setAttribute('aria-hidden', 'true');
-
-  const cmdDialog = document.createElement('div');
+  const cmdDialog = document.createElement('dialog');
   cmdDialog.className = 'ux-cmdk-dialog';
+  cmdDialog.setAttribute('closedby', 'any');
+  cmdDialog.setAttribute('aria-label', 'Quick search and booking menu');
 
   const cmdHead = document.createElement('div');
   cmdHead.className = 'ux-cmdk-head';
@@ -823,21 +827,14 @@
 
   cmdDialog.appendChild(cmdHead);
   cmdDialog.appendChild(cmdList);
-  cmdBackdrop.appendChild(cmdDialog);
-  document.body.appendChild(cmdBackdrop);
+  document.body.appendChild(cmdDialog);
+  enableDialogLightDismissFallback(cmdDialog);
 
   let selectedCmdIndex = 0;
   let visibleCmdButtons = [];
-  let lastFocusedCmdTrigger = null;
 
   function closeCmdk() {
-    if (!cmdBackdrop.classList.contains('is-open')) return;
-    cmdBackdrop.classList.remove('is-open');
-    cmdBackdrop.setAttribute('aria-hidden', 'true');
-    modalOpenCount = Math.max(0, modalOpenCount - 1);
-    if (lastFocusedCmdTrigger && typeof lastFocusedCmdTrigger.focus === 'function') {
-      lastFocusedCmdTrigger.focus();
-    }
+    if (cmdDialog.open) cmdDialog.close();
   }
 
   function runCmdItem(item) {
@@ -912,13 +909,12 @@
   }
 
   function openCmdk() {
-    lastFocusedCmdTrigger = document.activeElement;
     cmdInput.value = '';
     renderCmdList('');
-    cmdBackdrop.classList.add('is-open');
-    cmdBackdrop.setAttribute('aria-hidden', 'false');
-    modalOpenCount += 1;
-    setTimeout(() => cmdInput.focus(), 20);
+    if (!cmdDialog.open) {
+      cmdDialog.showModal();
+      cmdInput.focus();
+    }
   }
 
   document.querySelectorAll('.ux-cmdk-trigger').forEach((trigger) => {
@@ -926,9 +922,6 @@
   });
 
   cmdEsc.addEventListener('click', closeCmdk);
-  cmdBackdrop.addEventListener('click', (e) => {
-    if (e.target === cmdBackdrop) closeCmdk();
-  });
 
   cmdInput.addEventListener('input', () => renderCmdList(cmdInput.value));
   cmdInput.addEventListener('keydown', (e) => {
@@ -945,37 +938,27 @@
     } else if (e.key === 'Enter' && visibleCmdButtons[selectedCmdIndex]) {
       e.preventDefault();
       visibleCmdButtons[selectedCmdIndex].click();
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      closeCmdk();
     }
   });
 
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (cmdBackdrop.classList.contains('is-open')) {
+      if (cmdDialog.open) {
         closeCmdk();
       } else {
         openCmdk();
       }
-    } else if (e.key === 'Escape' && cmdBackdrop.classList.contains('is-open')) {
-      closeCmdk();
     }
   });
 
   /* ------------------------------------------------------------------------
-     13. Mobile Quick-Book Bottom Sheet (Vaul UX)
+     13. Mobile Quick-Book Bottom Sheet (Native Top-Layer <dialog>)
      ------------------------------------------------------------------------ */
-  const sheetBackdrop = document.createElement('div');
-  sheetBackdrop.className = 'ux-sheet-backdrop';
-  sheetBackdrop.setAttribute('role', 'dialog');
-  sheetBackdrop.setAttribute('aria-modal', 'true');
-  sheetBackdrop.setAttribute('aria-label', 'Book consultation options');
-  sheetBackdrop.setAttribute('aria-hidden', 'true');
-
-  const sheet = document.createElement('div');
+  const sheet = document.createElement('dialog');
   sheet.className = 'ux-sheet';
+  sheet.setAttribute('closedby', 'any');
+  sheet.setAttribute('aria-label', 'Book consultation options');
 
   const handle = document.createElement('div');
   handle.className = 'ux-sheet-handle';
@@ -1023,32 +1006,24 @@
   sheet.appendChild(handle);
   sheet.appendChild(sheetHeader);
   sheet.appendChild(sheetActions);
-  sheetBackdrop.appendChild(sheet);
-  document.body.appendChild(sheetBackdrop);
+  document.body.appendChild(sheet);
+  enableDialogLightDismissFallback(sheet);
 
   function closeSheet() {
-    if (!sheetBackdrop.classList.contains('is-open')) return;
-    sheetBackdrop.classList.remove('is-open');
-    sheetBackdrop.setAttribute('aria-hidden', 'true');
-    sheet.style.transform = '';
-    modalOpenCount = Math.max(0, modalOpenCount - 1);
-    mobileBookFab.focus();
+    if (sheet.open) sheet.close();
   }
 
   function openSheet() {
-    sheetBackdrop.classList.add('is-open');
-    sheetBackdrop.setAttribute('aria-hidden', 'false');
-    modalOpenCount += 1;
-    sheetClose.focus();
+    if (!sheet.open) {
+      sheet.showModal();
+      sheetClose.focus();
+    }
   }
 
   mobileBookFab.addEventListener('click', openSheet);
   sheetClose.addEventListener('click', closeSheet);
-  sheetBackdrop.addEventListener('click', (e) => {
-    if (e.target === sheetBackdrop) closeSheet();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeSheet();
+  sheet.addEventListener('close', () => {
+    sheet.style.transform = '';
   });
 
   // Swipe-down gesture to dismiss mobile drawer
