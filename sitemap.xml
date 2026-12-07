@@ -1,9 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://drmidhunphysio.in/</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://drmidhunphysio.in/assets/dr-midhun-physiotherapist-bangalore.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://drmidhunphysio.in/blog.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://drmidhunphysio.in/degenerative-changes-mri.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://drmidhunphysio.in/assets/blog/lumbar-mri-degenerative-changes.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drmidhunphysio.in/assets/blog/brinjikji-asymptomatic-mri-prevalence.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drmidhunphysio.in/assets/blog/normal-vs-degenerated-disc-model.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drmidhunphysio.in/assets/blog/natural-spinal-resilience.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drmidhunphysio.in/assets/blog/figure-2-the-mri-trap-cycle.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drmidhunphysio.in/assets/blog/figure-3-three-step-clinical-correlation-filter.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drmidhunphysio.in/assets/blog/spine-model-disc-prolapse-degeneration.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drmidhunphysio.in/assets/blog/figure-4-when-mri-is-indicated-red-flags.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drmidhunphysio.in/assets/blog/figure-5-spontaneous-disc-resorption-rates.svg</image:loc>
+    </image:image>
   </url>
 </urlset>
