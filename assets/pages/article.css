@@ -351,11 +351,11 @@
     color: var(--slate);
   }
 
-  /* CTA Banner */
+  /* CTA Banner (#3df2ce Aqua-Mint with AAA dark contrast) */
   .cta-banner {
-    background: linear-gradient(135deg, var(--emerald-surface, #075e48) 0%, var(--emerald-deep, #074736) 100%);
-    color: #ffffff;
-    border: 1px solid rgba(167, 243, 208, 0.22);
+    background: linear-gradient(135deg, #3df2ce 0%, #5cf5d7 100%);
+    color: #03221c;
+    border: 1px solid rgba(3, 34, 28, 0.18);
     border-radius: var(--radius-lg);
     padding: 36px;
     margin: 48px 0 20px;
@@ -370,9 +370,9 @@
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     overflow: hidden;
-    border: 3px solid var(--emerald-dark, #053327);
+    border: 3px solid #03221c;
     max-width: 140px;
-    background: var(--emerald-dark, #053327);
+    background: #03221c;
   }
 
   .cta-banner-avatar img {
@@ -385,13 +385,13 @@
   .cta-banner h3 {
     font-family: var(--font-display);
     font-size: 1.55rem;
-    color: #ffffff;
-    text-shadow: 0 1px 3px rgba(5, 51, 39, 0.22);
+    color: #03221c;
+    text-shadow: none;
     margin: 0 0 10px;
   }
 
   .cta-banner p {
-    color: #e8fbf4;
+    color: #063d32;
     font-weight: 500;
     font-size: 0.98rem;
     margin-bottom: 22px;
@@ -404,48 +404,50 @@
   }
 
   .cta-banner .btn-primary {
-    background: var(--emerald-dark, #053327);
-    border-color: var(--emerald-dark, #053327);
+    background: #03221c;
+    border-color: #03221c;
     color: #ffffff;
-    box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.30);
+    box-shadow: 0 8px 20px -4px rgba(3, 34, 28, 0.28);
   }
 
   .cta-banner .btn-primary:hover {
-    background: var(--emerald-deep, #074736);
-    border-color: var(--emerald-deep, #074736);
+    background: #054d3f;
+    border-color: #054d3f;
+    color: #3df2ce;
   }
 
   .cta-banner .btn-whatsapp {
-    background: var(--emerald-deep, #074736);
-    border-color: rgba(167, 243, 208, 0.35);
-    color: #ffffff;
-    box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.26);
+    background: #03221c;
+    border-color: #03221c;
+    color: #3df2ce;
+    box-shadow: 0 8px 20px -4px rgba(3, 34, 28, 0.24);
   }
 
   .cta-banner .btn-whatsapp:hover {
-    background: var(--emerald-dark, #053327);
-    border-color: var(--emerald-mint, #a7f3d0);
+    background: #054d3f;
+    border-color: #054d3f;
+    color: #ffffff;
   }
 
   .btn-banner-ghost {
     background: transparent;
-    border-color: rgba(167, 243, 208, 0.55);
-    color: #ffffff;
+    border-color: rgba(3, 34, 28, 0.45);
+    color: #03221c;
     font-weight: 700;
   }
 
   .btn-banner-ghost:hover {
-    background: rgba(167, 243, 208, 0.14);
-    border-color: var(--emerald-mint, #a7f3d0);
-    color: #ffffff;
+    background: rgba(3, 34, 28, 0.10);
+    border-color: #03221c;
+    color: #03221c;
   }
 
   .cta-banner-meta {
     margin-top: 18px;
     margin-bottom: 0 !important;
     font-size: 0.86rem !important;
-    color: var(--emerald-mint, #a7f3d0) !important;
-    font-weight: 500 !important;
+    color: #04332a !important;
+    font-weight: 600 !important;
   }
 
   /* References */

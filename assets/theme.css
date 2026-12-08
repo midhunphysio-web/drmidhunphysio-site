@@ -372,20 +372,21 @@ section {
   background: var(--whatsapp-hover);
 }
 
-/* Editorial Rectangular Navy CTAs (from scraped layout) */
+/* Editorial Primary Rectangular CTAs (#3df2ce Aqua-Mint + AAA Dark Ink) */
 .btn-navy {
-  background: var(--navy-cta);
-  color: var(--on-accent);
+  background: var(--emerald, #3df2ce);
+  color: var(--emerald-ink, #03221c);
   border-radius: 2px;
-  border-color: var(--navy-cta);
+  border-color: #0b7a64;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.01em;
 }
 
 .btn-navy:hover {
-  background: var(--navy-cta-hover);
-  border-color: var(--navy-cta-hover);
+  background: var(--emerald-hover, #25dec0);
+  border-color: #054d3f;
+  color: var(--emerald-ink, #03221c);
 }
 
 .btn-navy-outline {

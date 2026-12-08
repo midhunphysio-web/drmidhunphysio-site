@@ -212,11 +212,11 @@
     border: 1px solid var(--hairline);
   }
 
-  /* ===== Blog CTA ===== */
+  /* ===== Blog CTA (#3df2ce Aqua-Mint with AAA dark contrast) ===== */
   .blog-cta {
-    background: linear-gradient(135deg, var(--emerald-surface, #075e48) 0%, var(--emerald-deep, #074736) 100%);
+    background: linear-gradient(135deg, #3df2ce 0%, #5cf5d7 100%);
     border-top: none;
-    color: #ffffff;
+    color: #03221c;
     padding: 64px 0;
     text-align: center;
   }
@@ -224,13 +224,13 @@
   .blog-cta h2 {
     font-family: var(--font-display);
     font-size: clamp(1.55rem, 3vw, 2.1rem);
-    color: #ffffff;
-    text-shadow: 0 1px 3px rgba(5, 51, 39, 0.22);
+    color: #03221c;
+    text-shadow: none;
     margin-bottom: 10px;
   }
 
   .blog-cta p {
-    color: #e8fbf4;
+    color: #063d32;
     font-weight: 500;
     font-size: 1rem;
     max-width: 56ch;
@@ -245,40 +245,42 @@
   }
 
   .blog-cta .btn-primary {
-    background: var(--emerald-dark, #053327);
-    border-color: var(--emerald-dark, #053327);
+    background: #03221c;
+    border-color: #03221c;
     color: #ffffff;
-    box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.30);
+    box-shadow: 0 8px 20px -4px rgba(3, 34, 28, 0.28);
   }
 
   .blog-cta .btn-primary:hover {
-    background: var(--emerald-deep, #074736);
-    border-color: var(--emerald-deep, #074736);
+    background: #054d3f;
+    border-color: #054d3f;
+    color: #3df2ce;
   }
 
   .blog-cta .btn-whatsapp {
-    background: var(--emerald-deep, #074736);
-    border-color: rgba(167, 243, 208, 0.35);
-    color: #ffffff;
-    box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.26);
+    background: #03221c;
+    border-color: #03221c;
+    color: #3df2ce;
+    box-shadow: 0 8px 20px -4px rgba(3, 34, 28, 0.24);
   }
 
   .blog-cta .btn-whatsapp:hover {
-    background: var(--emerald-dark, #053327);
-    border-color: var(--emerald-mint, #a7f3d0);
+    background: #054d3f;
+    border-color: #054d3f;
+    color: #ffffff;
   }
 
   .blog-cta .btn-outline {
     background: transparent;
-    border-color: rgba(167, 243, 208, 0.55);
-    color: #ffffff;
+    border-color: rgba(3, 34, 28, 0.45);
+    color: #03221c;
     font-weight: 700;
   }
 
   .blog-cta .btn-outline:hover {
-    background: rgba(167, 243, 208, 0.14);
-    border-color: var(--emerald-mint, #a7f3d0);
-    color: #ffffff;
+    background: rgba(3, 34, 28, 0.10);
+    border-color: #03221c;
+    color: #03221c;
   }
 
   @media (max-width: 1024px) {

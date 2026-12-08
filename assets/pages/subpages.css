@@ -108,15 +108,16 @@
 }
 
 .btn-navy {
-  background: var(--navy-cta, #173a5e);
-  color: #ffffff;
-  border: 1px solid var(--navy-cta, #173a5e);
+  background: var(--emerald, #3df2ce);
+  color: var(--emerald-ink, #03221c);
+  border: 1px solid #0b7a64;
+  font-weight: 700;
 }
 
 .btn-navy:hover {
-  background: var(--navy-cta-hover, #0f2b47);
-  border-color: var(--navy-cta-hover, #0f2b47);
-  color: #ffffff;
+  background: var(--emerald-hover, #25dec0);
+  border-color: #054d3f;
+  color: var(--emerald-ink, #03221c);
 }
 
 .btn-navy-outline {
@@ -154,42 +155,53 @@
 }
 
 .sp-band--emerald {
-  background: linear-gradient(135deg, #043b31 0%, #054d3f 54%, #076351 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #3df2ce 0%, #5cf5d7 100%);
+  color: #03221c;
 }
 
 .sp-band--emerald h2,
 .sp-band--emerald h3,
 .sp-band--emerald .sp-sec-head h2 {
-  color: #ffffff;
+  color: #03221c;
 }
 
 .sp-band--emerald p,
 .sp-band--emerald .sp-sec-head p {
-  color: #e2f6ef;
+  color: #063d32;
 }
 
 .sp-band--emerald .sp-eyebrow {
-  color: #3df2ce;
+  color: #04332a;
 }
 
 .sp-band--emerald .btn-primary {
-  background: #3df2ce;
-  color: #03221c;
-  border: 1.5px solid #3df2ce;
+  background: #03221c;
+  color: #ffffff;
+  border: 1.5px solid #03221c;
   box-shadow: none;
 }
 
 .sp-band--emerald .btn-primary:hover {
-  background: #5cf5d7;
-  border-color: #5cf5d7;
+  background: #054d3f;
+  border-color: #054d3f;
+  color: #3df2ce;
+}
+
+.sp-band--emerald .btn-whatsapp {
+  background: #03221c;
+  border: 1.5px solid #03221c;
+  color: #3df2ce;
+}
+
+.sp-band--emerald .btn-outline {
   color: #03221c;
+  border-color: rgba(3, 34, 28, 0.45);
 }
 
 .sp-band--emerald .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: #ffffff;
-  color: #ffffff;
+  background: rgba(3, 34, 28, 0.10);
+  border-color: #03221c;
+  color: #03221c;
 }
 
 .sp-sec-head {
@@ -914,8 +926,8 @@
 }
 
 .sp-contact-emerald {
-  background: linear-gradient(155deg, #064e3b 0%, #075e48 100%);
-  color: #f4fbf8;
+  background: linear-gradient(155deg, #3df2ce 0%, #5cf5d7 100%);
+  color: #03221c;
   padding: 36px 34px;
   display: flex;
   flex-direction: column;
@@ -924,14 +936,19 @@
 }
 
 .sp-contact-emerald h2,
-.sp-contact-emerald h3 {
+.sp-contact-emerald h3,
+.sp-contact-emerald .sp-eyebrow {
   font-family: var(--font-display);
-  color: #ffffff;
+  color: #03221c;
   margin: 0 0 10px;
 }
 
+.sp-contact-emerald .sp-eyebrow {
+  font-family: var(--font-sans);
+}
+
 .sp-contact-emerald p {
-  color: #d9f3ea;
+  color: #063d32;
   line-height: 1.65;
   margin: 0;
 }
@@ -948,13 +965,17 @@
   justify-content: space-between;
   gap: 10px;
   padding: 12px 14px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(3, 34, 28, 0.18);
   border-radius: 8px;
 }
 
+.sp-channel-row span {
+  color: #04332a;
+}
+
 .sp-channel-row a {
-  color: #ffffff;
+  color: #03221c;
   font-weight: 700;
   text-decoration: none;
 }
@@ -969,8 +990,8 @@
   font: inherit;
   font-size: 12.5px;
   font-weight: 700;
-  color: #053327;
-  background: #a7f3d0;
+  color: #ffffff;
+  background: #03221c;
   border: 0;
   border-radius: 6px;
   text-decoration: none;
@@ -980,10 +1001,21 @@
 
 .sp-copy-btn:hover,
 .sp-channel-row a.sp-copy-btn:hover {
-  background: #ffffff;
-  color: #053327;
+  background: #054d3f;
+  color: #3df2ce;
   text-decoration: none;
   transform: translateY(-1px);
+}
+
+.sp-contact-emerald .btn-outline {
+  color: #03221c;
+  border-color: rgba(3, 34, 28, 0.45);
+}
+
+.sp-contact-emerald .btn-outline:hover {
+  background: rgba(3, 34, 28, 0.10);
+  border-color: #03221c;
+  color: #03221c;
 }
 
 .sp-contact-info {

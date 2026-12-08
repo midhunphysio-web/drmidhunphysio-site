@@ -1248,6 +1248,28 @@ picture {
   display: contents;
 }
 
+/* Global Active UI Control Unification (#3df2ce fill + #03221c AAA dark ink) */
+.ux-section-tab.is-active,
+.ux-filter-pill.is-active,
+.ux-triage-pill.is-active,
+.ux-zone-btn.is-active,
+.ux-mri-age-btn.is-active,
+.ux-wa-chip.is-selected,
+.ux-quiz-opt.is-selected,
+.ux-magellan-link.is-active,
+.sp-topic-btn.is-active,
+.ux-article-toc-link:is(:target-current, .target-current, .is-active, [aria-current="location"]) {
+  background: #3df2ce !important;
+  border-color: #0b7a64 !important;
+  color: #03221c !important;
+  font-weight: 700;
+}
+
+.ux-zone-btn.is-active strong,
+.ux-zone-btn.is-active span {
+  color: #03221c !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ux-reveal {
     opacity: 1 !important;
@@ -2616,13 +2638,13 @@ dialog.ux-booking-sheet::backdrop {
   gap: 10px;
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid var(--hairline, rgba(39, 58, 79, 0.14));
 }
 
 .ux-comfort-label {
   font-size: 13.5px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--teal-950, #1b2a3a);
 }
 
 .ux-comfort-btn {
@@ -2630,17 +2652,17 @@ dialog.ux-booking-sheet::backdrop {
   font: inherit;
   font-size: 13px;
   font-weight: 700;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--teal-950, #1b2a3a);
+  background: #ffffff;
+  border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.25));
   border-radius: 999px;
   cursor: pointer;
 }
 
 .ux-comfort-btn[aria-pressed="true"] {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #053327;
+  background: #3df2ce;
+  border-color: #0b7a64;
+  color: #03221c;
 }
 
 /* Site-Wide Persisted Reading Comfort Modes */
@@ -2917,6 +2939,28 @@ html.ux-comfort-contrast body {
   .ux-rail-left {
     position: static;
   }
+}
+
+/* Global Active UI Control Unification (#3df2ce fill + #03221c AAA dark ink) */
+.ux-section-tab.is-active,
+.ux-filter-pill.is-active,
+.ux-triage-pill.is-active,
+.ux-zone-btn.is-active,
+.ux-mri-age-btn.is-active,
+.ux-wa-chip.is-selected,
+.ux-quiz-opt.is-selected,
+.ux-magellan-link.is-active,
+.sp-topic-btn.is-active,
+.ux-article-toc-link:is(:target-current, .target-current, .is-active, [aria-current="location"]) {
+  background: #3df2ce !important;
+  border-color: #0b7a64 !important;
+  color: #03221c !important;
+  font-weight: 700;
+}
+
+.ux-zone-btn.is-active strong,
+.ux-zone-btn.is-active span {
+  color: #03221c !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

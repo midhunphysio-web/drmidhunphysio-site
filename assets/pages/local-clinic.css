@@ -347,20 +347,20 @@
   }
 
   .local-cta-banner {
-    background: linear-gradient(135deg, var(--emerald-surface), var(--emerald-deep));
-    color: #ffffff;
+    background: linear-gradient(135deg, #3df2ce 0%, #5cf5d7 100%);
+    color: #03221c;
     padding: 52px 0;
   }
 
   .local-cta-banner h2 {
-    color: #ffffff;
+    color: #03221c;
     font-family: var(--font-display);
     font-size: clamp(1.6rem, 2.8vw, 2.2rem);
     margin-bottom: 10px;
   }
 
   .local-cta-banner p {
-    color: #e8fbf4;
+    color: #063d32;
     max-width: 64ch;
     margin-bottom: 22px;
   }
@@ -370,17 +370,18 @@
     align-items: center;
     gap: 8px;
     padding: 12px 20px;
-    background: var(--emerald-dark);
-    color: #ffffff;
-    border: 1px solid rgba(167, 243, 208, 0.35);
+    background: #03221c;
+    color: #3df2ce;
+    border: 1px solid #03221c;
     border-radius: var(--radius-sm);
     font-weight: 700;
     text-decoration: none;
   }
 
   .local-cta-banner .btn-dark-pill:hover {
-    background: var(--emerald-ink);
-    border-color: var(--emerald-mint);
+    background: #054d3f;
+    border-color: #054d3f;
+    color: #ffffff;
   }
 
   .footer-links {
