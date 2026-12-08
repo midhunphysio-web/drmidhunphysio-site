@@ -62,26 +62,26 @@ header.site-header {
   right: 0;
   width: 100%;
   z-index: var(--nav-z-header);
-  background: rgba(250, 250, 250, 0.96);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--nav-border);
+  background: var(--teal-100, #e9f1f7);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--nav-border-strong);
   box-shadow: none;
   transition: box-shadow 0.24s ease, background-color 0.24s ease, border-color 0.24s ease;
 }
 
 header.site-header.is-scrolled {
-  background: rgba(250, 250, 250, 0.98);
+  background: var(--teal-100, #e9f1f7);
   border-bottom-color: var(--nav-border-strong);
-  box-shadow: 0 8px 24px -10px rgba(27, 42, 58, 0.14);
+  box-shadow: 0 8px 24px -10px rgba(27, 42, 58, 0.16);
 }
 
 @supports (container-type: scroll-state) {
   @container scroll-state(scrollable: top) {
     header.site-header {
-      background: rgba(250, 250, 250, 0.98);
+      background: var(--teal-100, #e9f1f7);
       border-bottom-color: var(--nav-border-strong);
-      box-shadow: 0 8px 24px -10px rgba(27, 42, 58, 0.14);
+      box-shadow: 0 8px 24px -10px rgba(27, 42, 58, 0.16);
     }
   }
 }
@@ -203,8 +203,9 @@ header.site-header.is-scrolled {
   height: 36px;
   transform: translate3d(0, -50%, 0);
   border-radius: 6px;
-  background: rgba(43, 114, 141, 0.11);
+  background: var(--surface, #fdfdfe);
   border-bottom: 2px solid var(--navy-cta, #173a5e);
+  box-shadow: var(--nav-shadow-sm);
   pointer-events: none;
   opacity: 0;
   z-index: 0;
@@ -220,7 +221,7 @@ header.site-header.is-scrolled {
 }
 
 .nav-glide-pill.is-pressing {
-  background: rgba(23, 58, 94, 0.16);
+  background: var(--teal-50, #f4f7f9);
   border-bottom-color: var(--nav-coral, #b04440);
 }
 
@@ -233,9 +234,9 @@ header.site-header.is-scrolled {
   align-items: center;
   gap: 4px;
   padding: 8px 12px;
-  color: var(--nav-slate);
+  color: var(--teal-900, #273a4f);
   font-size: 0.92rem;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   background: transparent;
   border: 1px solid transparent;
@@ -296,7 +297,7 @@ header.site-header.is-scrolled {
 .desktop-dropdown-btn:hover,
 .desktop-link:focus-visible,
 .desktop-dropdown-btn:focus-visible {
-  color: var(--navy-cta, #173a5e);
+  color: var(--teal-950, #1b2a3a);
   outline: none;
 }
 
@@ -331,7 +332,7 @@ header.site-header.is-scrolled {
 .desktop-link:is(:target-current, .target-current),
 .nav-dropdown-item:has(.dropdown-item:is(:target-current, .target-current)) .desktop-dropdown-btn,
 .nav-dropdown-item.is-open .desktop-dropdown-btn {
-  color: var(--navy-cta, #173a5e);
+  color: var(--teal-950, #1b2a3a);
   font-weight: 700;
 }
 
@@ -341,7 +342,7 @@ header.site-header.is-scrolled {
 .desktop-nav:not(.has-glide) .desktop-dropdown-btn.active,
 .desktop-nav.has-native-scrollspy .desktop-link:is(:target-current, .target-current),
 .desktop-nav.has-native-scrollspy .nav-dropdown-item:has(.dropdown-item:is(:target-current, .target-current)) .desktop-dropdown-btn {
-  background-color: var(--nav-teal-100);
+  background-color: var(--surface, #fdfdfe);
 }
 
 /* Tactile click ripple inside nav links, dropdowns, and CTAs */
@@ -511,12 +512,12 @@ header.site-header.is-scrolled {
   border-radius: 2px;
   border: 1.5px solid var(--navy-cta, #173a5e);
   color: var(--navy-cta, #173a5e) !important;
-  background: var(--bg, #fafafa);
+  background: var(--surface, #fdfdfe);
   transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
 }
 
 .header-call-btn:hover {
-  background: var(--teal-100, #e9f1f7);
+  background: var(--teal-50, #f4f7f9);
   border-color: var(--navy-cta-hover, #0f2b47);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(23, 58, 94, 0.12);
@@ -593,7 +594,7 @@ header.site-header.is-scrolled {
 }
 
 .nav-hamburger:hover {
-  background-color: var(--nav-teal-100);
+  background-color: var(--surface, #fdfdfe);
   border-color: var(--nav-border);
 }
 
