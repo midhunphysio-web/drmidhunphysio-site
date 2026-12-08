@@ -1,14 +1,14 @@
 /* Extracted Page Stylesheet: assets/pages/article.css */
 
 .article-container {
-    max-width: 860px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 0 24px;
   }
 
   /* Article Hero */
   .article-hero {
-    padding: 56px 0 40px;
+    padding: 36px 0 28px;
     background: linear-gradient(180deg, var(--teal-100), var(--bg));
     border-bottom: 1px solid var(--hairline);
   }
@@ -74,32 +74,33 @@
 
   /* Content Wrapper */
   .article-body {
-    padding: 40px 0 80px;
+    padding: 28px 0 64px;
     background: var(--bg);
   }
 
   .article-content {
     background: var(--surface);
     border-radius: var(--radius-xl);
-    padding: 48px clamp(24px, 4vw, 60px);
+    padding: 40px clamp(20px, 3vw, 44px);
     box-shadow: var(--shadow-md);
     border: 1px solid var(--hairline);
     font-size: 1.06rem;
-    line-height: 1.78;
+    line-height: 1.75;
+    min-width: 0;
   }
 
   .article-content p {
-    margin-bottom: 22px;
+    margin-bottom: 18px;
     color: var(--ink);
-    max-width: 68ch;
+    max-width: 74ch;
   }
 
   .article-content h2 {
     font-family: var(--font-display);
-    font-size: 1.65rem;
+    font-size: 1.62rem;
     color: var(--teal-900);
-    margin: 48px 0 18px;
-    padding-bottom: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
     border-bottom: 1.5px solid var(--hairline);
   }
 
@@ -107,14 +108,14 @@
     font-size: 1.2rem;
     font-weight: 700;
     color: var(--teal-800);
-    margin: 30px 0 12px;
+    margin: 24px 0 10px;
   }
 
   .article-content ul,
   .article-content ol {
-    margin: 0 0 24px 24px;
+    margin: 0 0 20px 24px;
     color: var(--ink);
-    max-width: 66ch;
+    max-width: 72ch;
   }
 
   .article-content li {
@@ -227,7 +228,7 @@
 
   /* Infographics */
   .infographic-wrap {
-    margin: 36px 0;
+    margin: 22px 0;
     border-radius: var(--radius-md);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
@@ -237,7 +238,7 @@
 
   .infographic-wrap img {
     width: 100%;
-    max-height: 680px;
+    max-height: 460px;
     object-fit: contain;
     background: var(--surface);
     margin: 0 auto;

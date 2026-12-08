@@ -232,8 +232,7 @@
      4. Choreographed Scroll Reveals & Pointer Spotlight Cards
      ------------------------------------------------------------------------ */
   const revealSelectors = [
-    '.blog-card',
-    '.infographic-wrap'
+    '.blog-card'
   ];
 
   const revealTargets = Array.from(document.querySelectorAll(revealSelectors.join(', ')));
@@ -3146,5 +3145,281 @@
     cBar.appendChild(btnScale);
     cBar.appendChild(btnContrast);
     footerContainer.appendChild(cBar);
+  }
+
+  /* ------------------------------------------------------------------------
+     17. MRI Guide Anti-Whitespace 3-Col Workbench & Scan Interactive Suite
+     ------------------------------------------------------------------------ */
+  const artHeroWrap = document.querySelector('.article-hero .article-container');
+  const artBodyWrap = document.querySelector('.article-body .article-container');
+  if (artHeroWrap && artBodyWrap && articleContent) {
+    // 1. Expand Hero into Asymmetric 2-Col Editorial Grid (Zero Right-Side Void)
+    const heroChildren = Array.from(artHeroWrap.children);
+    const hGrid = document.createElement('div');
+    hGrid.className = 'ux-art-hero-grid';
+    const hMain = document.createElement('div');
+    heroChildren.forEach((ch) => hMain.appendChild(ch));
+
+    const snap = document.createElement('aside');
+    snap.className = 'ux-hero-snap';
+    snap.setAttribute('aria-label', 'Key evidence highlights');
+    const sGrid = document.createElement('div');
+    sGrid.className = 'ux-hero-snap-grid';
+    [
+      ['3,110', 'Pain-free spines (AJNR)'],
+      ['80%', 'DDD @ 50 with zero pain'],
+      ['>90%', 'Heal without surgery'],
+    ].forEach(([num, lbl]) => {
+      const box = document.createElement('div');
+      box.className = 'ux-hero-snap-stat';
+      const st = document.createElement('strong'); st.textContent = num;
+      const sp = document.createElement('span'); sp.textContent = lbl;
+      box.appendChild(st);
+      box.appendChild(sp);
+      sGrid.appendChild(box);
+    });
+    const sActs = document.createElement('div');
+    sActs.style.display = 'flex';
+    sActs.style.flexWrap = 'wrap';
+    sActs.style.gap = '8px';
+    const jDec = document.createElement('a');
+    jDec.href = '#ux-mri-decoder';
+    jDec.className = 'btn btn-navy';
+    jDec.textContent = 'Decode MRI Phrases';
+    const jChart = document.createElement('a');
+    jChart.href = '#ux-mri-chart';
+    jChart.className = 'btn btn-navy-outline';
+    jChart.textContent = 'Age Risk Chart';
+    sActs.appendChild(jDec);
+    sActs.appendChild(jChart);
+    snap.appendChild(sGrid);
+    snap.appendChild(sActs);
+    hGrid.appendChild(hMain);
+    hGrid.appendChild(snap);
+    artHeroWrap.appendChild(hGrid);
+
+    // 2. Build 3-Column Editorial Workbench (Left Sticky TOC Rail + Center Article + Right Evidence Companion)
+    const wb = document.createElement('div');
+    wb.className = 'ux-workbench';
+    const railL = document.createElement('aside');
+    railL.className = 'ux-rail-left';
+    railL.setAttribute('aria-label', 'Guide navigation sidebar');
+    const existingToc = articleContent.querySelector('.ux-article-toc');
+    if (existingToc) railL.appendChild(existingToc);
+
+    const railR = document.createElement('aside');
+    railR.className = 'ux-rail-right';
+    railR.setAttribute('aria-label', 'Interactive tools and consultation shortcuts');
+
+    const toolsCard = document.createElement('div');
+    toolsCard.className = 'ux-rail-card';
+    const th4 = document.createElement('h4'); th4.textContent = 'Interactive MRI Tools';
+    const jList = document.createElement('div'); jList.className = 'ux-rail-jumps';
+    [
+      ['#ux-scan-inspector', 'Lumbar Scan Inspector'],
+      ['#ux-mri-decoder', 'MRI Phrase Translator'],
+      ['#ux-mri-chart', 'Brinjikji Age Chart'],
+      ['#ux-redflag-check', 'Red-Flag Safety Check'],
+      ['#ux-disc-resorption', 'Disc Natural Healing Rates'],
+    ].forEach(([href, lbl]) => {
+      const a = document.createElement('a');
+      a.className = 'ux-rail-jump';
+      a.href = href;
+      a.textContent = lbl;
+      jList.appendChild(a);
+    });
+    toolsCard.appendChild(th4);
+    toolsCard.appendChild(jList);
+
+    const ctaCard = document.createElement('div');
+    ctaCard.className = 'ux-rail-card';
+    const ch4 = document.createElement('h4'); ch4.textContent = 'Discuss Your Scan';
+    const cp = document.createElement('p');
+    cp.style.margin = '0 0 12px';
+    cp.style.fontSize = '14px';
+    cp.style.color = 'var(--slate)';
+    cp.textContent = 'Have an alarming lumbar or cervical MRI report? Book a clinical correlation assessment with Dr. Midhun (DPT).';
+    const waLink = document.createElement('a');
+    waLink.className = 'btn btn-whatsapp';
+    waLink.style.width = '100%';
+    waLink.style.justifyContent = 'center';
+    waLink.href = 'https://wa.me/919895365932?text=' + encodeURIComponent('Hello Dr. Midhun, I read your MRI guide and would like to discuss my MRI report.');
+    waLink.target = '_blank';
+    waLink.rel = 'noopener';
+    waLink.textContent = 'WhatsApp Scan Review';
+    ctaCard.appendChild(ch4);
+    ctaCard.appendChild(cp);
+    ctaCard.appendChild(waLink);
+
+    railR.appendChild(toolsCard);
+    railR.appendChild(ctaCard);
+    wb.appendChild(railL);
+    wb.appendChild(articleContent);
+    wb.appendChild(railR);
+    artBodyWrap.appendChild(wb);
+
+    // Tag existing decoder & age chart IDs for direct jumps
+    const mriDec = articleContent.querySelector('.ux-mri-decoder');
+    if (mriDec) mriDec.id = 'ux-mri-decoder';
+    const mriCh = articleContent.querySelector('.ux-diagram-card');
+    if (mriCh) mriCh.id = 'ux-mri-chart';
+
+    // 3. Wrap Vertical Lumbar Scan Image in Compact 2-Column Split + Interactive Segment Inspector
+    const lumImg = articleContent.querySelector('img[src*="lumbar-mri-degenerative-changes"]');
+    const lumWrap = lumImg ? lumImg.closest('.infographic-wrap') : null;
+    if (lumWrap && lumWrap.parentNode) {
+      const split = document.createElement('div');
+      split.className = 'ux-fig-split';
+      split.id = 'ux-scan-inspector';
+
+      const insp = document.createElement('div');
+      insp.className = 'ux-scan-inspector';
+      const ik = document.createElement('span');
+      ik.className = 'ux-diagram-kicker';
+      ik.textContent = 'Interactive Scan Walkthrough';
+      const ih3 = document.createElement('h3');
+      ih3.className = 'ux-diagram-title';
+      ih3.style.margin = '0';
+      ih3.textContent = 'Tap Any Label Visible on a Lumbar MRI';
+
+      const markers = [
+        ['L4-L5 Posterior Bulge', 'A mild posterior contour bulge seen on sagittal T2 scans. Present in 50% to 60% of pain-free adults ages 40-50; rarely requires surgery unless paired with true progressive nerve weakness.'],
+        ['L5-S1 Desiccation & Height Loss', 'Darker signal on T2 scans shows lower water content ("internal wrinkles"), a normal aging change over gravity-bearing decades.'],
+        ['Facet Joint Hypertrophy', 'Adaptive remodeling of posterior spinal joints; movement-guided McKenzie MDT & stabilization restore motion comfort around stiff facets.'],
+        ['Thecal Sac & Nerve Exit', 'An indentation near fluid space does NOT prove nerve compression. Dermatomal reflexes, Straight Leg Raise, and repeated movements test true clinical correlation.'],
+      ];
+
+      const mBtns = document.createElement('div');
+      mBtns.className = 'ux-wa-row';
+      const mOut = document.createElement('div');
+      mOut.className = 'ux-mri-readout';
+      mOut.style.marginTop = '0';
+      mOut.setAttribute('aria-live', 'polite');
+
+      markers.forEach(([title, txt], mi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ux-wa-chip' + (mi === 0 ? ' is-selected' : '');
+        b.textContent = title;
+        b.addEventListener('click', () => {
+          mBtns.querySelectorAll('.ux-wa-chip').forEach((o, oi) => o.classList.toggle('is-selected', oi === mi));
+          mOut.textContent = title + ': ' + txt;
+        });
+        mBtns.appendChild(b);
+      });
+      mOut.textContent = markers[0][0] + ': ' + markers[0][1];
+
+      insp.appendChild(ik);
+      insp.appendChild(ih3);
+      insp.appendChild(mBtns);
+      insp.appendChild(mOut);
+
+      lumWrap.parentNode.insertBefore(split, lumWrap);
+      split.appendChild(lumWrap);
+      split.appendChild(insp);
+    }
+
+    // 4. Section 7 Interactive Red-Flag Triage Check (below figure-4)
+    const fig4Img = articleContent.querySelector('img[src*="figure-4-when-mri-is-indicated-red-flags"]');
+    const fig4Wrap = fig4Img ? fig4Img.closest('.infographic-wrap') : null;
+    if (fig4Wrap && fig4Wrap.parentNode) {
+      const rfCard = document.createElement('div');
+      rfCard.className = 'ux-diagram-card';
+      rfCard.id = 'ux-redflag-check';
+      const rfK = document.createElement('span');
+      rfK.className = 'ux-diagram-kicker';
+      rfK.textContent = 'ACP / NICE / ACR Guideline Screening';
+      const rfT = document.createElement('h3');
+      rfT.className = 'ux-diagram-title';
+      rfT.textContent = 'Red-Flag Symptom Quick Check';
+      const rfList = document.createElement('div');
+      rfList.className = 'ux-redflag-list';
+      const rfRes = document.createElement('div');
+      rfRes.className = 'ux-redflag-result';
+      rfRes.setAttribute('aria-live', 'polite');
+
+      const flags = [
+        'New progressive weakness in a foot or leg (e.g. foot drop)',
+        'New difficulty controlling bladder or bowel function',
+        'Loss of feeling in the saddle / inner groin area',
+        'High-impact trauma, unexplained fever, or cancer history alongside acute spinal pain',
+      ];
+      const checks = [];
+      const syncRf = () => {
+        const flagged = checks.filter((c) => c.checked).length;
+        rfRes.classList.toggle('is-urgent', flagged > 0);
+        rfRes.textContent = flagged > 0
+          ? 'Red-flag screening checked (' + flagged + '): Urgent physician or orthopaedic surgical evaluation is indicated before routine exercise.'
+          : 'No red-flag symptoms selected (>95% of spinal pain cases): Consistent with mechanical back pain suitable for clinical movement evaluation.';
+      };
+
+      flags.forEach((txt) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'ux-redflag-item';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.addEventListener('change', syncRf);
+        const sp = document.createElement('span');
+        sp.textContent = txt;
+        lbl.appendChild(cb);
+        lbl.appendChild(sp);
+        rfList.appendChild(lbl);
+        checks.push(cb);
+      });
+      syncRf();
+
+      rfCard.appendChild(rfK);
+      rfCard.appendChild(rfT);
+      rfCard.appendChild(rfList);
+      rfCard.appendChild(rfRes);
+      fig4Wrap.insertAdjacentElement('afterend', rfCard);
+    }
+
+    // 5. Section 9 Interactive Disc Morphology Resorption Explorer (below figure-5)
+    const fig5Img = articleContent.querySelector('img[src*="figure-5-spontaneous-disc-resorption-rates"]');
+    const fig5Wrap = fig5Img ? fig5Img.closest('.infographic-wrap') : null;
+    if (fig5Wrap && fig5Wrap.parentNode) {
+      const drCard = document.createElement('div');
+      drCard.className = 'ux-diagram-card';
+      drCard.id = 'ux-disc-resorption';
+      const drK = document.createElement('span');
+      drK.className = 'ux-diagram-kicker';
+      drK.textContent = 'Chiu et al. & Zhong et al. Meta-Analyses';
+      const drT = document.createElement('h3');
+      drT.className = 'ux-diagram-title';
+      drT.textContent = 'Compare Non-Surgical Disc Resorption Rates';
+
+      const types = [
+        ['Overall Herniations: 66.6%', 'Meta-analyses across lumbar disc herniation cohorts demonstrate 66.6% spontaneous regression without surgery via macrophage phagocytosis.'],
+        ['Extruded Discs: 70%', 'Larger posterior extrusions expose disc material directly to immune circulation, healing in ~70% of cases conservatively.'],
+        ['Sequestered Fragments: 96%', 'Free-fragment herniations carry the highest immune-mediated resorption rate (up to 96%) with time and guided conservative loading.'],
+      ];
+
+      const tRow = document.createElement('div');
+      tRow.className = 'ux-wa-row';
+      tRow.style.marginTop = '10px';
+      const tOut = document.createElement('div');
+      tOut.className = 'ux-mri-readout';
+      tOut.setAttribute('aria-live', 'polite');
+
+      types.forEach(([lbl, detail], ti) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ux-wa-chip' + (ti === 0 ? ' is-selected' : '');
+        b.textContent = lbl;
+        b.addEventListener('click', () => {
+          tRow.querySelectorAll('.ux-wa-chip').forEach((o, oi) => o.classList.toggle('is-selected', oi === ti));
+          tOut.textContent = detail;
+        });
+        tRow.appendChild(b);
+      });
+      tOut.textContent = types[0][1];
+
+      drCard.appendChild(drK);
+      drCard.appendChild(drT);
+      drCard.appendChild(tRow);
+      drCard.appendChild(tOut);
+      fig5Wrap.insertAdjacentElement('afterend', drCard);
+    }
   }
 })();
