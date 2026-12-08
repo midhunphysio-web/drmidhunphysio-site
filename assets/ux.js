@@ -2631,4 +2631,520 @@
     enableDialogLightDismissFallback(sheet);
     island.addEventListener('click', () => sheet.showModal());
   }
+
+  /* ------------------------------------------------------------------------
+     16. Wave 4 Clinical Widgets (Finder Combobox, Consult Questionnaire,
+         MRI Jargon Flip Translator, Credential Popovers, Magellan Bar,
+         Print Summary Mode & Reading Comfort Bar)
+     ------------------------------------------------------------------------ */
+
+  // 1. Neighbourhood & Clinic Finder Combobox (#locations on contact/index & #clinic-details on local pages)
+  const finderAnchor = document.querySelector('#locations .loc-grid, #locations .sp-hospitals-split, #clinic-details .clinic-grid');
+  if (finderAnchor) {
+    const clinicData = {
+      adhventha: {
+        name: 'Adhventha Hospital (Jayanagar)',
+        addr: 'No. 31, 45th Cross, Sangam Circle, Jayanagar 8th Block, Bengaluru 560070',
+        guide: 'physiotherapist-jayanagar.html',
+        maps: 'https://www.google.com/maps/dir/?api=1&destination=12.9177546,77.5772003',
+        areas: ['Jayanagar 1st-9th Block', 'Sangam Circle', 'Basavanagudi', 'Banashankari', 'BTM Layout', 'JP Nagar North'],
+      },
+      gvg: {
+        name: 'GVG InVivo Hospital (JP Nagar)',
+        addr: 'No. 647, 5th Main Road, RBI Layout, JP Nagar 7th Phase, Bengaluru 560078',
+        guide: 'physiotherapist-jp-nagar.html',
+        maps: 'https://www.google.com/maps/dir/?api=1&destination=12.8918876,77.5797124',
+        areas: ['JP Nagar 1st-8th Phase', 'RBI Layout', 'Puttenahalli', 'Brigade Millennium', 'Konanakunte', 'Bannerghatta Road', 'Arekere', 'Bilekahalli', 'Hulimavu'],
+      },
+      video: {
+        name: 'Online Video Physiotherapy Consult',
+        addr: 'Worldwide remote video appointment for posture, mechanical spine screen & guided rehab',
+        guide: 'contact.html',
+        maps: 'https://wa.me/919895365932?text=' + encodeURIComponent('Hello Dr. Midhun, I would like to schedule an online video physiotherapy consultation.'),
+        areas: ['Outside Bengaluru / Global Online'],
+      },
+    };
+
+    const allHoods = [];
+    Object.keys(clinicData).forEach((k) => {
+      clinicData[k].areas.forEach((area) => allHoods.push({ area: area, key: k }));
+    });
+
+    const fBox = document.createElement('div');
+    fBox.className = 'ux-finder-box';
+    const fh3 = document.createElement('h3');
+    fh3.className = 'ux-diagram-title';
+    fh3.style.margin = '0';
+    fh3.textContent = 'Find Your Closest Clinic by Bengaluru Neighbourhood';
+
+    const ctrls = document.createElement('div');
+    ctrls.className = 'ux-finder-controls';
+    const input = document.createElement('input');
+    input.type = 'search';
+    input.className = 'ux-finder-input';
+    input.setAttribute('aria-label', 'Search Bengaluru neighbourhood or remote consult');
+    input.placeholder = 'Type locality (e.g. Banashankari, RBI Layout, BTM, Bannerghatta, Online)...';
+
+    const chips = document.createElement('div');
+    chips.className = 'ux-finder-chips';
+
+    const resCard = document.createElement('div');
+    resCard.className = 'ux-finder-result';
+    resCard.setAttribute('aria-live', 'polite');
+
+    const resInfo = document.createElement('div');
+    resInfo.className = 'ux-finder-result-info';
+    const resStrong = document.createElement('strong');
+    const resSpan = document.createElement('span');
+    resInfo.appendChild(resStrong);
+    resInfo.appendChild(resSpan);
+
+    const resActions = document.createElement('div');
+    resActions.style.display = 'flex';
+    resActions.style.flexWrap = 'wrap';
+    resActions.style.gap = '8px';
+    const linkDir = document.createElement('a');
+    linkDir.className = 'btn btn-navy';
+    linkDir.target = '_blank';
+    linkDir.rel = 'noopener';
+    const linkGuide = document.createElement('a');
+    linkGuide.className = 'btn btn-navy-outline';
+    linkGuide.textContent = 'Clinic Guide';
+    const linkWa = document.createElement('a');
+    linkWa.className = 'btn btn-whatsapp';
+    linkWa.target = '_blank';
+    linkWa.rel = 'noopener';
+    linkWa.textContent = 'Book via WhatsApp';
+
+    resActions.appendChild(linkDir);
+    resActions.appendChild(linkGuide);
+    resActions.appendChild(linkWa);
+    resCard.appendChild(resInfo);
+    resCard.appendChild(resActions);
+
+    const selectNeighborhood = (hood) => {
+      const c = clinicData[hood.key];
+      resStrong.textContent = hood.area + ' -> Closest Match: ' + c.name;
+      resSpan.textContent = c.addr;
+      linkDir.href = c.maps;
+      linkDir.textContent = hood.key === 'video' ? 'Schedule Video Slot' : 'Get Map Directions';
+      linkGuide.href = c.guide;
+      linkGuide.hidden = hood.key === 'video';
+      linkWa.href = 'https://wa.me/919895365932?text=' + encodeURIComponent('Hello Dr. Midhun, I am near ' + hood.area + ' and would like to book at ' + c.name + '.');
+    };
+
+    const renderFinderChips = (query) => {
+      const q = (query || '').trim().toLowerCase();
+      chips.replaceChildren();
+      const filtered = allHoods.filter((h) => !q || h.area.toLowerCase().includes(q) || clinicData[h.key].name.toLowerCase().includes(q));
+      if (!filtered.length) {
+        const none = document.createElement('span');
+        none.style.fontSize = '14px';
+        none.style.color = 'var(--slate)';
+        none.textContent = 'No exact neighbourhood match. Showing Video & South Bengaluru clinics.';
+        chips.appendChild(none);
+        selectNeighborhood(allHoods[allHoods.length - 1]);
+        return;
+      }
+      filtered.forEach((h, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ux-wa-chip' + (idx === 0 ? ' is-selected' : '');
+        b.textContent = h.area;
+        b.addEventListener('click', () => {
+          chips.querySelectorAll('.ux-wa-chip').forEach((o) => o.classList.remove('is-selected'));
+          b.classList.add('is-selected');
+          selectNeighborhood(h);
+        });
+        chips.appendChild(b);
+      });
+      selectNeighborhood(filtered[0]);
+    };
+
+    input.addEventListener('input', () => renderFinderChips(input.value));
+    renderFinderChips('');
+
+    ctrls.appendChild(input);
+    fBox.appendChild(fh3);
+    fBox.appendChild(ctrls);
+    fBox.appendChild(chips);
+    fBox.appendChild(resCard);
+    finderAnchor.parentNode.insertBefore(fBox, finderAnchor);
+  }
+
+  // 2. In-Person vs. Video Consult Decision Questionnaire (contact.html#booking-hub & faq.html#faq-directory)
+  const quizHost = document.querySelector('#booking-hub .container, #faq-directory .container');
+  if (quizHost) {
+    const qPanel = document.createElement('div');
+    qPanel.className = 'ux-ledger-panel';
+    const qTitle = document.createElement('h3');
+    qTitle.style.margin = '0 0 4px';
+    qTitle.style.fontSize = '20px';
+    qTitle.style.color = 'var(--teal-950)';
+    qTitle.textContent = 'Not Sure How to Book? 3-Step Consult Recommender';
+    const qSub = document.createElement('p');
+    qSub.style.margin = '0';
+    qSub.style.fontSize = '15px';
+    qSub.style.color = 'var(--slate)';
+    qSub.textContent = 'Answer three quick prompts to match in-person hospital care or global video physiotherapy.';
+
+    const state = { area: 'jayanagar', care: 'handson', scan: 'yes' };
+    const questions = [
+      {
+        title: '1. Where are you based?',
+        key: 'area',
+        opts: [
+          ['jayanagar', 'Jayanagar / Basavanagudi / BTM'],
+          ['jpnagar', 'JP Nagar / RBI Layout / Bannerghatta'],
+          ['remote', 'Outside Bengaluru / Worldwide'],
+        ],
+      },
+      {
+        title: '2. Primary focus right now?',
+        key: 'care',
+        opts: [
+          ['handson', 'Joint lockup, dry needling or manual care'],
+          ['spine', 'Back/neck pain, posture or sports guidance'],
+          ['mri', 'Post-surgery review or confusing MRI report'],
+        ],
+      },
+      {
+        title: '3. Prior MRI or X-ray?',
+        key: 'scan',
+        opts: [
+          ['yes', 'Yes, I have scan reports'],
+          ['no', 'No scan yet (direct evaluation)'],
+        ],
+      },
+    ];
+
+    const outBox = document.createElement('div');
+    outBox.className = 'ux-finder-result';
+    outBox.style.marginTop = '16px';
+    outBox.setAttribute('aria-live', 'polite');
+    const outInfo = document.createElement('div');
+    outInfo.className = 'ux-finder-result-info';
+    const outStrong = document.createElement('strong');
+    const outSpan = document.createElement('span');
+    outInfo.appendChild(outStrong);
+    outInfo.appendChild(outSpan);
+    const outWa = document.createElement('a');
+    outWa.className = 'btn btn-whatsapp';
+    outWa.target = '_blank';
+    outWa.rel = 'noopener';
+    outWa.textContent = 'Book Recommended Option on WhatsApp';
+    outBox.appendChild(outInfo);
+    outBox.appendChild(outWa);
+
+    const syncQuiz = () => {
+      let mode = 'Online Video Consultation';
+      let modeNote = 'Structured remote mechanical screening, posture ergonomics, and progressive home exercise guidance.';
+      if (state.area === 'jayanagar') {
+        mode = 'In-Person at Adhventha Hospital (Jayanagar 8th Block)';
+        modeNote = 'Recommended for hands-on MDT/Mulligan assessment at Sangam Circle, Jayanagar.';
+      } else if (state.area === 'jpnagar') {
+        mode = 'In-Person at GVG InVivo Hospital (JP Nagar 7th Phase)';
+        modeNote = 'Recommended for hands-on MDT/Mulligan assessment at RBI Layout, JP Nagar.';
+      }
+      const scanNote = state.scan === 'yes'
+        ? ' Bring/share your scan report so clinical correlation is reviewed alongside movement testing.'
+        : ' No prior scan or referral is needed to book.';
+      outStrong.textContent = 'Recommended: ' + mode;
+      outSpan.textContent = modeNote + scanNote;
+      const msg = 'Hello Dr. Midhun, I completed the booking recommender: Preference=' + mode + ', Focus=' + state.care + ', Prior Scan=' + state.scan + '.';
+      outWa.href = 'https://wa.me/919895365932?text=' + encodeURIComponent(msg);
+    };
+
+    const grid = document.createElement('div');
+    grid.className = 'ux-quiz-grid';
+    questions.forEach((q) => {
+      const col = document.createElement('div');
+      col.className = 'ux-quiz-step';
+      const qt = document.createElement('div');
+      qt.className = 'ux-quiz-step-title';
+      qt.textContent = q.title;
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'ux-quiz-opts';
+
+      q.opts.forEach(([val, lbl], oi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ux-quiz-opt' + (oi === 0 ? ' is-selected' : '');
+        b.setAttribute('aria-pressed', oi === 0 ? 'true' : 'false');
+        b.textContent = lbl;
+        b.addEventListener('click', () => {
+          state[q.key] = val;
+          optsWrap.querySelectorAll('.ux-quiz-opt').forEach((o) => {
+            o.classList.remove('is-selected');
+            o.setAttribute('aria-pressed', 'false');
+          });
+          b.classList.add('is-selected');
+          b.setAttribute('aria-pressed', 'true');
+          syncQuiz();
+        });
+        optsWrap.appendChild(b);
+      });
+      col.appendChild(qt);
+      col.appendChild(optsWrap);
+      grid.appendChild(col);
+    });
+    syncQuiz();
+
+    qPanel.appendChild(qTitle);
+    qPanel.appendChild(qSub);
+    qPanel.appendChild(grid);
+    qPanel.appendChild(outBox);
+    quizHost.appendChild(qPanel);
+  }
+
+  // 3. "MRI Jargon vs. Plain English" Interactive Flip Translator (degenerative-changes-mri.html Section 1)
+  if (articleBody) {
+    const firstList = articleBody.querySelector('ul + .infographic-wrap, ul');
+    const sec1Ul = Array.from(articleBody.querySelectorAll('ul')).find((u) => /degenerative disc disease/i.test(u.textContent));
+    if (sec1Ul) {
+      const terms = [
+        ['"Multilevel degenerative disc disease (DDD)"', 'Normal age-related moisture & disc height changes ("wrinkles on the inside"); found in 80% of pain-free 50-year-olds.'],
+        ['"L4-L5 diffuse posterior disc bulge"', 'Outer disc contour bulging slightly; present on MRI in 50% of pain-free 40-year-olds and 60% of pain-free 50-year-olds.'],
+        ['"L5-S1 disc desiccation with loss of height"', 'Gradual age hydration change from living under gravity; does not prove your back is unstable or crumbling.'],
+        ['"Bilateral facet joint arthrosis & hypertrophy"', 'Normal bony adaptation of spinal hinge joints over decades; 50% of pain-free adults in their 60s show facet degeneration.'],
+        ['"Annular fissure / high-intensity zone (HIZ)"', 'Visible bright spot in the outer disc ring seen in ~23% to 29% of completely symptom-free adults.'],
+      ];
+
+      const decoder = document.createElement('div');
+      decoder.className = 'ux-mri-decoder';
+      const dHead = document.createElement('div');
+      dHead.className = 'ux-diagram-head';
+      const dTitleWrap = document.createElement('div');
+      const dKicker = document.createElement('span');
+      dKicker.className = 'ux-diagram-kicker';
+      dKicker.textContent = 'Interactive Report Translator';
+      const dH3 = document.createElement('h3');
+      dH3.className = 'ux-diagram-title';
+      dH3.textContent = 'Tap Any MRI Phrase to Reveal Plain-English Clinical Reality';
+      dTitleWrap.appendChild(dKicker);
+      dTitleWrap.appendChild(dH3);
+
+      const toggleAllBtn = document.createElement('button');
+      toggleAllBtn.type = 'button';
+      toggleAllBtn.className = 'ux-wa-chip';
+      toggleAllBtn.textContent = 'Reveal All Translations';
+      dHead.appendChild(dTitleWrap);
+      dHead.appendChild(toggleAllBtn);
+
+      const list = document.createElement('div');
+      list.className = 'ux-mri-decode-list';
+      let allShown = false;
+
+      const rows = terms.map(([jargon, plain]) => {
+        const row = document.createElement('div');
+        row.className = 'ux-mri-decode-row';
+        const txtCol = document.createElement('div');
+        const jt = document.createElement('div');
+        jt.className = 'ux-mri-decode-term';
+        jt.textContent = jargon;
+        const pt = document.createElement('div');
+        pt.className = 'ux-mri-decode-plain';
+        pt.hidden = true;
+        pt.textContent = 'Clinical Reality: ' + plain;
+        txtCol.appendChild(jt);
+        txtCol.appendChild(pt);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ux-wa-chip';
+        btn.textContent = 'Translate';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.addEventListener('click', () => {
+          const open = pt.hidden;
+          pt.hidden = !open;
+          row.classList.toggle('is-decoded', open);
+          btn.textContent = open ? 'Hide' : 'Translate';
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        row.appendChild(txtCol);
+        row.appendChild(btn);
+        list.appendChild(row);
+        return { row, pt, btn };
+      });
+
+      toggleAllBtn.addEventListener('click', () => {
+        allShown = !allShown;
+        rows.forEach(({ row, pt, btn }) => {
+          pt.hidden = !allShown;
+          row.classList.toggle('is-decoded', allShown);
+          btn.textContent = allShown ? 'Hide' : 'Translate';
+          btn.setAttribute('aria-expanded', allShown ? 'true' : 'false');
+        });
+        toggleAllBtn.textContent = allShown ? 'Hide Translations' : 'Reveal All Translations';
+      });
+
+      decoder.appendChild(dHead);
+      decoder.appendChild(list);
+      sec1Ul.insertAdjacentElement('afterend', decoder);
+    }
+  }
+
+  // 4. Inline Credential & Technique Explainer Popovers (about.html, index.html#about, expertise.html)
+  const credHosts = document.querySelectorAll('#biography .sp-prose, #about .about-prose, #expertise .exp-matrix');
+  credHosts.forEach((host) => {
+    const explainer = document.createElement('div');
+    explainer.className = 'ux-cred-explainer';
+    const lbl = document.createElement('span');
+    lbl.className = 'ux-triage-label';
+    lbl.textContent = 'Tap any credential for plain-English explanation:';
+
+    const chips = document.createElement('div');
+    chips.className = 'ux-cred-chips';
+    const pop = document.createElement('div');
+    pop.className = 'ux-popover-panel';
+    pop.setAttribute('aria-live', 'polite');
+
+    const defs = [
+      ['DPT (USA)', 'Doctor of Physical Therapy from the University of Montana, USA: doctoral training in orthopaedic differential diagnosis, red-flag screening, and evidence-based rehabilitation.'],
+      ['McKenzie MDT', 'Mechanical Diagnosis & Therapy: tests how repeated movements affect radiating nerve pain to find a reliable self-treatment direction you control at home.'],
+      ['Mulligan MWM', 'Mobilization with Movement: painless accessory joint glides paired with your active motion to restore stiff shoulders, knees, or necks smoothly.'],
+      ['Dry Needling', 'Precision release of hypersensitive myofascial trigger points to calm persistent protective guarding before active loading.'],
+      ['MSc Yoga', 'Master of Science in Yoga: integrates breathing mechanics, spinal mobility, and postural endurance into medical rehab.'],
+    ];
+
+    defs.forEach(([key, txt], idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ux-wa-chip' + (idx === 0 ? ' is-selected' : '');
+      b.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+      b.textContent = key;
+      const activate = () => {
+        chips.querySelectorAll('.ux-wa-chip').forEach((o, oi) => {
+          o.classList.toggle('is-selected', oi === idx);
+          o.setAttribute('aria-pressed', oi === idx ? 'true' : 'false');
+        });
+        pop.textContent = txt;
+      };
+      b.addEventListener('click', activate);
+      chips.appendChild(b);
+    });
+    pop.textContent = defs[0][1];
+
+    explainer.appendChild(lbl);
+    explainer.appendChild(chips);
+    explainer.appendChild(pop);
+    host.parentNode === document.querySelector('#expertise .container') || host.classList.contains('exp-matrix')
+      ? host.insertAdjacentElement('afterend', explainer)
+      : host.appendChild(explainer);
+  });
+
+  // 5. Magellan Sticky Section-Jump Pill Bar (Local Clinic Pages)
+  const localHero = document.querySelector('.local-hero');
+  if (localHero) {
+    const targets = [
+      ['#clinic-details', 'Clinic & Map'],
+      ['#clinic-videos', 'Clinic Video'],
+      ['#conditions', 'Conditions'],
+      ['#reviews', 'Reviews'],
+      ['#faq', 'FAQ'],
+    ];
+    const bookSec = document.querySelector('#book-jayanagar, #book-jp-nagar');
+    if (bookSec) targets.push(['#' + bookSec.id, 'Book Slot']);
+
+    const available = targets.filter(([sel]) => document.querySelector(sel));
+    if (available.length >= 3) {
+      const bar = document.createElement('nav');
+      bar.className = 'ux-magellan';
+      bar.setAttribute('aria-label', 'Clinic page sections');
+      const wrap = document.createElement('div');
+      wrap.className = 'editorial-container';
+      const inner = document.createElement('div');
+      inner.className = 'ux-magellan-inner';
+
+      const links = available.map(([sel, label], li) => {
+        const a = document.createElement('a');
+        a.className = 'ux-magellan-link' + (li === 0 ? ' is-active' : '');
+        a.href = sel;
+        a.textContent = label;
+        inner.appendChild(a);
+        return { a, el: document.querySelector(sel) };
+      });
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              links.forEach(({ a, el }) => a.classList.toggle('is-active', el === entry.target));
+            }
+          });
+        }, { rootMargin: '-25% 0px -60% 0px' });
+        links.forEach(({ el }) => obs.observe(el));
+      }
+
+      wrap.appendChild(inner);
+      bar.appendChild(wrap);
+      localHero.insertAdjacentElement('afterend', bar);
+    }
+  }
+
+  // 6. Print / Save Clinical Summary Sheet Button (MRI guide, Approach, Conditions)
+  const printMounts = [];
+  const deckBarRef = document.querySelector('.ux-deck-bar');
+  if (deckBarRef) printMounts.push(deckBarRef);
+  else {
+    const spSecHead = document.querySelector('#process .sp-sec-head, #areas .sp-sec-head');
+    if (spSecHead) printMounts.push(spSecHead);
+  }
+  printMounts.forEach((mount) => {
+    const pBtn = document.createElement('button');
+    pBtn.type = 'button';
+    pBtn.className = 'ux-print-btn';
+    pBtn.appendChild(createSvgIcon(['M6 9V2h12v7', 'M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2', 'M6 14h12v8H6z'], 14));
+    const pTxt = document.createElement('span');
+    pTxt.textContent = 'Print / Save Summary PDF';
+    pBtn.appendChild(pTxt);
+    pBtn.addEventListener('click', () => window.print());
+    mount.appendChild(pBtn);
+  });
+
+  // 7. Site-Wide Accessible Reading Comfort Bar (Aa+ Text Scale & High Contrast persisted)
+  const rootEl = document.documentElement;
+  try {
+    if (localStorage.getItem('agy_read_scale') === '1') rootEl.classList.add('ux-comfort-text');
+    if (localStorage.getItem('agy_read_contrast') === '1') rootEl.classList.add('ux-comfort-contrast');
+  } catch (_) {}
+
+  const footerContainer = document.querySelector('.site-footer .container');
+  if (footerContainer) {
+    const cBar = document.createElement('div');
+    cBar.className = 'ux-comfort-bar';
+    const cLbl = document.createElement('span');
+    cLbl.className = 'ux-comfort-label';
+    cLbl.textContent = 'Reading Comfort:';
+
+    const btnScale = document.createElement('button');
+    btnScale.type = 'button';
+    btnScale.className = 'ux-comfort-btn';
+    btnScale.textContent = 'Aa+ Larger Text';
+    btnScale.setAttribute('aria-pressed', rootEl.classList.contains('ux-comfort-text') ? 'true' : 'false');
+    btnScale.addEventListener('click', () => {
+      const on = rootEl.classList.toggle('ux-comfort-text');
+      btnScale.setAttribute('aria-pressed', on ? 'true' : 'false');
+      try { localStorage.setItem('agy_read_scale', on ? '1' : '0'); } catch (_) {}
+      showToast(on ? 'Larger reading text enabled' : 'Standard text size restored');
+    });
+
+    const btnContrast = document.createElement('button');
+    btnContrast.type = 'button';
+    btnContrast.className = 'ux-comfort-btn';
+    btnContrast.textContent = 'High Contrast';
+    btnContrast.setAttribute('aria-pressed', rootEl.classList.contains('ux-comfort-contrast') ? 'true' : 'false');
+    btnContrast.addEventListener('click', () => {
+      const on = rootEl.classList.toggle('ux-comfort-contrast');
+      btnContrast.setAttribute('aria-pressed', on ? 'true' : 'false');
+      try { localStorage.setItem('agy_read_contrast', on ? '1' : '0'); } catch (_) {}
+      showToast(on ? 'High contrast mode enabled' : 'Standard contrast restored');
+    });
+
+    cBar.appendChild(cLbl);
+    cBar.appendChild(btnScale);
+    cBar.appendChild(btnContrast);
+    footerContainer.appendChild(cBar);
+  }
 })();
