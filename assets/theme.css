@@ -679,21 +679,21 @@ footer.site-footer .social-row {
   overflow: hidden;
 }
 
-/* Appointments / Contact Section (deep emerald surface with crisp AAA white & mint contrast) */
+/* Appointments / Contact Section (#3df2ce aqua-mint signature background with AAA dark ink) */
 #contact.contact {
-  background: linear-gradient(135deg, var(--emerald-surface) 0%, var(--emerald-deep) 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #3df2ce 0%, #5cf5d7 100%);
+  color: #03221c;
 }
 
 #contact.contact a:focus-visible {
-  outline-color: #ffffff;
+  outline-color: #03221c;
 }
 
 #contact.contact .stitch-kicker {
   display: inline-block;
-  background: var(--emerald-dark);
-  color: var(--emerald-mint);
-  border: 1px solid rgba(167, 243, 208, 0.28);
+  background: #03221c;
+  color: #3df2ce;
+  border: 1px solid #03221c;
   border-radius: var(--radius-pill);
   padding: 5px 14px;
   margin-bottom: 14px;
@@ -701,18 +701,18 @@ footer.site-footer .social-row {
 }
 
 #contact.contact .section-title {
-  color: #ffffff;
-  text-shadow: 0 1px 3px rgba(5, 51, 39, 0.22);
+  color: #03221c;
+  text-shadow: none;
 }
 
 #contact.contact .section-title::after {
-  background: var(--emerald-mint);
+  background: #03221c;
 }
 
 #contact.contact .section-sub {
-  color: #e8fbf4;
+  color: #063d32;
   font-weight: 500;
-  text-shadow: 0 1px 2px rgba(5, 51, 39, 0.18);
+  text-shadow: none;
 }
 
 #contact.contact .contact-cards {
@@ -724,7 +724,7 @@ footer.site-footer .social-row {
 
 #contact.contact .contact-card {
   background: transparent;
-  border-bottom-color: rgba(255, 255, 255, 0.20);
+  border-bottom-color: rgba(3, 34, 28, 0.16);
   padding: 16px 10px;
   border-radius: var(--radius-sm);
 }
@@ -732,100 +732,113 @@ footer.site-footer .social-row {
 #contact.contact .contact-card::before {
   background: radial-gradient(
     240px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.08),
+    rgba(3, 34, 28, 0.08),
     transparent 65%
   );
 }
 
 #contact.contact .contact-card:hover,
 #contact.contact .contact-card.is-mouse-selected {
-  background: rgba(5, 51, 39, 0.24);
+  background: rgba(3, 34, 28, 0.08);
   box-shadow: none;
 }
 
 #contact.contact .contact-icon {
-  background: #053327;
-  color: #a7f3d0;
-  border-color: rgba(167, 243, 208, 0.28);
+  background: #03221c;
+  color: #3df2ce;
+  border-color: #03221c;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 #contact.contact .contact-card:hover .contact-icon,
 #contact.contact .contact-card.is-mouse-selected .contact-icon {
-  background: #074736;
+  background: #054d3f;
   color: #ffffff;
-  border-color: #a7f3d0;
+  border-color: #054d3f;
 }
 
 #contact.contact .contact-card strong {
-  color: #ffffff;
+  color: #03221c;
 }
 
 #contact.contact .contact-card span {
-  color: #e8fbf4;
+  color: #063d32;
 }
 
 #contact.contact .contact-cta-box {
   background: transparent;
-  color: #ffffff;
+  color: #03221c;
   border: none;
   box-shadow: none;
   padding: 8px 0 0;
 }
 
 #contact.contact .contact-cta-box a:focus-visible {
-  outline-color: #ffffff;
+  outline-color: #03221c;
 }
 
 #contact.contact .contact-cta-box h3 {
-  color: #ffffff;
-  text-shadow: 0 1px 3px rgba(5, 51, 39, 0.22);
+  color: #03221c;
+  text-shadow: none;
 }
 
 #contact.contact .contact-cta-box p {
-  color: #e8fbf4;
+  color: #063d32;
   font-weight: 500;
-  text-shadow: 0 1px 2px rgba(5, 51, 39, 0.18);
+  text-shadow: none;
 }
 
 #contact.contact .contact-cta-stack .btn-navy,
 #contact.contact .contact-cta-stack .btn-whatsapp,
 #contact.contact .contact-cta-stack .btn-navy-outline {
-  background: var(--emerald-dark);
-  border: 1px solid rgba(167, 243, 208, 0.30);
+  background: #03221c;
+  border: 1px solid #03221c;
   color: #ffffff;
-  box-shadow: 0 8px 20px -4px rgba(4, 18, 14, 0.28);
+  box-shadow: 0 8px 20px -4px rgba(3, 34, 28, 0.25);
 }
 
 #contact.contact .contact-cta-stack .btn-navy:hover,
 #contact.contact .contact-cta-stack .btn-whatsapp:hover,
 #contact.contact .contact-cta-stack .btn-navy-outline:hover {
-  background: var(--emerald-deep);
-  border-color: var(--emerald-mint);
-  color: #ffffff;
+  background: #054d3f;
+  border-color: #054d3f;
+  color: #3df2ce;
 }
 
 #contact.contact .contact-cta-stack .btn-navy .nav-ripple,
 #contact.contact .contact-cta-stack .btn-whatsapp .nav-ripple,
 #contact.contact .contact-cta-stack .btn-navy-outline .nav-ripple {
-  background: rgba(167, 243, 208, 0.22);
+  background: rgba(61, 242, 206, 0.28);
 }
 
 #contact.contact .contact-social .social-label {
-  color: #ffffff;
-  text-shadow: 0 1px 2px rgba(5, 51, 39, 0.18);
+  color: #03221c;
+  text-shadow: none;
 }
 
 #contact.contact .social-icon {
-  background: rgba(5, 51, 39, 0.65);
-  color: #e8fbf4;
-  border-color: rgba(167, 243, 208, 0.32);
+  background: #03221c;
+  color: #3df2ce;
+  border-color: #03221c;
 }
 
 #contact.contact .social-icon:hover {
-  background: var(--emerald-ink);
-  border-color: var(--emerald-mint);
+  background: #054d3f;
+  border-color: #054d3f;
   color: #ffffff;
+}
+
+.about-cta-stack a[href="#contact"].btn-navy {
+  background: var(--emerald, #3df2ce);
+  border-color: #0b7a64;
+  color: var(--emerald-ink, #03221c);
+  font-weight: 700;
+}
+
+.about-cta-stack a[href="#contact"].btn-navy:hover {
+  background: var(--emerald-hover, #25dec0);
+  border-color: #054d3f;
+  color: var(--emerald-ink, #03221c);
 }
 
 /* ==========================================================================

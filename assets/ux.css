@@ -2181,13 +2181,17 @@ picture {
 }
 
 .ux-theater-btn {
-  padding: 5px 11px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  padding: 4px 10px;
   font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--emerald-deep, #074736);
-  background: #ffffff;
-  border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.24));
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--emerald-ink, #03221c);
+  background: rgba(61, 242, 206, 0.94);
+  border: 1px solid #04332a;
   border-radius: 6px;
   cursor: pointer;
 }

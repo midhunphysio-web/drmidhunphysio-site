@@ -2316,18 +2316,16 @@
     mNext.addEventListener('click', () => loadTheaterShort(vIdx + 1));
 
     allShortCards.forEach((card, idx) => {
-      const bar = document.createElement('div');
-      bar.className = 'ux-theater-bar';
       const tBtn = document.createElement('button');
       tBtn.type = 'button';
       tBtn.className = 'ux-theater-btn';
-      tBtn.textContent = allShortCards.length > 1 ? 'Theater View (' + (idx + 1) + '/' + allShortCards.length + ')' : 'Open Theater View';
-      tBtn.addEventListener('click', () => {
+      tBtn.textContent = allShortCards.length > 1 ? 'Theater (' + (idx + 1) + '/' + allShortCards.length + ')' : 'Theater View';
+      tBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         loadTheaterShort(idx);
         modal.showModal();
       });
-      bar.appendChild(tBtn);
-      card.insertAdjacentElement('afterend', bar);
+      card.appendChild(tBtn);
     });
   }
 

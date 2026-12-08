@@ -140,6 +140,19 @@
   background: var(--surface-alt);
 }
 
+.sp-hero-aside .btn-navy {
+  background: var(--emerald, #3df2ce);
+  border-color: #0b7a64;
+  color: var(--emerald-ink, #03221c);
+  font-weight: 700;
+}
+
+.sp-hero-aside .btn-navy:hover {
+  background: var(--emerald-hover, #25dec0);
+  border-color: #054d3f;
+  color: var(--emerald-ink, #03221c);
+}
+
 .sp-band--emerald {
   background: linear-gradient(135deg, #043b31 0%, #054d3f 54%, #076351 100%);
   color: #ffffff;
