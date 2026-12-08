@@ -109,7 +109,7 @@
     <rect width="900" height="135" rx="14" fill="#16324a" filter="url(#shadow)"/>
     <rect x="0" y="0" width="8" height="135" rx="4" fill="#10b981"/>
     <text x="35" y="38" font-size="16" font-weight="800" fill="#10b981">THE EVIDENCE-BASED SOLUTION: CLINICAL FIRST-LINE CARE</text>
-    <text x="35" y="65" font-size="13.5" fill="#ffffff">1. Screen for serious red flags (Cauda Equina, progressive deficits, trauma) — defer imaging if absent.</text>
+    <text x="35" y="65" font-size="13.5" fill="#ffffff">1. Screen for serious red flags (Cauda Equina, progressive deficits, trauma); defer imaging if absent.</text>
     <text x="35" y="90" font-size="13.5" fill="#ffffff">2. Conduct dynamic functional movement testing, neurological checks, and directional preference loading.</text>
     <text x="35" y="115" font-size="13.5" fill="#38bdf8">Result: 90%+ of patients recover without surgery, injections, or psychological fear. | drmidhunphysio.in</text>
   </g>

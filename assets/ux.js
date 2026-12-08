@@ -1219,4 +1219,24 @@
       });
     }
   }
+
+  /* ------------------------------------------------------------------------
+     12. Lightweight Privacy-Enhanced YouTube Shorts Click-to-Play Facade
+     ------------------------------------------------------------------------ */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.yt-short-btn');
+    if (!btn) return;
+    const card = btn.closest('.yt-short-card[data-yt-id]');
+    if (!card) return;
+    const ytId = card.getAttribute('data-yt-id');
+    const title = card.getAttribute('data-yt-title') || 'YouTube Short video';
+    if (!ytId) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0';
+    iframe.title = title;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    card.replaceChildren(iframe);
+  });
 })();

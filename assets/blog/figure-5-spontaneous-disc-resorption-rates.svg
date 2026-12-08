@@ -189,6 +189,6 @@
     <circle cx="36" cy="32" r="16" fill="rgba(251, 113, 133, 0.2)" stroke="#fb7185" stroke-width="1.5"/>
     <text x="36" y="38" fill="#fb7185" font-size="18" font-weight="900" text-anchor="middle">!</text>
     <text x="70" y="28" fill="#ffffff" font-size="13" font-weight="700">The Surprising Clinical Paradox:</text>
-    <text x="70" y="48" fill="#94a3b8" font-size="12">The larger and more extruded the herniation, the higher the vascular exposure and macrophage response — leading to faster natural healing!</text>
+    <text x="70" y="48" fill="#94a3b8" font-size="12">The larger and more extruded the herniation, the higher the vascular exposure and macrophage response, leading to faster natural healing!</text>
   </g>
 </svg>
