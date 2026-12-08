@@ -8,10 +8,7 @@
 .sp-hero {
   position: relative;
   padding: 56px 0 44px;
-  background:
-    radial-gradient(920px 380px at 88% -10%, rgba(13, 158, 122, 0.08), transparent 65%),
-    radial-gradient(640px 320px at 12% 100%, rgba(43, 114, 141, 0.07), transparent 60%),
-    var(--bg);
+  background: var(--teal-50);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -46,23 +43,12 @@
 }
 
 .sp-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--emerald-deep);
-  margin-bottom: 12px;
-}
-
-.sp-eyebrow::before {
-  content: '';
-  width: 22px;
-  height: 2px;
-  background: var(--emerald);
-  border-radius: 2px;
+  margin-bottom: 10px;
 }
 
 .sp-title {
@@ -174,10 +160,6 @@
   color: #a7f3d0;
 }
 
-.sp-band--emerald .sp-eyebrow::before {
-  background: var(--emerald-bright);
-}
-
 .sp-band--emerald .btn-outline:hover {
   background: rgba(255, 255, 255, 0.16);
   border-color: #ffffff;
@@ -282,9 +264,8 @@
 
 .sp-quote-callout {
   margin: 28px 0 0;
-  padding: 18px 22px;
-  border-left: 3px solid var(--coral-accent);
-  background: var(--coral-soft);
+  padding: 8px 0 8px 22px;
+  border-left: 3px solid var(--ink);
   font-family: var(--font-display);
   font-size: 20px;
   line-height: 1.5;
@@ -311,10 +292,8 @@
 }
 
 .sp-cv-tag {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--emerald-deep);
 }
 
@@ -401,14 +380,10 @@
 
 .exp-code {
   display: inline-block;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   color: var(--emerald-deep);
-  background: var(--emerald-soft);
-  padding: 4px 10px;
-  border-radius: 999px;
 }
 
 .exp-scope {
@@ -490,10 +465,8 @@
 }
 
 .area-cat {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--emerald-deep);
 }
 
@@ -521,9 +494,8 @@
 
 .area-proto-col strong {
   display: block;
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 12.5px;
+  font-weight: 700;
   color: var(--teal-800);
   margin-bottom: 4px;
 }
@@ -638,12 +610,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 22px 26px;
-  background: var(--surface);
-  border: 1px solid var(--hairline-strong);
-  border-left: 4px solid var(--emerald);
-  border-radius: 10px;
-  margin-bottom: 34px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--hairline-strong);
+  margin-bottom: 32px;
 }
 
 .sp-rating-score {
@@ -668,9 +637,8 @@
 
 .sp-spotlight-quote {
   position: relative;
-  padding: 28px 32px;
-  border-left: 3px solid var(--coral-accent);
-  background: var(--coral-soft);
+  padding: 8px 0 8px 24px;
+  border-left: 3px solid var(--ink);
   margin: 0 0 36px;
 }
 
@@ -1018,32 +986,23 @@
   background: var(--teal-100);
 }
 
-/* Subtle GPU View Reveal (opacity stays 1 - no flicker or invisible trap) */
-@keyframes spDriftIn {
+/* Subtle single entrance on hero (no row-by-row load drift) */
+@keyframes spHeroEnter {
   from {
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   to {
     transform: translateY(0);
   }
 }
 
-.sp-band,
-.sp-cv-row,
-.exp-cell,
-.area-row,
-.sp-step-item {
-  animation: spDriftIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+.sp-hero .sp-hero-grid {
+  animation: spHeroEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sp-band,
-  .sp-cv-row,
-  .exp-cell,
-  .area-row,
-  .sp-step-item {
+  .sp-hero .sp-hero-grid {
     animation: none !important;
-    transition: none !important;
   }
 }
 

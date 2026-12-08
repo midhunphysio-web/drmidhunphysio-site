@@ -1323,10 +1323,10 @@ picture {
 }
 
 @keyframes uxTimelineDrop {
-  0% { top: -18%; opacity: 0; }
+  0% { transform: translate3d(0, -100%, 0); opacity: 0; }
   20% { opacity: 0.9; }
   80% { opacity: 0.9; }
-  100% { top: 100%; opacity: 0; }
+  100% { transform: translate3d(0, 320%, 0); opacity: 0; }
 }
 
 @keyframes uxFloatGlyph {
@@ -1369,6 +1369,7 @@ picture {
     height: 28%;
     background: linear-gradient(180deg, transparent, var(--emerald, #0d9e7a), var(--emerald-mint, #a7f3d0), transparent);
     pointer-events: none;
+    will-change: transform, opacity;
     animation: uxTimelineDrop 4.2s ease-in-out infinite;
   }
 
@@ -1461,11 +1462,7 @@ picture {
     color: var(--emerald-surface, #075e48);
   }
 
-  /* 8. Patient Reviews: Gentle Floating Featured Quote Glyph & Wire Pulse */
-  main #reviews .review-item:first-child .review-badge-icon {
-    animation: uxFloatGlyph 4.4s ease-in-out infinite;
-  }
-
+  /* 8. Patient Reviews: Clean Border Hover Feedback */
   main #reviews .review-item {
     transition: border-color 0.24s ease, transform 0.28s var(--ux-ease-out);
   }
