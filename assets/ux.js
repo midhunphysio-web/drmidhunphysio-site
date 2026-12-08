@@ -1920,7 +1920,8 @@
       card.appendChild(head);
 
       const svg = svgEl('svg', { viewBox: '0 0 760 120', class: 'ux-curve-svg', role: 'img', 'aria-label': '4-step clinical recovery pathway diagram' });
-      svg.appendChild(svgEl('path', { d: 'M 70 72 C 190 72, 210 38, 300 38 S 410 74, 510 56 S 620 26, 690 26', fill: 'none', stroke: '#0d9e7a', 'stroke-width': '3', 'stroke-dasharray': '6 5' }));
+      svg.appendChild(svgEl('path', { d: 'M 70 72 C 190 72, 210 38, 300 38 S 410 74, 510 56 S 620 26, 690 26', fill: 'none', stroke: '#3df2ce', 'stroke-width': '6', 'stroke-opacity': '0.45' }));
+      svg.appendChild(svgEl('path', { d: 'M 70 72 C 190 72, 210 38, 300 38 S 410 74, 510 56 S 620 26, 690 26', fill: 'none', stroke: '#054d3f', 'stroke-width': '2.5', 'stroke-dasharray': '6 5' }));
       const coords = [[70, 72], [290, 38], [500, 56], [690, 26]];
       const labels = ['01 Assessment', '02 Loading', '03 Whole-Person', '04 Self-Manage'];
       const nodes = [];

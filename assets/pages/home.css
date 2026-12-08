@@ -48,7 +48,7 @@
   .hero-authority-panel {
     background: var(--surface);
     border: 1px solid var(--hairline);
-    border-top: 3px solid var(--navy-cta);
+    border-top: 3.5px solid #3df2ce;
     border-radius: 2px;
     padding: 40px 40px 36px;
     display: flex;
@@ -118,13 +118,24 @@
     border-top: 1px solid var(--hairline);
   }
 
-  .hero-main-cta {
+  .hero-main-cta,
+  .hero .btn-navy.hero-main-cta {
     width: 100%;
     min-height: 54px;
     font-size: 1.12rem;
     font-family: var(--font-sans);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.01em;
+    background: var(--emerald, #3df2ce);
+    border-color: #0b7a64;
+    color: var(--emerald-ink, #03221c);
+    box-shadow: 0 6px 18px rgba(61, 242, 206, 0.32);
+  }
+
+  .hero .btn-navy.hero-main-cta:hover {
+    background: var(--emerald-hover, #25dec0);
+    border-color: #054d3f;
+    color: var(--emerald-ink, #03221c);
   }
 
   .hero-actions {

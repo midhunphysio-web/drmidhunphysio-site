@@ -17,18 +17,18 @@
   --navy-cta: #173a5e;
   --navy-cta-hover: #0f2b47;
 
-  /* Consultation Emerald Accent (mirrors #contact "Book a Consultation" surface) */
-  --emerald: #0d9e7a;
-  --emerald-hover: #0aa882;
-  --emerald-bright: #18c48d;
-  --emerald-bright-hover: #22d39b;
-  --emerald-deep: #074736;
-  --emerald-surface: #075e48;
-  --emerald-dark: #053327;
-  --emerald-ink: #041a14;
-  --emerald-mint: #a7f3d0;
-  --emerald-soft: #e6f7f2;
-  --emerald-shadow: rgba(13, 158, 122, 0.28);
+  /* Signature Aqua-Mint Palette (#3df2ce anchored, HSL 168deg accessible scale) */
+  --emerald: #3df2ce;
+  --emerald-hover: #25dec0;
+  --emerald-bright: #5cf5d7;
+  --emerald-bright-hover: #7cf8df;
+  --emerald-deep: #054d3f;
+  --emerald-surface: #076351;
+  --emerald-dark: #04332a;
+  --emerald-ink: #03221c;
+  --emerald-mint: #3df2ce;
+  --emerald-soft: #e8fdf8;
+  --emerald-shadow: rgba(61, 242, 206, 0.34);
 
   /* Warm Terracotta Coral Accent (from scraped vibrantHex #d06c67; deepened button fill for WCAG AA) */
   --coral:       #b04440;
@@ -132,8 +132,8 @@ h4::selection,
 .role::selection,
 .stitch-kicker::selection,
 strong::selection {
-  background: #0d9e7a;
-  color: #04120e;
+  background: #3df2ce;
+  color: #03221c;
 }
 
 ::-moz-selection,
@@ -144,8 +144,8 @@ h4::-moz-selection,
 .role::-moz-selection,
 .stitch-kicker::-moz-selection,
 strong::-moz-selection {
-  background: #0d9e7a;
-  color: #04120e;
+  background: #3df2ce;
+  color: #03221c;
 }
 
 #contact.contact ::selection,
@@ -637,7 +637,7 @@ footer.site-footer .social-row {
 .exp-cell:hover,
 .review-item:hover,
 .loc-card:hover {
-  box-shadow: inset 0 2.5px 0 #0d9e7a;
+  box-shadow: inset 0 3px 0 #3df2ce;
 }
 
 .qual-row:hover,
@@ -646,7 +646,7 @@ footer.site-footer .social-row {
 .faq-item:hover,
 .contact-card:hover {
   box-shadow: none;
-  background-color: rgba(13, 158, 122, 0.08);
+  background-color: rgba(61, 242, 206, 0.14);
 }
 
 .hero-mode-item.is-mouse-selected,
@@ -657,14 +657,14 @@ footer.site-footer .social-row {
 .approach-row.is-mouse-selected,
 .review-item.is-mouse-selected,
 .loc-card.is-mouse-selected {
-  background-color: rgba(13, 158, 122, 0.14);
-  box-shadow: inset 0 0 0 1.5px rgba(13, 158, 122, 0.60), 0 8px 20px -12px rgba(13, 158, 122, 0.28);
+  background-color: rgba(61, 242, 206, 0.18);
+  box-shadow: inset 0 0 0 1.5px rgba(5, 77, 63, 0.45), 0 8px 20px -12px rgba(61, 242, 206, 0.42);
 }
 
 .btn .nav-ripple,
 .social-icon .nav-ripple,
 .linkedin-badge-link .nav-ripple {
-  background: rgba(13, 158, 122, 0.28);
+  background: rgba(61, 242, 206, 0.36);
 }
 
 .btn-primary .nav-ripple,

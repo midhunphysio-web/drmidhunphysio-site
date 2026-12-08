@@ -8,7 +8,7 @@
 .sp-hero {
   position: relative;
   padding: 56px 0 44px;
-  background: var(--teal-50);
+  background: linear-gradient(180deg, rgba(61, 242, 206, 0.14) 0%, #f4faf8 100%);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -141,7 +141,7 @@
 }
 
 .sp-band--emerald {
-  background: linear-gradient(135deg, #064e3b 0%, #075e48 52%, #096e54 100%);
+  background: linear-gradient(135deg, #043b31 0%, #054d3f 54%, #076351 100%);
   color: #ffffff;
 }
 
@@ -157,20 +157,20 @@
 }
 
 .sp-band--emerald .sp-eyebrow {
-  color: #a7f3d0;
+  color: #3df2ce;
 }
 
 .sp-band--emerald .btn-primary {
-  background: #ffffff;
-  color: #053327;
-  border: 1.5px solid #ffffff;
+  background: #3df2ce;
+  color: #03221c;
+  border: 1.5px solid #3df2ce;
   box-shadow: none;
 }
 
 .sp-band--emerald .btn-primary:hover {
-  background: #e6f7f2;
-  border-color: #e6f7f2;
-  color: #041a14;
+  background: #5cf5d7;
+  border-color: #5cf5d7;
+  color: #03221c;
 }
 
 .sp-band--emerald .btn-outline:hover {

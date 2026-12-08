@@ -1777,7 +1777,7 @@ picture {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--emerald, #0d9e7a), var(--emerald-deep, #074736));
+    background: linear-gradient(90deg, #3df2ce, #054d3f);
     transform-origin: left center;
     transform: scaleX(0);
     animation: uxSpineScale linear both;
@@ -2040,7 +2040,7 @@ picture {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #a7f3d0;
+  color: #3df2ce;
 }
 
 .ux-deck-slide-title {
@@ -2317,11 +2317,11 @@ dialog.ux-video-modal::backdrop {
     font: inherit;
     font-size: 14px;
     font-weight: 700;
-    color: #ffffff;
-    background: var(--emerald-deep, #074736);
-    border: 1.5px solid #ffffff;
+    color: var(--emerald-ink, #03221c);
+    background: var(--emerald, #3df2ce);
+    border: 1.5px solid #04332a;
     border-radius: 999px;
-    box-shadow: 0 0 0 2px var(--emerald-deep, #074736), 0 12px 28px rgba(15, 23, 42, 0.28);
+    box-shadow: 0 8px 24px rgba(61, 242, 206, 0.42);
     cursor: pointer;
   }
 
