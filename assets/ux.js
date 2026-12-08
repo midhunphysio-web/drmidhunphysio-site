@@ -3468,4 +3468,301 @@
       fig5Wrap.insertAdjacentElement('afterend', drCard);
     }
   }
+
+  /* ------------------------------------------------------------------------
+     18. Lazy Real 3D Skeleton & Muscle Atlas Explorer
+         (Three.js + OrganUI skeleton-3d & muscles-3d + BodyParts3D CC BY-SA 2.1)
+     ------------------------------------------------------------------------ */
+  const atlasModal = document.createElement('dialog');
+  atlasModal.className = 'ux-atlas-modal';
+  atlasModal.setAttribute('aria-label', 'Interactive 3D Musculoskeletal Anatomy Atlas');
+
+  const aHead = document.createElement('div');
+  aHead.className = 'ux-atlas-head';
+  const aTitle = document.createElement('strong');
+  aTitle.textContent = '3D Musculoskeletal Atlas (242 Bones & Discs · 177 Muscles)';
+  const aClose = document.createElement('button');
+  aClose.type = 'button';
+  aClose.className = 'ux-wa-chip';
+  aClose.textContent = 'Close Atlas';
+  aHead.appendChild(aTitle);
+  aHead.appendChild(aClose);
+
+  const aBody = document.createElement('div');
+  aBody.className = 'ux-atlas-body';
+
+  const stageCol = document.createElement('div');
+  stageCol.className = 'ux-atlas-stage-col';
+  const modeBar = document.createElement('div');
+  modeBar.className = 'ux-atlas-toolbar';
+  const viewBar = document.createElement('div');
+  viewBar.className = 'ux-atlas-toolbar';
+  const canvasHost = document.createElement('div');
+  canvasHost.className = 'ux-atlas-canvas-wrap';
+  canvasHost.innerHTML = '';
+  const loadingMsg = document.createElement('div');
+  loadingMsg.style.padding = '32px';
+  loadingMsg.style.color = '#e2ecf4';
+  loadingMsg.style.fontSize = '15px';
+  loadingMsg.textContent = 'Loading interactive 3D anatomy geometry...';
+  canvasHost.appendChild(loadingMsg);
+
+  stageCol.appendChild(modeBar);
+  stageCol.appendChild(viewBar);
+  stageCol.appendChild(canvasHost);
+
+  const sideCol = document.createElement('div');
+  sideCol.className = 'ux-atlas-side';
+
+  const sInput = document.createElement('input');
+  sInput.type = 'search';
+  sInput.className = 'ux-finder-input';
+  sInput.style.flex = 'none';
+  sInput.placeholder = 'Search bone or muscle (e.g. L4, talus, mandible, supraspinatus)...';
+  sInput.setAttribute('aria-label', 'Search 3D bone or muscle structure');
+
+  const quickPins = document.createElement('div');
+  quickPins.className = 'ux-atlas-list';
+
+  const detailCard = document.createElement('div');
+  detailCard.className = 'ux-mri-readout';
+  detailCard.style.marginTop = '0';
+  detailCard.setAttribute('aria-live', 'polite');
+
+  const dofBox = document.createElement('div');
+  dofBox.className = 'ux-popover-panel';
+  dofBox.style.marginTop = '0';
+
+  const waAtlasBtn = document.createElement('a');
+  waAtlasBtn.className = 'btn btn-whatsapp';
+  waAtlasBtn.target = '_blank';
+  waAtlasBtn.rel = 'noopener';
+  waAtlasBtn.textContent = 'Ask Dr. Midhun About This Region';
+
+  const resetSelBtn = document.createElement('button');
+  resetSelBtn.type = 'button';
+  resetSelBtn.className = 'ux-wa-chip';
+  resetSelBtn.textContent = 'Reset Isolation / Show Full Model';
+
+  const footAttr = document.createElement('div');
+  footAttr.className = 'ux-atlas-foot';
+  const attrText = document.createTextNode('3D Anatomy Model: BodyParts3D (DBCLS) under ');
+  const attrLink = document.createElement('a');
+  attrLink.href = 'https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en';
+  attrLink.target = '_blank';
+  attrLink.rel = 'noopener';
+  attrLink.textContent = 'CC BY-SA 2.1 Japan';
+  const attrPost = document.createTextNode('; WebGL explorer patterns adapted from OrganUI (MIT) & Three.js.');
+  footAttr.appendChild(attrText);
+  footAttr.appendChild(attrLink);
+  footAttr.appendChild(attrPost);
+
+  sideCol.appendChild(sInput);
+  sideCol.appendChild(quickPins);
+  sideCol.appendChild(detailCard);
+  sideCol.appendChild(dofBox);
+  sideCol.appendChild(resetSelBtn);
+  sideCol.appendChild(waAtlasBtn);
+  sideCol.appendChild(footAttr);
+
+  aBody.appendChild(stageCol);
+  aBody.appendChild(sideCol);
+  atlasModal.appendChild(aHead);
+  atlasModal.appendChild(aBody);
+  document.body.appendChild(atlasModal);
+  enableDialogLightDismissFallback(atlasModal);
+
+  let atlasCtrl = null;
+  let atlasItems = [];
+  let currentAtlasMode = 'skeleton';
+
+  const clinicalGuideFor = (id, info) => {
+    const hay = ((id || '') + ' ' + (info ? info.g + ' ' + info.n : '')).toLowerCase();
+    if (/vertebra|lumbar|cervical|sacrum|disc|back|neck|sternocleido|trapezius/.test(hay)) {
+      return {
+        dof: 'Spinal Biomechanics: Sagittal flexion/extension, lateral glide & axial rotation (assessed with McKenzie MDT repeated movements).',
+        rehab: 'Spine & Radicular Care (McKenzie MDT & Manual Therapy)',
+      };
+    }
+    if (/talus|calcaneus|tarsal|metatarsal|ankle|gastrocnemius|soleus|tibialis|fibula|tibia|foot|lower leg/.test(hay)) {
+      return {
+        dof: 'Ankle / Foot Complex: Talocrural dorsiflexion-plantarflexion & subtalar inversion-eversion (Mulligan MWM + eccentric Achilles loading).',
+        rehab: 'Ankle, Extremity & Tendon Recovery',
+      };
+    }
+    if (/femur|patella|meniscus|knee|quadriceps|hamstring|thigh|hip|piriformis|glute/.test(hay)) {
+      return {
+        dof: 'Hip / Knee Complex: Multi-planar hip rotation + knee flexion/extension & ACL/patellar load control.',
+        rehab: 'Joint Mobilization & Sports Rehab',
+      };
+    }
+    if (/humerus|scapula|clavicle|deltoid|supraspinatus|infraspinatus|rotator|shoulder|radius|ulna|arm/.test(hay)) {
+      return {
+        dof: 'Shoulder / Elbow Complex: Scapulohumeral rhythm, elevation & cuff dynamic centering (MWM + progressive cuff loading).',
+        rehab: 'Shoulder & Upper Limb Rehabilitation',
+      };
+    }
+    if (/mandible|temporal|skull|chewing|masseter|temporalis/.test(hay)) {
+      return {
+        dof: 'Craniomandibular / Upper Cervical: TMJ hinge + glide mechanics paired with upper-cervical SNAGs.',
+        rehab: 'TMJ Dysfunction & Cervicogenic Headaches',
+      };
+    }
+    return {
+      dof: 'Click any structure directly on the 3D model or search above to isolate it.',
+      rehab: '1:1 DPT Mechanical Evaluation',
+    };
+  };
+
+  const updateInspector = (id, info) => {
+    const cg = clinicalGuideFor(id, info);
+    if (!id || !info) {
+      detailCard.textContent = 'Drag to rotate 360 degrees, scroll to zoom, and tap any bone or muscle to isolate it in #3df2ce highlight.';
+    } else {
+      detailCard.textContent = info.n + ' (' + info.g + '): ' + info.d;
+    }
+    dofBox.textContent = cg.dof + ' · Care Focus: ' + cg.rehab;
+    const label = info ? info.n : currentAtlasMode;
+    waAtlasBtn.href = 'https://wa.me/919895365932?text=' + encodeURIComponent('Hello Dr. Midhun, I viewed ' + label + ' in your 3D Atlas and would like to book an evaluation.');
+  };
+
+  const renderQuickList = (q) => {
+    quickPins.replaceChildren();
+    const term = (q || '').trim().toLowerCase();
+    const featuredIds = currentAtlasMode === 'skeleton'
+      ? ['fourth-lumbar-vertebra-l4', 'fifth-lumbar-vertebra-l5', 'right-talus', 'right-calcaneus', 'mandible', 'right-humerus', 'right-femur']
+      : ['supraspinatus', 'deltoid', 'gastrocnemius', 'piriformis', 'trapezius', 'sternocleidomastoid'];
+
+    const pool = term
+      ? atlasItems.filter((it) => it.n.toLowerCase().includes(term) || it.g.toLowerCase().includes(term) || it.id.includes(term)).slice(0, 14)
+      : atlasItems.filter((it) => featuredIds.includes(it.id));
+
+    pool.forEach((it) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ux-wa-chip';
+      b.textContent = it.n;
+      b.addEventListener('click', () => {
+        if (atlasCtrl) atlasCtrl.select(it.id);
+        else updateInspector(it.id, it);
+      });
+      quickPins.appendChild(b);
+    });
+  };
+
+  sInput.addEventListener('input', () => renderQuickList(sInput.value));
+  resetSelBtn.addEventListener('click', () => {
+    if (atlasCtrl) atlasCtrl.select(null);
+    updateInspector(null, null);
+  });
+  aClose.addEventListener('click', () => atlasModal.close());
+
+  async function openAtlas(opts) {
+    const reqMode = (opts && opts.mode) || 'skeleton';
+    const reqView = (opts && opts.view) || 'anterior';
+    const reqSelect = (opts && opts.select) || null;
+    if (!atlasModal.open) atlasModal.showModal();
+
+    if (!atlasCtrl) {
+      try {
+        const modUrl = new URL('assets/vendor/three-atlas.mjs', document.baseURI).href;
+        const mod = await import(modUrl);
+        atlasCtrl = await mod.mountThreeAnatomyAtlas(canvasHost, {
+          baseUrl: 'assets/models',
+          initialMode: reqMode,
+          initialView: reqView,
+          onSelect: (id, info) => updateInspector(id, info),
+        });
+        currentAtlasMode = reqMode;
+
+        // Populate Mode Tabs (Skeleton vs Muscles)
+        modeBar.replaceChildren();
+        [['skeleton', 'Skeleton (242 Bones & Discs)'], ['muscles', 'Muscles (177 Structures)']].forEach(([m, lbl]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ux-atlas-tab' + (m === currentAtlasMode ? ' is-active' : '');
+          btn.textContent = lbl;
+          btn.addEventListener('click', async () => {
+            modeBar.querySelectorAll('.ux-atlas-tab').forEach((o) => o.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            currentAtlasMode = m;
+            atlasItems = await atlasCtrl.setMode(m);
+            renderQuickList(sInput.value);
+            updateInspector(null, null);
+          });
+          modeBar.appendChild(btn);
+        });
+
+        // Populate Region View Camera Tabs
+        viewBar.replaceChildren();
+        atlasCtrl.views.forEach((v) => {
+          const vb = document.createElement('button');
+          vb.type = 'button';
+          vb.className = 'ux-atlas-tab' + (v.key === reqView ? ' is-active' : '');
+          vb.textContent = v.label;
+          vb.addEventListener('click', () => {
+            viewBar.querySelectorAll('.ux-atlas-tab').forEach((o) => o.classList.remove('is-active'));
+            vb.classList.add('is-active');
+            atlasCtrl.frameView(v.key);
+          });
+          viewBar.appendChild(vb);
+        });
+
+        atlasItems = atlasCtrl.items;
+      } catch (err) {
+        canvasHost.textContent = '3D WebGL stage unavailable (' + (err && err.message ? err.message : 'fallback mode') + '). Loading anatomical metadata directory...';
+        try {
+          const r = await fetch('assets/models/anatomy-meta.json');
+          const j = await r.json();
+          const map = j[reqMode] || {};
+          atlasItems = Object.keys(map).map((id) => ({ id, ...map[id] }));
+        } catch (_) {}
+      }
+    } else {
+      if (currentAtlasMode !== reqMode) {
+        currentAtlasMode = reqMode;
+        atlasItems = await atlasCtrl.setMode(reqMode);
+      }
+      atlasCtrl.frameView(reqView);
+    }
+
+    renderQuickList('');
+    if (reqSelect && atlasCtrl) {
+      atlasCtrl.select(reqSelect);
+    } else {
+      const firstInfo = reqSelect ? atlasItems.find((i) => i.id === reqSelect) : null;
+      updateInspector(reqSelect, firstInfo);
+    }
+  }
+
+  // Mount Launchers across Conditions / Home Map, Expertise & Approach 3D Stage, and MRI Scan Inspector
+  const mapCardHead = document.querySelector('#areas .ux-diagram-card .ux-diagram-head');
+  if (mapCardHead) {
+    const launchBtn = document.createElement('button');
+    launchBtn.type = 'button';
+    launchBtn.className = 'ux-atlas-launch-btn';
+    launchBtn.textContent = 'Launch Real 3D Skeleton & Muscle Atlas';
+    launchBtn.addEventListener('click', () => openAtlas({ mode: 'skeleton', view: 'ankle_foot', select: 'right-talus' }));
+    mapCardHead.appendChild(launchBtn);
+  }
+
+  const sandboxDetails = document.querySelector('details.ux-3d-panel .ux-3d-controls');
+  if (sandboxDetails) {
+    const atlasBtn = document.createElement('button');
+    atlasBtn.type = 'button';
+    atlasBtn.className = 'ux-atlas-launch-btn';
+    atlasBtn.textContent = 'Open Real 3D Bone & Muscle Explorer (242 Bones · 177 Muscles)';
+    atlasBtn.addEventListener('click', () => openAtlas({ mode: 'skeleton', view: 'spine', select: 'fourth-lumbar-vertebra-l4' }));
+    sandboxDetails.appendChild(atlasBtn);
+  }
+
+  const scanInsp = document.querySelector('#ux-scan-inspector .ux-scan-inspector');
+  if (scanInsp) {
+    const mri3dBtn = document.createElement('button');
+    mri3dBtn.type = 'button';
+    mri3dBtn.className = 'ux-atlas-launch-btn';
+    mri3dBtn.textContent = 'Inspect Lumbar Spine in Real 3D Atlas';
+    mri3dBtn.addEventListener('click', () => openAtlas({ mode: 'skeleton', view: 'spine', select: 'fourth-lumbar-vertebra-l4' }));
+    scanInsp.appendChild(mri3dBtn);
+  }
 })();

@@ -1248,28 +1248,6 @@ picture {
   display: contents;
 }
 
-/* Global Active UI Control Unification (#3df2ce fill + #03221c AAA dark ink) */
-.ux-section-tab.is-active,
-.ux-filter-pill.is-active,
-.ux-triage-pill.is-active,
-.ux-zone-btn.is-active,
-.ux-mri-age-btn.is-active,
-.ux-wa-chip.is-selected,
-.ux-quiz-opt.is-selected,
-.ux-magellan-link.is-active,
-.sp-topic-btn.is-active,
-.ux-article-toc-link:is(:target-current, .target-current, .is-active, [aria-current="location"]) {
-  background: #3df2ce !important;
-  border-color: #0b7a64 !important;
-  color: #03221c !important;
-  font-weight: 700;
-}
-
-.ux-zone-btn.is-active strong,
-.ux-zone-btn.is-active span {
-  color: #03221c !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ux-reveal {
     opacity: 1 !important;
@@ -2962,6 +2940,148 @@ html.ux-comfort-contrast body {
 .ux-zone-btn.is-active strong,
 .ux-zone-btn.is-active span {
   color: #03221c !important;
+}
+
+/* ==========================================================================
+   REAL 3D SKELETON & MUSCLE ATLAS MODAL (Three.js + OrganUI / BodyParts3D)
+   ========================================================================== */
+.ux-atlas-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #03221c;
+  background: #3df2ce;
+  border: 1.5px solid #0b7a64;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.16s ease;
+}
+
+.ux-atlas-launch-btn:hover {
+  background: #25dec0;
+  transform: translateY(-1px);
+}
+
+dialog.ux-atlas-modal {
+  margin: auto;
+  padding: 0;
+  width: min(1060px, calc(100% - 24px));
+  max-height: calc(100vh - 28px);
+  border: 1px solid rgba(3, 34, 28, 0.25);
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1b2a3a;
+  box-shadow: 0 28px 80px rgba(10, 22, 34, 0.45);
+  overflow: hidden;
+}
+
+dialog.ux-atlas-modal::backdrop {
+  background: rgba(10, 22, 34, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.ux-atlas-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #3df2ce 0%, #5cf5d7 100%);
+  color: #03221c;
+  border-bottom: 1px solid rgba(3, 34, 28, 0.15);
+}
+
+.ux-atlas-head strong {
+  font-size: 16.5px;
+  color: #03221c;
+}
+
+.ux-atlas-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr);
+  min-height: 480px;
+  max-height: calc(100vh - 110px);
+}
+
+.ux-atlas-stage-col {
+  display: flex;
+  flex-direction: column;
+  background: #0c1824;
+  min-width: 0;
+}
+
+.ux-atlas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  background: #132334;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ux-atlas-tab {
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2ecf4;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ux-atlas-tab.is-active {
+  background: #3df2ce;
+  border-color: #3df2ce;
+  color: #03221c;
+}
+
+.ux-atlas-canvas-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 390px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ux-atlas-side {
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  background: #ffffff;
+}
+
+.ux-atlas-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.ux-atlas-foot {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--slate, #34475a);
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline, rgba(39, 58, 79, 0.14));
+}
+
+@media (max-width: 860px) {
+  .ux-atlas-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ux-atlas-canvas-wrap {
+    min-height: 290px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
