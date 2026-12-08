@@ -1909,18 +1909,19 @@ picture {
 }
 
 .ux-body-zone {
-  fill: rgba(13, 158, 122, 0.14);
-  stroke: var(--emerald-deep, #074736);
-  stroke-width: 1.5;
+  fill: rgba(61, 242, 206, 0.24);
+  stroke: #054d3f;
+  stroke-width: 1.6;
   cursor: pointer;
-  transition: fill 0.2s ease, stroke-width 0.2s ease;
+  transition: fill 0.2s ease, stroke-width 0.2s ease, stroke 0.2s ease;
 }
 
 .ux-body-zone:hover,
 .ux-body-zone:focus-visible,
 .ux-body-zone.is-active {
-  fill: rgba(13, 158, 122, 0.42);
-  stroke-width: 2.4;
+  fill: rgba(61, 242, 206, 0.72);
+  stroke: #03221c;
+  stroke-width: 2.5;
   outline: none;
 }
 

@@ -1781,37 +1781,77 @@
       const grid = document.createElement('div');
       grid.className = 'ux-body-map-grid';
 
-      const svg = svgEl('svg', { viewBox: '0 0 200 290', class: 'ux-body-svg', role: 'img', 'aria-label': 'Interactive body region selector diagram' });
-      // Silhouette base wireframe
-      svg.appendChild(svgEl('circle', { cx: 100, cy: 34, r: 20, fill: '#e6eff5', stroke: '#34475a', 'stroke-width': 1.5 }));
-      svg.appendChild(svgEl('rect', { x: 74, y: 60, width: 52, height: 84, rx: 14, fill: '#f4f7f9', stroke: '#9ab0c4', 'stroke-width': 1.2 }));
-      svg.appendChild(svgEl('line', { x1: 100, y1: 54, x2: 100, y2: 146, stroke: '#34475a', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }));
-      svg.appendChild(svgEl('rect', { x: 76, y: 150, width: 20, height: 112, rx: 9, fill: '#f4f7f9', stroke: '#9ab0c4', 'stroke-width': 1.2 }));
-      svg.appendChild(svgEl('rect', { x: 104, y: 150, width: 20, height: 112, rx: 9, fill: '#f4f7f9', stroke: '#9ab0c4', 'stroke-width': 1.2 }));
+      const svg = svgEl('svg', { viewBox: '0 0 220 315', class: 'ux-body-svg', role: 'img', 'aria-label': 'Interactive anatomical body region and ankle joint selector' });
+      // Anatomical base silhouette (cranium, cervical/thoracic/lumbar spine, upper limbs, pelvis, legs & feet)
+      svg.appendChild(svgEl('circle', { cx: 110, cy: 32, r: 19, fill: '#eaf3f8', stroke: '#34475a', 'stroke-width': 1.5 }));
+      // Neck & torso contour
+      svg.appendChild(svgEl('rect', { x: 103, y: 50, width: 14, height: 14, rx: 4, fill: '#eaf3f8', stroke: '#7b95ad', 'stroke-width': 1.2 }));
+      svg.appendChild(svgEl('path', { d: 'M 74 68 C 82 62, 138 62, 146 68 L 138 148 C 134 156, 86 156, 82 148 Z', fill: '#f4f7f9', stroke: '#7b95ad', 'stroke-width': 1.3 }));
+      // Central vertebral axis
+      svg.appendChild(svgEl('line', { x1: 110, y1: 52, x2: 110, y2: 152, stroke: '#34475a', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }));
+      // Upper arms & forearms (L/R)
+      svg.appendChild(svgEl('path', { d: 'M 72 72 L 46 116 L 38 158', fill: 'none', stroke: '#7b95ad', 'stroke-width': 11, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      svg.appendChild(svgEl('path', { d: 'M 148 72 L 174 116 L 182 158', fill: 'none', stroke: '#7b95ad', 'stroke-width': 11, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      // Thighs, shins & feet (L/R)
+      svg.appendChild(svgEl('rect', { x: 80, y: 156, width: 20, height: 110, rx: 9, fill: '#f4f7f9', stroke: '#7b95ad', 'stroke-width': 1.3 }));
+      svg.appendChild(svgEl('rect', { x: 120, y: 156, width: 20, height: 110, rx: 9, fill: '#f4f7f9', stroke: '#7b95ad', 'stroke-width': 1.3 }));
+      // Feet outlines
+      svg.appendChild(svgEl('ellipse', { cx: 86, cy: 284, rx: 14, ry: 7, fill: '#eaf3f8', stroke: '#475b6e', 'stroke-width': 1.3 }));
+      svg.appendChild(svgEl('ellipse', { cx: 134, cy: 284, rx: 14, ry: 7, fill: '#eaf3f8', stroke: '#475b6e', 'stroke-width': 1.3 }));
+      // Subtle ankle joint label callout
+      const ankLbl = svgEl('text', { x: 110, y: 304, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '700', fill: '#054d3f' });
+      ankLbl.textContent = 'Knees (mid) · Ankle Joints (lower)';
+      svg.appendChild(ankLbl);
 
       const regions = [
         {
           id: 'spine',
-          title: 'Spine, Neck, Headaches & TMJ',
+          title: 'Neck, Spine, Headaches & TMJ',
           sub: 'Lumbar sciatica, disc pain, neck & jaw',
           filterIdx: 1,
+          focusId: 'spine',
           match: /spinal|radicular|cervicogenic|tmj|headache|neck|back/i,
           shapes: [
-            ['rect', { x: 86, y: 18, width: 28, height: 34, rx: 8 }],
-            ['rect', { x: 88, y: 62, width: 24, height: 78, rx: 8 }],
+            ['rect', { x: 96, y: 16, width: 28, height: 34, rx: 8 }],
+            ['rect', { x: 98, y: 64, width: 24, height: 84, rx: 8 }],
           ],
         },
         {
-          id: 'sports',
-          title: 'Shoulders, Knees & Sports Rehab',
-          sub: 'Rotator cuff, ACL/meniscus, tendons & ankles',
+          id: 'shoulders',
+          title: 'Shoulders, Elbows & Arms',
+          sub: 'Rotator cuff, frozen shoulder & tennis elbow',
           filterIdx: 2,
-          match: /sports|joint|extremit|shoulder|knee|ankle/i,
+          focusId: 'joints',
+          match: /sports|joint|extremit|shoulder|elbow|wrist/i,
           shapes: [
-            ['circle', { cx: 64, cy: 76, r: 14 }],
-            ['circle', { cx: 136, cy: 76, r: 14 }],
-            ['circle', { cx: 86, cy: 204, r: 13 }],
-            ['circle', { cx: 114, cy: 204, r: 13 }],
+            ['circle', { cx: 68, cy: 76, r: 13 }],
+            ['circle', { cx: 152, cy: 76, r: 13 }],
+            ['circle', { cx: 46, cy: 116, r: 9 }],
+            ['circle', { cx: 174, cy: 116, r: 9 }],
+          ],
+        },
+        {
+          id: 'knees',
+          title: 'Hips & Knee Joints',
+          sub: 'ACL/meniscus recovery & knee stiffness',
+          filterIdx: 2,
+          focusId: 'joints',
+          match: /sports|joint|extremit|hip|knee/i,
+          shapes: [
+            ['circle', { cx: 90, cy: 210, r: 12 }],
+            ['circle', { cx: 130, cy: 210, r: 12 }],
+          ],
+        },
+        {
+          id: 'ankle',
+          title: 'Ankle Joints, Feet & Achilles',
+          sub: 'Ankle sprains, stiff ankle & tendon rehab',
+          filterIdx: 2,
+          focusId: 'extremities',
+          match: /ankle|extremit|sports/i,
+          shapes: [
+            ['circle', { cx: 88, cy: 268, r: 12 }],
+            ['circle', { cx: 132, cy: 268, r: 12 }],
           ],
         },
         {
@@ -1819,9 +1859,10 @@
           title: 'Persistent & Multi-Region Pain',
           sub: 'Pacing, neuro-sensitivity & graded yoga rehab',
           filterIdx: 3,
+          focusId: 'chronic-pain',
           match: /chronic/i,
           shapes: [
-            ['rect', { x: 72, y: 136, width: 56, height: 22, rx: 10 }],
+            ['rect', { x: 82, y: 140, width: 56, height: 22, rx: 10 }],
           ],
         },
         {
@@ -1829,6 +1870,7 @@
           title: 'View All 7 Domains',
           sub: 'Reset region focus across full directory',
           filterIdx: 0,
+          focusId: null,
           match: null,
           shapes: [],
         },
@@ -1849,6 +1891,11 @@
         status.textContent = z.id === 'all' ? 'Showing all clinical domains' : 'Focused on: ' + z.title;
         if (areaFilterBtns.length && areaFilterBtns[z.filterIdx]) {
           areaFilterBtns[z.filterIdx].click();
+          areaRows.forEach((r) => r.classList.remove('is-hash-focus'));
+          if (z.focusId) {
+            const targetRow = document.getElementById(z.focusId);
+            if (targetRow) targetRow.classList.add('is-hash-focus');
+          }
         } else if (homeAreaCards.length) {
           homeAreaCards.forEach((c) => {
             const matches = !z.match || z.match.test(c.textContent);
