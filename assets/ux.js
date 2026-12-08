@@ -1678,5 +1678,957 @@
     if (hashTarget && hashTarget.matches('.sp-anchor-block, .exp-cell, .area-row')) {
       hashTarget.classList.add('is-hash-focus');
     }
+    if (hashTarget && hashTarget.matches('details.faq-item')) {
+      hashTarget.open = true;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     15. Waves 1-3 Unique Clinical UI/UX Suite Across All Pages
+     ------------------------------------------------------------------------ */
+  const svgEl = (tag, attrs) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) {
+      Object.keys(attrs).forEach((k) => el.setAttribute(k, String(attrs[k])));
+    }
+    return el;
+  };
+
+  // Global 2px scroll-driven reading spine (CSS animation-timeline enhanced)
+  if (!document.querySelector('.ux-scroll-spine')) {
+    const spine = document.createElement('div');
+    spine.className = 'ux-scroll-spine';
+    spine.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(spine);
+  }
+
+  // Wave 1: Home Hero Quick Clinical Triage Dock
+  const heroCopy = document.querySelector('.hero-authority-panel .hero-cta-block');
+  if (heroCopy) {
+    const dock = document.createElement('div');
+    dock.className = 'ux-triage-dock';
+    const dLabel = document.createElement('span');
+    dLabel.className = 'ux-triage-label';
+    dLabel.textContent = 'Quick focus:';
+    dock.appendChild(dLabel);
+
+    const triages = [
+      { label: 'Back / Sciatica', target: '#areas', msg: 'Hello Dr. Midhun, I would like an evaluation for lumbar pain / sciatica.' },
+      { label: 'Neck / Headaches', target: '#expertise', msg: 'Hello Dr. Midhun, I would like an evaluation for neck pain / cervicogenic headaches.' },
+      { label: 'Sports / Knee / Shoulder', target: '#expertise', msg: 'Hello Dr. Midhun, I would like an evaluation for sports or joint injury rehab.' },
+      { label: 'Online Video Consult', target: '#contact', msg: 'Hello Dr. Midhun, I would like to book an online video physiotherapy consultation.' },
+    ];
+    const quickAction = document.createElement('a');
+    quickAction.className = 'ux-faq-action-link';
+    quickAction.href = 'contact.html';
+    quickAction.textContent = 'Proceed with selection';
+
+    triages.forEach((t, idx) => {
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'ux-triage-pill' + (idx === 0 ? ' is-active' : '');
+      pill.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+      pill.textContent = t.label;
+      pill.addEventListener('click', () => {
+        dock.querySelectorAll('.ux-triage-pill').forEach((p, pi) => {
+          p.classList.toggle('is-active', pi === idx);
+          p.setAttribute('aria-pressed', pi === idx ? 'true' : 'false');
+        });
+        quickAction.href = 'https://wa.me/919895365932?text=' + encodeURIComponent(t.msg);
+        quickAction.target = '_blank';
+        quickAction.rel = 'noopener';
+        quickAction.textContent = 'WhatsApp for ' + t.label;
+      });
+      dock.appendChild(pill);
+    });
+    quickAction.href = 'https://wa.me/919895365932?text=' + encodeURIComponent(triages[0].msg);
+    quickAction.target = '_blank';
+    quickAction.rel = 'noopener';
+    quickAction.textContent = 'WhatsApp for ' + triages[0].label;
+    dock.appendChild(quickAction);
+    heroCopy.appendChild(dock);
+  }
+
+  // Wave 1: Interactive Anatomical Body Region Map (#areas on conditions.html & index.html)
+  const areasSection = document.getElementById('areas');
+  if (areasSection) {
+    const areaRows = Array.from(areasSection.querySelectorAll('.area-row'));
+    const areaFilterBtns = Array.from(areasSection.querySelectorAll('.ux-section-tab'));
+    const homeAreaCards = Array.from(areasSection.querySelectorAll('.area-card, .areas-grid > article, .area-item'));
+    const insertionAnchor = areasSection.querySelector('.ux-section-tabs') || areasSection.querySelector('.area-index-list') || areasSection.querySelector('.areas-grid');
+
+    if (insertionAnchor && (areaRows.length >= 4 || homeAreaCards.length >= 3)) {
+      const mapCard = document.createElement('div');
+      mapCard.className = 'ux-diagram-card';
+      const head = document.createElement('div');
+      head.className = 'ux-diagram-head';
+      const titleWrap = document.createElement('div');
+      const kicker = document.createElement('span');
+      kicker.className = 'ux-diagram-kicker';
+      kicker.textContent = 'Anatomical Clinical Map';
+      const h3 = document.createElement('h3');
+      h3.className = 'ux-diagram-title';
+      h3.textContent = 'Select a Body Region to Focus Conditions';
+      titleWrap.appendChild(kicker);
+      titleWrap.appendChild(h3);
+      const status = document.createElement('span');
+      status.className = 'ux-diagram-status';
+      status.setAttribute('aria-live', 'polite');
+      status.textContent = 'Showing all 7 clinical domains';
+      head.appendChild(titleWrap);
+      head.appendChild(status);
+      mapCard.appendChild(head);
+
+      const grid = document.createElement('div');
+      grid.className = 'ux-body-map-grid';
+
+      const svg = svgEl('svg', { viewBox: '0 0 200 290', class: 'ux-body-svg', role: 'img', 'aria-label': 'Interactive body region selector diagram' });
+      // Silhouette base wireframe
+      svg.appendChild(svgEl('circle', { cx: 100, cy: 34, r: 20, fill: '#e6eff5', stroke: '#34475a', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('rect', { x: 74, y: 60, width: 52, height: 84, rx: 14, fill: '#f4f7f9', stroke: '#9ab0c4', 'stroke-width': 1.2 }));
+      svg.appendChild(svgEl('line', { x1: 100, y1: 54, x2: 100, y2: 146, stroke: '#34475a', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }));
+      svg.appendChild(svgEl('rect', { x: 76, y: 150, width: 20, height: 112, rx: 9, fill: '#f4f7f9', stroke: '#9ab0c4', 'stroke-width': 1.2 }));
+      svg.appendChild(svgEl('rect', { x: 104, y: 150, width: 20, height: 112, rx: 9, fill: '#f4f7f9', stroke: '#9ab0c4', 'stroke-width': 1.2 }));
+
+      const regions = [
+        {
+          id: 'spine',
+          title: 'Spine, Neck, Headaches & TMJ',
+          sub: 'Lumbar sciatica, disc pain, neck & jaw',
+          filterIdx: 1,
+          match: /spinal|radicular|cervicogenic|tmj|headache|neck|back/i,
+          shapes: [
+            ['rect', { x: 86, y: 18, width: 28, height: 34, rx: 8 }],
+            ['rect', { x: 88, y: 62, width: 24, height: 78, rx: 8 }],
+          ],
+        },
+        {
+          id: 'sports',
+          title: 'Shoulders, Knees & Sports Rehab',
+          sub: 'Rotator cuff, ACL/meniscus, tendons & ankles',
+          filterIdx: 2,
+          match: /sports|joint|extremit|shoulder|knee|ankle/i,
+          shapes: [
+            ['circle', { cx: 64, cy: 76, r: 14 }],
+            ['circle', { cx: 136, cy: 76, r: 14 }],
+            ['circle', { cx: 86, cy: 204, r: 13 }],
+            ['circle', { cx: 114, cy: 204, r: 13 }],
+          ],
+        },
+        {
+          id: 'chronic',
+          title: 'Persistent & Multi-Region Pain',
+          sub: 'Pacing, neuro-sensitivity & graded yoga rehab',
+          filterIdx: 3,
+          match: /chronic/i,
+          shapes: [
+            ['rect', { x: 72, y: 136, width: 56, height: 22, rx: 10 }],
+          ],
+        },
+        {
+          id: 'all',
+          title: 'View All 7 Domains',
+          sub: 'Reset region focus across full directory',
+          filterIdx: 0,
+          match: null,
+          shapes: [],
+        },
+      ];
+
+      const zoneBtns = [];
+      const zoneShapeGroups = [];
+
+      const selectZone = (zIdx) => {
+        const z = regions[zIdx];
+        zoneBtns.forEach((b, bi) => {
+          b.classList.toggle('is-active', bi === zIdx);
+          b.setAttribute('aria-pressed', bi === zIdx ? 'true' : 'false');
+        });
+        zoneShapeGroups.forEach((grp, gi) => {
+          grp.forEach((sh) => sh.classList.toggle('is-active', gi === zIdx));
+        });
+        status.textContent = z.id === 'all' ? 'Showing all clinical domains' : 'Focused on: ' + z.title;
+        if (areaFilterBtns.length && areaFilterBtns[z.filterIdx]) {
+          areaFilterBtns[z.filterIdx].click();
+        } else if (homeAreaCards.length) {
+          homeAreaCards.forEach((c) => {
+            const matches = !z.match || z.match.test(c.textContent);
+            c.style.opacity = matches ? '' : '0.45';
+          });
+        }
+      };
+
+      const zList = document.createElement('div');
+      zList.className = 'ux-zone-list';
+
+      regions.forEach((reg, idx) => {
+        const grp = reg.shapes.map(([tag, attrs]) => {
+          const sh = svgEl(tag, Object.assign({}, attrs, { class: 'ux-body-zone', tabindex: '0', role: 'button', 'aria-label': 'Focus ' + reg.title }));
+          sh.addEventListener('click', () => selectZone(idx));
+          sh.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectZone(idx); }
+          });
+          svg.appendChild(sh);
+          return sh;
+        });
+        zoneShapeGroups.push(grp);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ux-zone-btn' + (reg.id === 'all' ? ' is-active' : '');
+        btn.setAttribute('aria-pressed', reg.id === 'all' ? 'true' : 'false');
+        const st = document.createElement('strong');
+        st.textContent = reg.title;
+        const sp = document.createElement('span');
+        sp.textContent = reg.sub;
+        btn.appendChild(st);
+        btn.appendChild(sp);
+        btn.addEventListener('click', () => selectZone(idx));
+        zoneBtns.push(btn);
+        zList.appendChild(btn);
+      });
+
+      grid.appendChild(svg);
+      grid.appendChild(zList);
+      mapCard.appendChild(grid);
+      insertionAnchor.parentNode.insertBefore(mapCard, insertionAnchor);
+    }
+  }
+
+  // Wave 1: Bidirectional 4-Phase Recovery Curve SVG (approach.html #process)
+  const processRail = document.querySelector('#process .sp-process-rail');
+  if (processRail) {
+    const phaseSteps = Array.from(processRail.querySelectorAll('.sp-step-item'));
+    if (phaseSteps.length === 4) {
+      const card = document.createElement('div');
+      card.className = 'ux-diagram-card';
+      const head = document.createElement('div');
+      head.className = 'ux-diagram-head';
+      const tw = document.createElement('div');
+      const kk = document.createElement('span');
+      kk.className = 'ux-diagram-kicker';
+      kk.textContent = 'Clinical Reasoning Trajectory';
+      const tt = document.createElement('h3');
+      tt.className = 'ux-diagram-title';
+      tt.textContent = 'Click Any Milestone Along the Recovery Pathway';
+      tw.appendChild(kk);
+      tw.appendChild(tt);
+      const status = document.createElement('span');
+      status.className = 'ux-diagram-status';
+      status.textContent = 'Phase 01: Clinical Assessment & Reasoning';
+      head.appendChild(tw);
+      head.appendChild(status);
+      card.appendChild(head);
+
+      const svg = svgEl('svg', { viewBox: '0 0 760 120', class: 'ux-curve-svg', role: 'img', 'aria-label': '4-step clinical recovery pathway diagram' });
+      svg.appendChild(svgEl('path', { d: 'M 70 72 C 190 72, 210 38, 300 38 S 410 74, 510 56 S 620 26, 690 26', fill: 'none', stroke: '#0d9e7a', 'stroke-width': '3', 'stroke-dasharray': '6 5' }));
+      const coords = [[70, 72], [290, 38], [500, 56], [690, 26]];
+      const labels = ['01 Assessment', '02 Loading', '03 Whole-Person', '04 Self-Manage'];
+      const nodes = [];
+
+      const syncCurve = (idx) => {
+        nodes.forEach((n, ni) => n.classList.toggle('is-active', ni === idx));
+        const h3 = phaseSteps[idx].querySelector('h3');
+        if (h3) status.textContent = 'Phase 0' + (idx + 1) + ': ' + h3.textContent.trim();
+      };
+
+      coords.forEach(([x, y], idx) => {
+        const g = svgEl('g', { class: 'ux-curve-node' + (idx === 0 ? ' is-active' : ''), tabindex: '0', role: 'button', 'aria-label': labels[idx] });
+        g.appendChild(svgEl('circle', { cx: x, cy: y, r: 17 }));
+        const tNum = svgEl('text', { x: x, y: y + 5, 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '700', fill: '#074736', class: 'ux-node-num' });
+        tNum.textContent = '0' + (idx + 1);
+        g.appendChild(tNum);
+        const tLbl = svgEl('text', { x: x, y: y + 34, 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '700', fill: '#1b2a3a' });
+        tLbl.textContent = labels[idx];
+        g.appendChild(tLbl);
+        const activate = () => { phaseSteps[idx].click(); syncCurve(idx); };
+        g.addEventListener('click', activate);
+        g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+        svg.appendChild(g);
+        nodes.push(g);
+      });
+
+      phaseSteps.forEach((st, si) => st.addEventListener('click', () => syncCurve(si)));
+      card.appendChild(svg);
+      processRail.parentNode.insertBefore(card, processRail);
+    }
+  }
+
+  // Wave 1 & Wave 2: degenerative-changes-mri.html (Brinjikji Interactive Age Curve + bolt-slides Deck Toggle)
+  const articleBody = document.querySelector('.article-content');
+  const brinjikjiTableWrap = articleBody ? articleBody.querySelector('.table-responsive') : null;
+  if (brinjikjiTableWrap) {
+    const mriCard = document.createElement('div');
+    mriCard.className = 'ux-diagram-card';
+    mriCard.setAttribute('aria-label', 'Interactive asymptomatic MRI age prevalence curve');
+
+    const head = document.createElement('div');
+    head.className = 'ux-diagram-head';
+    const tw = document.createElement('div');
+    const kk = document.createElement('span');
+    kk.className = 'ux-diagram-kicker';
+    kk.textContent = 'Interactive Evidence Chart · Brinjikji et al. (n = 3,110 pain-free)';
+    const tt = document.createElement('h3');
+    tt.className = 'ux-diagram-title';
+    tt.textContent = 'Tap Your Age Bracket to See Pain-Free MRI Prevalence';
+    tw.appendChild(kk);
+    tw.appendChild(tt);
+    head.appendChild(tw);
+    mriCard.appendChild(head);
+
+    const cohorts = [
+      { age: '20s', degen: 37, bulge: 30, prot: 29, fiss: 19, facet: 4 },
+      { age: '30s', degen: 52, bulge: 40, prot: 31, fiss: 20, facet: 9 },
+      { age: '40s', degen: 68, bulge: 50, prot: 33, fiss: 22, facet: 18 },
+      { age: '50s', degen: 80, bulge: 60, prot: 36, fiss: 23, facet: 32 },
+      { age: '60s', degen: 88, bulge: 69, prot: 38, fiss: 25, facet: 50 },
+      { age: '70s', degen: 93, bulge: 77, prot: 40, fiss: 27, facet: 69 },
+      { age: '80+', degen: 96, bulge: 84, prot: 43, fiss: 29, facet: 83 },
+    ];
+
+    const btnRow = document.createElement('div');
+    btnRow.className = 'ux-mri-ages';
+    const chartSvg = svgEl('svg', { viewBox: '0 0 640 210', class: 'ux-curve-svg', role: 'img', 'aria-label': 'Age progression chart of disc degeneration and disc bulge in pain-free adults' });
+
+    // Grid lines
+    [0, 25, 50, 75, 100].forEach((pct) => {
+      const y = 175 - pct * 1.45;
+      chartSvg.appendChild(svgEl('line', { x1: 48, y1: y, x2: 616, y2: y, stroke: '#dce5ee', 'stroke-width': 1 }));
+      const lbl = svgEl('text', { x: 40, y: y + 4, 'text-anchor': 'end', 'font-size': '11.5', fill: '#475b6e' });
+      lbl.textContent = pct + '%';
+      chartSvg.appendChild(lbl);
+    });
+
+    const xPos = (i) => 78 + i * 86;
+    const ptsDegen = cohorts.map((c, i) => xPos(i) + ',' + (175 - c.degen * 1.45)).join(' ');
+    const ptsBulge = cohorts.map((c, i) => xPos(i) + ',' + (175 - c.bulge * 1.45)).join(' ');
+    chartSvg.appendChild(svgEl('polyline', { points: ptsDegen, fill: 'none', stroke: '#074736', 'stroke-width': 3 }));
+    chartSvg.appendChild(svgEl('polyline', { points: ptsBulge, fill: 'none', stroke: '#1b6d8a', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+
+    const cursorLine = svgEl('line', { x1: xPos(3), y1: 20, x2: xPos(3), y2: 175, stroke: '#0d9e7a', 'stroke-width': 1.5 });
+    chartSvg.appendChild(cursorLine);
+
+    cohorts.forEach((c, i) => {
+      const x = xPos(i);
+      chartSvg.appendChild(svgEl('circle', { cx: x, cy: 175 - c.degen * 1.45, r: 5, fill: '#074736' }));
+      chartSvg.appendChild(svgEl('circle', { cx: x, cy: 175 - c.bulge * 1.45, r: 4.5, fill: '#1b6d8a' }));
+      const xl = svgEl('text', { x: x, y: 196, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: '#1b2a3a' });
+      xl.textContent = c.age;
+      chartSvg.appendChild(xl);
+    });
+
+    const readout = document.createElement('div');
+    readout.className = 'ux-mri-readout';
+    readout.setAttribute('aria-live', 'polite');
+
+    const ageBtns = cohorts.map((c, ci) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ux-mri-age-btn' + (ci === 3 ? ' is-active' : '');
+      b.textContent = 'Age ' + c.age;
+      b.addEventListener('click', () => {
+        ageBtns.forEach((o, oi) => o.classList.toggle('is-active', oi === ci));
+        cursorLine.setAttribute('x1', String(xPos(ci)));
+        cursorLine.setAttribute('x2', String(xPos(ci)));
+        readout.textContent = 'In pain-free adults in their ' + c.age + ': ' + c.degen + '% show disc degeneration, ' + c.bulge + '% show disc bulges, ' + c.prot + '% show protrusions, ' + c.fiss + '% show annular fissures, and ' + c.facet + '% show facet degeneration.';
+      });
+      btnRow.appendChild(b);
+      return b;
+    });
+    readout.textContent = 'In pain-free adults in their 50s: 80% show disc degeneration, 60% show disc bulges, 36% show protrusions, 23% show annular fissures, and 32% show facet degeneration.';
+
+    mriCard.appendChild(btnRow);
+    mriCard.appendChild(chartSvg);
+    mriCard.appendChild(readout);
+    brinjikjiTableWrap.parentNode.insertBefore(mriCard, brinjikjiTableWrap.nextSibling);
+
+    // bolt-slides Slide Summary Deck Toggle at top of article-content
+    const slides = [
+      { kicker: 'Slide 1 of 7 · Overview', title: 'MRI Findings Are Normal Internal Aging', body: 'Up to 80% of healthy, pain-free 50-year-olds show disc degeneration and 60% show disc bulges on MRI. Structural wear rarely equals pain.' },
+      { kicker: 'Slide 2 of 7 · Pain vs. Scan', title: 'High Function Exists Alongside Severe Scans', body: 'In the Wakayama Spine Study, 95.4% of high-functioning individuals showed disc degeneration on MRI, proving scans alone do not dictate disability.' },
+      { kicker: 'Slide 3 of 7 · Over-Imaging Risk', title: 'Avoid the Early "MRI Trap"', body: 'Guidelines show routine early imaging increases spinal surgery rates by 8.8x and raises medical costs nearly 5x without accelerating recovery.' },
+      { kicker: 'Slide 4 of 7 · Diagnosis', title: 'Clinical Correlation Over Pixels', body: 'MRI only captures a static image. True diagnosis tests how repeated movements affect nerve symptoms and matches findings to exact dermatomes.' },
+      { kicker: 'Slide 5 of 7 · Safety Triage', title: 'Over 95% Have No Surgical Red Flags', body: 'Urgent MRI is reserved for rare red-flag emergencies (progressive motor weakness or cauda equina symptoms). Most back pain responds cleanly to conservative loading.' },
+      { kicker: 'Slide 6 of 7 · Natural Healing', title: 'Over 90% of Lumbar Herniations Heal Naturally', body: 'Discs are living tissues. Meta-analyses show 66.6% overall regression, rising to 70% in extrusions and 96% in sequestered fragments via immune resorption.' },
+      { kicker: 'Slide 7 of 7 · Next Action', title: 'Move with Mechanical Guidance', body: 'Start with a hands-on DPT evaluation (Adhventha Jayanagar, GVG InVivo JP Nagar, or global video consult) focused on restoring function rather than fear.' },
+    ];
+
+    const deckBar = document.createElement('div');
+    deckBar.className = 'ux-deck-bar';
+    const dLabel = document.createElement('strong');
+    dLabel.style.fontSize = '15px';
+    dLabel.textContent = 'Reading Mode:';
+    const modeGrp = document.createElement('div');
+    modeGrp.className = 'ux-deck-mode-group';
+
+    const btnFull = document.createElement('button');
+    btnFull.type = 'button';
+    btnFull.className = 'ux-filter-pill is-active';
+    btnFull.textContent = 'Full Article (8 min)';
+    const btnDeck = document.createElement('button');
+    btnDeck.type = 'button';
+    btnDeck.className = 'ux-filter-pill';
+    btnDeck.textContent = 'Open 7-Slide Summary Deck';
+
+    const deckShell = document.createElement('section');
+    deckShell.className = 'ux-deck-shell';
+    deckShell.hidden = true;
+    deckShell.setAttribute('aria-label', '7-slide article summary deck');
+
+    const sKicker = document.createElement('div');
+    sKicker.className = 'ux-deck-kicker';
+    const sTitle = document.createElement('h3');
+    sTitle.className = 'ux-deck-slide-title';
+    const sBody = document.createElement('p');
+    sBody.className = 'ux-deck-slide-body';
+    const sControls = document.createElement('div');
+    sControls.className = 'ux-deck-controls';
+    const prevSlideBtn = document.createElement('button');
+    prevSlideBtn.type = 'button';
+    prevSlideBtn.className = 'ux-deck-btn ux-deck-btn--ghost';
+    prevSlideBtn.textContent = 'Previous Slide';
+    const nextSlideBtn = document.createElement('button');
+    nextSlideBtn.type = 'button';
+    nextSlideBtn.className = 'ux-deck-btn';
+    nextSlideBtn.textContent = 'Next Slide';
+
+    let sIdx = 0;
+    const renderSlide = (i) => {
+      sIdx = (i + slides.length) % slides.length;
+      sKicker.textContent = slides[sIdx].kicker;
+      sTitle.textContent = slides[sIdx].title;
+      sBody.textContent = slides[sIdx].body;
+    };
+    prevSlideBtn.addEventListener('click', () => renderSlide(sIdx - 1));
+    nextSlideBtn.addEventListener('click', () => renderSlide(sIdx + 1));
+    sControls.appendChild(prevSlideBtn);
+    sControls.appendChild(nextSlideBtn);
+    deckShell.appendChild(sKicker);
+    deckShell.appendChild(sTitle);
+    deckShell.appendChild(sBody);
+    deckShell.appendChild(sControls);
+    renderSlide(0);
+
+    btnFull.addEventListener('click', () => {
+      deckShell.hidden = true;
+      btnFull.classList.add('is-active');
+      btnDeck.classList.remove('is-active');
+    });
+    btnDeck.addEventListener('click', () => {
+      deckShell.hidden = false;
+      btnDeck.classList.add('is-active');
+      btnFull.classList.remove('is-active');
+    });
+
+    modeGrp.appendChild(btnFull);
+    modeGrp.appendChild(btnDeck);
+    deckBar.appendChild(dLabel);
+    deckBar.appendChild(modeGrp);
+    articleBody.insertBefore(deckShell, articleBody.firstChild);
+    articleBody.insertBefore(deckBar, deckShell);
+  }
+
+  // Wave 2: Side-by-Side Clinical Method Comparator (expertise.html #expertise)
+  if (expMatrix && document.querySelector('.sp-hero')) {
+    const expCells = Array.from(expMatrix.querySelectorAll('.exp-cell'));
+    if (expCells.length >= 2) {
+      const parsedMethods = expCells.map((cell) => {
+        const title = (cell.querySelector('h3') || {}).textContent || '';
+        const scope = (cell.querySelector('.exp-scope') || {}).textContent || '';
+        const desc = (cell.querySelector('p') || {}).textContent || '';
+        const bullets = Array.from(cell.querySelectorAll('.exp-meta-list li')).map((li) => li.textContent.trim());
+        return { title: title.trim(), scope: scope.trim(), desc: desc.trim(), meta1: bullets[0] || '', meta2: bullets[1] || '' };
+      });
+
+      const compPanel = document.createElement('div');
+      compPanel.className = 'ux-ledger-panel';
+      const ch3 = document.createElement('h3');
+      ch3.style.margin = '0 0 6px';
+      ch3.style.fontSize = '20px';
+      ch3.style.color = 'var(--teal-950)';
+      ch3.textContent = 'Compare Any Two Clinical Techniques Side by Side';
+      const csub = document.createElement('p');
+      csub.style.margin = '0';
+      csub.style.fontSize = '15.5px';
+      csub.style.color = 'var(--slate)';
+      csub.textContent = 'Select two methods below to compare target tissues, clinical role, and best-fit conditions.';
+
+      const ctrls = document.createElement('div');
+      ctrls.className = 'ux-compare-controls';
+      const selA = document.createElement('select');
+      selA.className = 'ux-select';
+      selA.setAttribute('aria-label', 'First technique to compare');
+      const selB = document.createElement('select');
+      selB.className = 'ux-select';
+      selB.setAttribute('aria-label', 'Second technique to compare');
+
+      parsedMethods.forEach((m, idx) => {
+        const oa = document.createElement('option');
+        oa.value = String(idx);
+        oa.textContent = m.title;
+        const ob = oa.cloneNode(true);
+        selA.appendChild(oa);
+        selB.appendChild(ob);
+      });
+      selA.value = '0';
+      selB.value = '1';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'ux-compare-table-wrap';
+      const table = document.createElement('table');
+      table.className = 'ux-compare-table';
+      const thead = document.createElement('thead');
+      const trHead = document.createElement('tr');
+      const th0 = document.createElement('th'); th0.textContent = 'Dimension';
+      const th1 = document.createElement('th');
+      const th2 = document.createElement('th');
+      trHead.appendChild(th0); trHead.appendChild(th1); trHead.appendChild(th2);
+      thead.appendChild(trHead);
+      const tbody = document.createElement('tbody');
+      table.appendChild(thead);
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+
+      const renderCompare = () => {
+        const a = parsedMethods[Number(selA.value)] || parsedMethods[0];
+        const b = parsedMethods[Number(selB.value)] || parsedMethods[1];
+        th1.textContent = a.title;
+        th2.textContent = b.title;
+        tbody.replaceChildren();
+        [
+          ['Scope', a.scope, b.scope],
+          ['How It Works', a.desc, b.desc],
+          ['Best For', a.meta1, b.meta1],
+          ['Clinical Credential / Role', a.meta2, b.meta2],
+        ].forEach(([dim, va, vb]) => {
+          const r = document.createElement('tr');
+          const c0 = document.createElement('td');
+          const st = document.createElement('strong');
+          st.textContent = dim;
+          c0.appendChild(st);
+          const c1 = document.createElement('td'); c1.textContent = va;
+          const c2 = document.createElement('td'); c2.textContent = vb;
+          r.appendChild(c0); r.appendChild(c1); r.appendChild(c2);
+          tbody.appendChild(r);
+        });
+      };
+
+      selA.addEventListener('change', renderCompare);
+      selB.addEventListener('change', renderCompare);
+      renderCompare();
+
+      ctrls.appendChild(selA);
+      ctrls.appendChild(selB);
+      compPanel.appendChild(ch3);
+      compPanel.appendChild(csub);
+      compPanel.appendChild(ctrls);
+      compPanel.appendChild(wrap);
+      expMatrix.parentNode.appendChild(compPanel);
+    }
+  }
+
+  // Wave 2: Reviews Case Outcome Strip + Video Shorts Theater Modal (reviews.html & clinic shorts)
+  const patientStories = document.getElementById('patient-stories');
+  if (patientStories) {
+    const revWire = patientStories.querySelector('.sp-review-wire');
+    if (revWire) {
+      const strip = document.createElement('div');
+      strip.className = 'ux-outcome-strip';
+      [
+        ['Lumbar & Sciatica (5 yrs)', 'Pain reduced to near nil; returned to carrying 20L water weights.'],
+        ['Advised Shoulder Surgery', 'Pain completely resolved after 6 focused physiotherapy sessions.'],
+        ['3-Year Severe Headaches', 'Resolved medication-free by targeting upper cervical neck mechanics.'],
+      ].forEach(([title, note]) => {
+        const item = document.createElement('div');
+        item.className = 'ux-outcome-item';
+        const st = document.createElement('strong'); st.textContent = title;
+        const sp = document.createElement('span'); sp.textContent = note;
+        item.appendChild(st);
+        item.appendChild(sp);
+        strip.appendChild(item);
+      });
+      revWire.parentNode.insertBefore(strip, revWire);
+    }
+  }
+
+  const allShortCards = Array.from(document.querySelectorAll('.yt-short-card[data-yt-id]'));
+  if (allShortCards.length > 0) {
+    const modal = document.createElement('dialog');
+    modal.className = 'ux-video-modal';
+    modal.setAttribute('aria-label', 'Clinic video theater viewer');
+
+    const mHead = document.createElement('div');
+    mHead.className = 'ux-video-modal-head';
+    const mTitle = document.createElement('strong');
+    mTitle.style.fontSize = '15px';
+    const mClose = document.createElement('button');
+    mClose.type = 'button';
+    mClose.className = 'ux-deck-btn ux-deck-btn--ghost';
+    mClose.textContent = 'Close';
+    mHead.appendChild(mTitle);
+    mHead.appendChild(mClose);
+
+    const mFrame = document.createElement('div');
+    mFrame.className = 'ux-video-modal-frame';
+
+    const mFoot = document.createElement('div');
+    mFoot.className = 'ux-video-modal-foot';
+    const mPrev = document.createElement('button');
+    mPrev.type = 'button';
+    mPrev.className = 'ux-deck-btn ux-deck-btn--ghost';
+    mPrev.textContent = 'Previous Short';
+    const mNext = document.createElement('button');
+    mNext.type = 'button';
+    mNext.className = 'ux-deck-btn';
+    mNext.textContent = 'Next Short';
+    mFoot.appendChild(mPrev);
+    mFoot.appendChild(mNext);
+
+    modal.appendChild(mHead);
+    modal.appendChild(mFrame);
+    modal.appendChild(mFoot);
+    document.body.appendChild(modal);
+    enableDialogLightDismissFallback(modal);
+
+    let vIdx = 0;
+    const loadTheaterShort = (i) => {
+      vIdx = (i + allShortCards.length) % allShortCards.length;
+      const card = allShortCards[vIdx];
+      const ytId = card.getAttribute('data-yt-id');
+      const ytTitle = card.getAttribute('data-yt-title') || 'Clinic Short';
+      mTitle.textContent = ytTitle + ' (' + (vIdx + 1) + '/' + allShortCards.length + ')';
+      const ifr = document.createElement('iframe');
+      ifr.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0';
+      ifr.title = ytTitle;
+      ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      ifr.referrerPolicy = 'strict-origin-when-cross-origin';
+      ifr.allowFullscreen = true;
+      mFrame.replaceChildren(ifr);
+    };
+
+    const closeModal = () => {
+      mFrame.replaceChildren();
+      if (modal.open) modal.close();
+    };
+    mClose.addEventListener('click', closeModal);
+    modal.addEventListener('close', () => mFrame.replaceChildren());
+    mPrev.addEventListener('click', () => loadTheaterShort(vIdx - 1));
+    mNext.addEventListener('click', () => loadTheaterShort(vIdx + 1));
+
+    allShortCards.forEach((card, idx) => {
+      const bar = document.createElement('div');
+      bar.className = 'ux-theater-bar';
+      const tBtn = document.createElement('button');
+      tBtn.type = 'button';
+      tBtn.className = 'ux-theater-btn';
+      tBtn.textContent = allShortCards.length > 1 ? 'Theater View (' + (idx + 1) + '/' + allShortCards.length + ')' : 'Open Theater View';
+      tBtn.addEventListener('click', () => {
+        loadTheaterShort(idx);
+        modal.showModal();
+      });
+      bar.appendChild(tBtn);
+      card.insertAdjacentElement('afterend', bar);
+    });
+  }
+
+  // Wave 2: Hospital Comparison Matrix (contact.html #locations) & First-Visit Checklist on Location Pages
+  const contactLocs = document.querySelector('#locations .sp-hospitals-split');
+  if (contactLocs) {
+    const ledger = document.createElement('div');
+    ledger.className = 'ux-ledger-panel';
+    const lh3 = document.createElement('h3');
+    lh3.style.margin = '0 0 12px';
+    lh3.style.fontSize = '20px';
+    lh3.style.color = 'var(--teal-950)';
+    lh3.textContent = 'Compare Consultation Options at a Glance';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ux-compare-table-wrap';
+    const tbl = document.createElement('table');
+    tbl.className = 'ux-compare-table';
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    ['Option', 'Location / Coverage', 'Best Suited For', 'Booking Policy'].forEach((h) => {
+      const th = document.createElement('th'); th.textContent = h; hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    const tbody = document.createElement('tbody');
+    [
+      ['Adhventha Hospital', 'No. 31, 45th Cross, Sangam Circle, Jayanagar 8th Block (560070)', 'Jayanagar 1st-9th Block, Basavanagudi, Banashankari, BTM Layout', 'No referral needed; Call/WhatsApp +91-9895365932'],
+      ['GVG InVivo Hospital', 'No. 647, 5th Main Road, RBI Layout, JP Nagar 7th Phase (560078)', 'JP Nagar 1st-8th Phase, Puttenahalli, Bannerghatta Rd, Arekere', 'No referral needed; Call/WhatsApp +91-9895365932'],
+      ['Online Video Consult', 'Worldwide remote video appointment', 'Mechanical screen, posture coaching, follow-ups outside Bengaluru', 'Same-day query response; Worldwide availability'],
+    ].forEach((cols) => {
+      const tr = document.createElement('tr');
+      cols.forEach((val, ci) => {
+        const td = document.createElement('td');
+        if (ci === 0) { const s = document.createElement('strong'); s.textContent = val; td.appendChild(s); }
+        else td.textContent = val;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(thead);
+    tbl.appendChild(tbody);
+    wrap.appendChild(tbl);
+    ledger.appendChild(lh3);
+    ledger.appendChild(wrap);
+    contactLocs.parentNode.appendChild(ledger);
+  }
+
+  const localClinicBox = document.querySelector('#clinic-details .clinic-detail-list');
+  if (localClinicBox) {
+    const prep = document.createElement('div');
+    prep.className = 'ux-mri-readout';
+    prep.style.marginTop = '16px';
+    const pst = document.createElement('strong');
+    pst.textContent = 'First-Visit Checklist: ';
+    const ptxt = document.createTextNode('No prior referral required. Bring recent MRI, X-ray, or surgical summaries if available so clinical correlation can be paired directly with hands-on movement testing.');
+    prep.appendChild(pst);
+    prep.appendChild(ptxt);
+    localClinicBox.parentNode.appendChild(prep);
+  }
+
+  // Wave 2: FAQ Deep-Link & Micro-Actions across faq.html and index.html #faq
+  document.querySelectorAll('details.faq-item').forEach((det, idx) => {
+    if (!det.id) det.id = 'faq-q-' + (idx + 1);
+    const sum = det.querySelector('summary');
+    const qText = sum ? sum.textContent.trim() : 'this question';
+    const act = document.createElement('div');
+    act.className = 'ux-faq-actions';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'ux-faq-action-link';
+    copyBtn.textContent = 'Copy direct link';
+    copyBtn.addEventListener('click', () => {
+      copyWithToast(window.location.origin + window.location.pathname + '#' + det.id, 'Question link copied');
+    });
+
+    const waAsk = document.createElement('a');
+    waAsk.className = 'ux-faq-action-link';
+    waAsk.href = 'https://wa.me/919895365932?text=' + encodeURIComponent('Hello Dr. Midhun, I have a question about: ' + qText);
+    waAsk.target = '_blank';
+    waAsk.rel = 'noopener';
+    waAsk.textContent = 'Ask this on WhatsApp';
+
+    act.appendChild(copyBtn);
+    act.appendChild(waAsk);
+    det.appendChild(act);
+  });
+
+  // Wave 3: Lazy Interactive 3D Posture & Segmental Spine Kinematics Sandbox (expertise.html & approach.html)
+  const sandboxMount = document.querySelector('#expertise .exp-matrix, #process .sp-process-rail');
+  if (sandboxMount && document.querySelector('.sp-hero')) {
+    const panel = document.createElement('details');
+    panel.className = 'ux-3d-panel';
+    const sum = document.createElement('summary');
+    sum.style.cursor = 'pointer';
+    sum.style.fontWeight = '700';
+    sum.style.fontSize = '17px';
+    sum.style.color = 'var(--teal-950)';
+    sum.textContent = 'Interactive 3D Posture & Lumbar Segment Mechanics Visualizer';
+    panel.appendChild(sum);
+
+    const stage = document.createElement('div');
+    stage.className = 'ux-3d-stage';
+    const canvas = document.createElement('canvas');
+    canvas.className = 'ux-3d-canvas';
+    canvas.width = 380;
+    canvas.height = 250;
+    canvas.setAttribute('aria-label', 'Interactive 3D spine posture model');
+
+    const ctrls = document.createElement('div');
+    ctrls.className = 'ux-3d-controls';
+    const readout = document.createElement('div');
+    readout.className = 'ux-mri-readout';
+    readout.setAttribute('aria-live', 'polite');
+
+    const presets = [
+      { id: 'slump', label: 'Slumped Desk Flexion', curve: 0.72, info: 'Sustained forward lumbar slump loads the posterior disc annulus and can irritate directional sensitivity during long desk hours.' },
+      { id: 'neutral', label: 'Balanced Alignment', curve: -0.25, info: 'Balanced physiological lordosis distributes axial weight smoothly across intervertebral discs and facet joints.' },
+      { id: 'extension', label: 'Controlled Extension (MDT)', curve: -0.78, info: 'Controlled repeated extension can centralize directional lumbar disc symptoms when clinically indicated in McKenzie MDT.' },
+    ];
+
+    let targetCurve = -0.25;
+    let curCurve = -0.25;
+    let yaw = 0.45;
+    let initialized = false;
+
+    const btnWrap = document.createElement('div');
+    btnWrap.className = 'ux-wa-row';
+    presets.forEach((p, pi) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ux-wa-chip' + (pi === 1 ? ' is-selected' : '');
+      b.textContent = p.label;
+      b.addEventListener('click', () => {
+        btnWrap.querySelectorAll('.ux-wa-chip').forEach((c, ci) => c.classList.toggle('is-selected', ci === pi));
+        targetCurve = p.curve;
+        readout.textContent = p.info;
+        draw3DSpine();
+      });
+      btnWrap.appendChild(b);
+    });
+    readout.textContent = presets[1].info;
+
+    const sliderLabel = document.createElement('label');
+    sliderLabel.style.fontSize = '13.5px';
+    sliderLabel.style.fontWeight = '600';
+    sliderLabel.style.color = 'var(--slate)';
+    sliderLabel.textContent = 'Rotate 3D View Angle';
+    const slider = document.createElement('input');
+    slider.type = 'range';
+    slider.min = '-180';
+    slider.max = '180';
+    slider.value = '26';
+    slider.style.width = '100%';
+    slider.addEventListener('input', () => {
+      yaw = (Number(slider.value) * Math.PI) / 180;
+      draw3DSpine();
+    });
+
+    ctrls.appendChild(btnWrap);
+    ctrls.appendChild(sliderLabel);
+    ctrls.appendChild(slider);
+    ctrls.appendChild(readout);
+    stage.appendChild(canvas);
+    stage.appendChild(ctrls);
+    panel.appendChild(stage);
+
+    function draw3DSpine() {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      curCurve += (targetCurve - curCurve) * 0.45;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const cx = canvas.width / 2;
+      const numVert = 7;
+
+      // Project 3D vertebrae rings from L5 up to T12
+      for (let i = 0; i < numVert; i++) {
+        const t = i / (numVert - 1);
+        const y3 = 205 - t * 155;
+        const zOffset = Math.sin(t * Math.PI) * curCurve * 38;
+        const rotX = zOffset * sinY;
+        const rotZ = zOffset * cosY;
+        const scale = 1 + rotZ * 0.0022;
+        const px = cx + rotX;
+        const py = y3;
+        const w = 44 * scale;
+        const h = 13 * scale;
+
+        // Intervertebral disc cushion below vertebra
+        if (i < numVert - 1) {
+          ctx.fillStyle = curCurve > 0.3 ? 'rgba(245, 158, 11, 0.55)' : 'rgba(13, 158, 122, 0.55)';
+          ctx.fillRect(px - w * 0.42, py - h - 5, w * 0.84, 5);
+        }
+
+        // 3D vertebral body ellipse + bevel
+        ctx.fillStyle = '#dce8f2';
+        ctx.strokeStyle = '#607d99';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(px - w / 2, py - h / 2, w, h, 4);
+        } else {
+          ctx.rect(px - w / 2, py - h / 2, w, h);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        // Spinous process cue rotated by cosY
+        ctx.fillStyle = '#0d9e7a';
+        ctx.beginPath();
+        ctx.arc(px + sinY * 22, py, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (Math.abs(targetCurve - curCurve) > 0.01 && panel.open) {
+        requestAnimationFrame(draw3DSpine);
+      }
+    }
+
+    let dragging = false;
+    let lastX = 0;
+    canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging || !panel.open) return;
+      yaw += (e.clientX - lastX) * 0.015;
+      lastX = e.clientX;
+      draw3DSpine();
+    });
+
+    panel.addEventListener('toggle', () => {
+      if (panel.open) {
+        if (!initialized) initialized = true;
+        draw3DSpine();
+      }
+    });
+
+    sandboxMount.parentNode.appendChild(panel);
+  }
+
+  // Wave 3: Mobile Floating Island CTA & Accessible Booking Sheet Dialog
+  if (!document.querySelector('.ux-mobile-island')) {
+    const island = document.createElement('button');
+    island.type = 'button';
+    island.className = 'ux-mobile-island';
+    island.setAttribute('aria-haspopup', 'dialog');
+    island.appendChild(createSvgIcon(['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'], 15));
+    const itxt = document.createElement('span');
+    itxt.textContent = 'Book Consult';
+    island.appendChild(itxt);
+
+    const sheet = document.createElement('dialog');
+    sheet.className = 'ux-booking-sheet';
+    sheet.setAttribute('aria-label', 'Quick appointment booking options');
+
+    const sHead = document.createElement('div');
+    sHead.style.display = 'flex';
+    sHead.style.justifyContent = 'space-between';
+    sHead.style.alignItems = 'center';
+    const sh3 = document.createElement('h3');
+    sh3.style.margin = '0';
+    sh3.style.fontSize = '20px';
+    sh3.textContent = 'Book with Dr. Midhun (PT, DPT)';
+    const sClose = document.createElement('button');
+    sClose.type = 'button';
+    sClose.className = 'ux-wa-chip';
+    sClose.textContent = 'Close';
+    sClose.addEventListener('click', () => sheet.close());
+    sHead.appendChild(sh3);
+    sHead.appendChild(sClose);
+
+    const sSub = document.createElement('p');
+    sSub.style.margin = '8px 0 0';
+    sSub.style.fontSize = '15px';
+    sSub.style.color = 'var(--slate)';
+    sSub.textContent = 'No prior referral required. Same-day responses via phone or WhatsApp.';
+
+    const acts = document.createElement('div');
+    acts.className = 'ux-sheet-actions';
+    [
+      ['Call Clinic: +91-9895365932', 'tel:+919895365932', 'btn btn-navy'],
+      ['WhatsApp: Jayanagar (Adhventha Hospital)', 'https://wa.me/919895365932?text=' + encodeURIComponent('Hello Dr. Midhun, I would like to book an appointment at Adhventha Hospital, Jayanagar.'), 'btn btn-whatsapp'],
+      ['WhatsApp: JP Nagar (GVG InVivo Hospital)', 'https://wa.me/919895365932?text=' + encodeURIComponent('Hello Dr. Midhun, I would like to book an appointment at GVG InVivo Hospital, JP Nagar.'), 'btn btn-navy-outline'],
+      ['WhatsApp: Worldwide Video Consult', 'https://wa.me/919895365932?text=' + encodeURIComponent('Hello Dr. Midhun, I would like to schedule an online video physiotherapy consultation.'), 'btn btn-navy-outline'],
+    ].forEach(([label, href, cls]) => {
+      const a = document.createElement('a');
+      a.className = cls;
+      a.href = href;
+      if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.textContent = label;
+      acts.appendChild(a);
+    });
+
+    sheet.appendChild(sHead);
+    sheet.appendChild(sSub);
+    sheet.appendChild(acts);
+    document.body.appendChild(island);
+    document.body.appendChild(sheet);
+    enableDialogLightDismissFallback(sheet);
+    island.addEventListener('click', () => sheet.showModal());
   }
 })();

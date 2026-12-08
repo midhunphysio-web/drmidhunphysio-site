@@ -237,7 +237,14 @@
   overflow: hidden;
   border: 1px solid var(--hairline-strong);
   background: var(--teal-100);
-  box-shadow: 0 18px 42px rgba(27, 42, 58, 0.08);
+  box-shadow: 0 0 0 5px var(--surface), 0 0 0 6px var(--hairline), 0 18px 42px rgba(27, 42, 58, 0.08);
+}
+
+@media (min-width: 960px) {
+  .sp-about-grid > div:first-child {
+    position: sticky;
+    top: 96px;
+  }
 }
 
 .sp-portrait-frame img {
