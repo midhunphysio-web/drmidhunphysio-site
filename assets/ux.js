@@ -601,6 +601,12 @@
       tocTitle.className = 'ux-article-toc-title';
       tocTitle.textContent = 'On This Page (' + headings.length + ' sections)';
 
+      const totalWords = (articleContent.textContent || '').trim().split(/\s+/).length;
+      const totalMins = Math.max(2, Math.round(totalWords / 210));
+      const readMeta = document.createElement('div');
+      readMeta.className = 'ux-toc-remaining';
+      readMeta.textContent = totalMins + ' min read remaining';
+
       const shareBtn = document.createElement('button');
       shareBtn.type = 'button';
       shareBtn.className = 'ux-share-btn';
@@ -636,7 +642,17 @@
       });
 
       toc.appendChild(tocHead);
+      toc.appendChild(readMeta);
       toc.appendChild(list);
+
+      window.addEventListener('scroll', () => {
+        const rect = articleContent.getBoundingClientRect();
+        const scrolled = Math.max(0, -rect.top);
+        const totalH = Math.max(1, articleContent.scrollHeight - window.innerHeight * 0.6);
+        const pct = Math.min(1, scrolled / totalH);
+        const rem = Math.max(1, Math.ceil(totalMins * (1 - pct)));
+        readMeta.textContent = pct >= 0.92 ? 'Finished reading guide' : rem + ' min read remaining';
+      }, { passive: true });
 
       const firstTakeaway = articleContent.querySelector('.callout-box');
       if (firstTakeaway) {
@@ -1273,7 +1289,25 @@
         });
       });
 
+      bar.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+        const cur = tabs.findIndex((t) => t.btn === document.activeElement);
+        if (cur === -1) return;
+        ev.preventDefault();
+        const next = (cur + (ev.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[next].btn.focus();
+        tabs[next].btn.click();
+      });
+
       expMatrix.parentNode.insertBefore(bar, expMatrix);
+
+      if (window.location.hash) {
+        const targetId = window.location.hash.slice(1);
+        const matchIdx = cells.findIndex((c) => c.id === targetId);
+        if (matchIdx !== -1 && tabs[matchIdx + 1]) {
+          tabs[matchIdx + 1].btn.click();
+        }
+      }
     }
   }
 
@@ -1317,11 +1351,21 @@
       });
 
       areaList.parentNode.insertBefore(bar, areaList);
+
+      if (window.location.hash) {
+        const hid = window.location.hash.slice(1);
+        const hRow = rows.find((r) => r.id === hid);
+        if (hRow) {
+          const title = (hRow.querySelector('h3') || {}).textContent || '';
+          const matchGroup = groups.findIndex((g) => g.match && g.match.test(title));
+          if (matchGroup > 0) btns[matchGroup].click();
+        }
+      }
     }
   }
 
   /* ------------------------------------------------------------------------
-     14. Dedicated Subpages Interactive Controls (FAQ Filter, Copy Pills, Hash Focus)
+     14. Dedicated Subpages & Site-Wide Progressive UX Controls
      ------------------------------------------------------------------------ */
   const faqDirectory = document.getElementById('faq-directory');
   if (faqDirectory) {
@@ -1330,6 +1374,28 @@
     const faqItems = Array.from(faqDirectory.querySelectorAll('details.faq-item'));
     const countBadge = faqDirectory.querySelector('.sp-faq-count');
     let activeTopic = 'all';
+
+    // Wrap count + Expand All button cleanly
+    if (countBadge && countBadge.parentNode) {
+      const metaRow = document.createElement('div');
+      metaRow.className = 'sp-faq-meta-row';
+      countBadge.parentNode.insertBefore(metaRow, countBadge);
+      metaRow.appendChild(countBadge);
+
+      const expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.className = 'ux-faq-expand-btn';
+      expandBtn.textContent = 'Expand All';
+      let expanded = false;
+      expandBtn.addEventListener('click', () => {
+        expanded = !expanded;
+        faqItems.forEach((item) => {
+          if (!item.hidden) item.open = expanded;
+        });
+        expandBtn.textContent = expanded ? 'Collapse All' : 'Expand All';
+      });
+      metaRow.appendChild(expandBtn);
+    }
 
     const applyFaqFilter = () => {
       const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
@@ -1361,10 +1427,242 @@
     });
 
     if (searchInput) {
+      const urlQ = new URLSearchParams(window.location.search).get('q');
+      if (urlQ) searchInput.value = urlQ;
       searchInput.addEventListener('input', applyFaqFilter);
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && searchInput.value) {
+          searchInput.value = '';
+          applyFaqFilter();
+        }
+      });
     }
     applyFaqFilter();
   }
+
+  // About CV Ledger Category Filter (about.html #credentials)
+  const cvLedger = document.querySelector('#credentials .sp-cv-ledger');
+  if (cvLedger) {
+    const cvRows = Array.from(cvLedger.querySelectorAll('.sp-cv-row'));
+    const cvGroups = [
+      { label: 'All (' + cvRows.length + ')', match: null },
+      { label: 'Degrees (DPT, BPT, MSc)', match: /doctoral|foundation|postgraduate yoga/i },
+      { label: 'McKenzie MDT', match: /mckenzie|mdt/i },
+      { label: 'Joint & Soft Tissue', match: /mulligan|dry needling|sports/i },
+    ];
+    if (cvRows.length >= 4) {
+      const bar = document.createElement('div');
+      bar.className = 'ux-filter-bar';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Filter academic and clinical credentials');
+      const btns = cvGroups.map((g, gi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ux-filter-pill' + (gi === 0 ? ' is-active' : '');
+        b.setAttribute('aria-pressed', gi === 0 ? 'true' : 'false');
+        b.textContent = g.label;
+        b.addEventListener('click', () => {
+          btns.forEach((o, oi) => {
+            o.classList.toggle('is-active', oi === gi);
+            o.setAttribute('aria-pressed', oi === gi ? 'true' : 'false');
+          });
+          cvRows.forEach((row) => {
+            const tag = row.querySelector('.sp-cv-tag');
+            const title = row.querySelector('h3');
+            const txt = ((tag ? tag.textContent : '') + ' ' + (title ? title.textContent : ''));
+            row.classList.toggle('ux-is-filtered-out', Boolean(g.match && !g.match.test(txt)));
+          });
+        });
+        bar.appendChild(b);
+        return b;
+      });
+      cvLedger.parentNode.insertBefore(bar, cvLedger);
+    }
+  }
+
+  // Interactive Clinical Process Stepper (index.html #clinical-approach & approach.html #process)
+  const stepRail = document.querySelector('#clinical-approach .clinical-grid, #process .sp-process-rail');
+  if (stepRail) {
+    const steps = Array.from(stepRail.querySelectorAll('.clinical-item, .sp-step-item'));
+    if (steps.length >= 2) {
+      let curIdx = 0;
+      const setStep = (idx) => {
+        curIdx = (idx + steps.length) % steps.length;
+        steps.forEach((s, i) => {
+          s.classList.toggle('is-step-active', i === curIdx);
+        });
+      };
+      steps.forEach((step, idx) => {
+        step.setAttribute('tabindex', '0');
+        step.setAttribute('role', 'button');
+        step.addEventListener('click', () => setStep(idx));
+        step.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setStep(idx);
+          } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            setStep(idx + 1);
+            steps[(idx + 1) % steps.length].focus();
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            setStep(idx - 1);
+            steps[(idx - 1 + steps.length) % steps.length].focus();
+          }
+        });
+      });
+      setStep(0);
+
+      if (stepRail.id === 'process' || stepRail.closest('#process')) {
+        const navBar = document.createElement('div');
+        navBar.className = 'ux-step-nav';
+        const prevB = document.createElement('button');
+        prevB.type = 'button';
+        prevB.className = 'ux-step-nav-btn';
+        prevB.textContent = 'Previous Phase';
+        prevB.addEventListener('click', () => setStep(curIdx - 1));
+        const nextB = document.createElement('button');
+        nextB.type = 'button';
+        nextB.className = 'ux-step-nav-btn';
+        nextB.textContent = 'Next Phase';
+        nextB.addEventListener('click', () => setStep(curIdx + 1));
+        navBar.appendChild(prevB);
+        navBar.appendChild(nextB);
+        stepRail.parentNode.appendChild(navBar);
+      }
+    }
+  }
+
+  // Reviews Condition Filter (reviews.html #patient-stories)
+  const reviewWire = document.querySelector('#patient-stories .sp-review-wire');
+  if (reviewWire) {
+    const revItems = Array.from(reviewWire.querySelectorAll('.sp-review-item'));
+    const revGroups = [
+      { label: 'All Outcomes (' + revItems.length + ')', match: null },
+      { label: 'Sciatica & Spine', match: /sciatica|lumbar/i },
+      { label: 'Shoulder Pain', match: /shoulder/i },
+      { label: 'Headaches & Neck', match: /headache|neck/i },
+    ];
+    if (revItems.length >= 2) {
+      const bar = document.createElement('div');
+      bar.className = 'ux-filter-bar';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Filter patient reviews by condition');
+      const btns = revGroups.map((g, gi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ux-filter-pill' + (gi === 0 ? ' is-active' : '');
+        b.setAttribute('aria-pressed', gi === 0 ? 'true' : 'false');
+        b.textContent = g.label;
+        b.addEventListener('click', () => {
+          btns.forEach((o, oi) => {
+            o.classList.toggle('is-active', oi === gi);
+            o.setAttribute('aria-pressed', oi === gi ? 'true' : 'false');
+          });
+          revItems.forEach((it) => {
+            it.classList.toggle('ux-is-filtered-out', Boolean(g.match && !g.match.test(it.textContent)));
+          });
+        });
+        bar.appendChild(b);
+        return b;
+      });
+      reviewWire.parentNode.insertBefore(bar, reviewWire);
+    }
+  }
+
+  // 1-Tap Smart WhatsApp Consultation Builder (contact.html #booking-hub)
+  const contactInfo = document.querySelector('#booking-hub .sp-contact-info');
+  if (contactInfo) {
+    const builder = document.createElement('div');
+    builder.className = 'ux-wa-builder';
+    const bTitle = document.createElement('div');
+    bTitle.className = 'ux-wa-builder-title';
+    bTitle.textContent = 'Prepare a WhatsApp Appointment Message';
+    builder.appendChild(bTitle);
+
+    const locs = ['Jayanagar (Adhventha)', 'JP Nagar (GVG InVivo)', 'Online Video Consult'];
+    const conds = ['Back / Sciatica', 'Neck / Headaches', 'Sports / Joint Rehab', 'Post-Surgery / Other'];
+    let selLoc = locs[0];
+    let selCond = conds[0];
+
+    const waBtn = document.createElement('a');
+    waBtn.className = 'btn btn-whatsapp ux-wa-launch';
+    waBtn.target = '_blank';
+    waBtn.rel = 'noopener';
+
+    const syncWaHref = () => {
+      const msg = 'Hello Dr. Midhun, I would like to book an evaluation (' + selLoc + ') for ' + selCond + '.';
+      waBtn.href = 'https://wa.me/919895365932?text=' + encodeURIComponent(msg);
+      waBtn.textContent = 'Send on WhatsApp: ' + selLoc;
+    };
+
+    const makeRow = (items, current, setter) => {
+      const row = document.createElement('div');
+      row.className = 'ux-wa-row';
+      const chips = items.map((label, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ux-wa-chip' + (label === current ? ' is-selected' : '');
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          chips.forEach((c, ci) => c.classList.toggle('is-selected', ci === idx));
+          setter(label);
+          syncWaHref();
+        });
+        row.appendChild(btn);
+        return btn;
+      });
+      return row;
+    };
+
+    builder.appendChild(makeRow(locs, selLoc, (v) => { selLoc = v; }));
+    builder.appendChild(makeRow(conds, selCond, (v) => { selCond = v; }));
+    syncWaHref();
+    builder.appendChild(waBtn);
+    contactInfo.appendChild(builder);
+  }
+
+  // Click-to-Interact Map Scroll Guard on all Google Maps embeds
+  document.querySelectorAll('iframe[src*="google.com/maps"]').forEach((iframe) => {
+    const parent = iframe.parentNode;
+    if (!parent) return;
+    let wrap = parent;
+    if (!parent.classList.contains('loc-map-embed')) {
+      wrap = document.createElement('div');
+      wrap.className = 'ux-map-wrap';
+      parent.insertBefore(wrap, iframe);
+      wrap.appendChild(iframe);
+    } else {
+      wrap.classList.add('ux-map-wrap');
+    }
+    const guardBtn = document.createElement('button');
+    guardBtn.type = 'button';
+    guardBtn.className = 'ux-map-guard-btn';
+    guardBtn.textContent = 'Click to pan map';
+    guardBtn.addEventListener('click', () => {
+      const active = wrap.classList.toggle('is-map-active');
+      guardBtn.textContent = active ? 'Lock map scroll' : 'Click to pan map';
+    });
+    wrap.appendChild(guardBtn);
+  });
+
+  // Deep-Link Copy Buttons on Anchored Headings (.sp-anchor-block h3)
+  document.querySelectorAll('.sp-anchor-block[id] h3').forEach((h3) => {
+    const block = h3.closest('.sp-anchor-block[id]');
+    if (!block) return;
+    const anchorBtn = document.createElement('button');
+    anchorBtn.type = 'button';
+    anchorBtn.className = 'ux-anchor-btn';
+    anchorBtn.setAttribute('aria-label', 'Copy direct link to ' + h3.textContent.trim());
+    anchorBtn.title = 'Copy section link';
+    anchorBtn.appendChild(createSvgIcon(['M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71', 'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'], 14));
+    anchorBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const url = window.location.origin + window.location.pathname + '#' + block.id;
+      copyWithToast(url, 'Section link copied');
+    });
+    h3.appendChild(anchorBtn);
+  });
 
   document.addEventListener('click', (e) => {
     const copyBtn = e.target.closest('.sp-copy-btn[data-copy]');

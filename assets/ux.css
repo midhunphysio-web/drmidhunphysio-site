@@ -1522,3 +1522,232 @@ picture {
     }
   }
 }
+
+/* --------------------------------------------------------------------------
+   16. Native Multi-Page View Transitions & Cross-Site Progressive UX Widgets
+   -------------------------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+
+.ux-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.ux-filter-pill {
+  padding: 7px 15px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink, #273a4f);
+  background: var(--teal-50, #f4f7f9);
+  border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.22));
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ux-filter-pill:hover {
+  border-color: var(--emerald, #0d9e7a);
+  color: var(--emerald-deep, #074736);
+}
+
+.ux-filter-pill.is-active {
+  background: var(--emerald-deep, #074736);
+  border-color: var(--emerald-deep, #074736);
+  color: #ffffff;
+}
+
+.ux-is-filtered-out {
+  display: none !important;
+}
+
+/* Clickable Clinical Step Focus (#clinical-approach & #process) */
+.clinical-item.is-step-active,
+.sp-step-item.is-step-active {
+  border-top-color: var(--emerald, #0d9e7a) !important;
+  background: rgba(13, 158, 122, 0.055);
+}
+
+.clinical-item[role="button"],
+.sp-step-item[role="button"] {
+  cursor: pointer;
+}
+
+.ux-step-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.ux-step-nav-btn {
+  padding: 6px 13px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink, #273a4f);
+  background: var(--surface, #fdfdfe);
+  border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.22));
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ux-step-nav-btn:hover {
+  border-color: var(--emerald, #0d9e7a);
+  color: var(--emerald-deep, #074736);
+}
+
+/* Deep-Link Copy Anchor Button on Section Headings */
+.ux-anchor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 8px;
+  vertical-align: middle;
+  color: var(--teal-700, #2b728d);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ux-anchor-btn:hover,
+.ux-anchor-btn:focus-visible {
+  opacity: 1;
+  background: var(--teal-50, #f4f7f9);
+  border-color: var(--hairline-strong, rgba(39, 58, 79, 0.22));
+}
+
+/* FAQ Meta Row & Expand All Control */
+.sp-faq-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sp-faq-meta-row .sp-faq-count {
+  margin-bottom: 0;
+}
+
+.ux-faq-expand-btn {
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-800, #2b5a78);
+  background: transparent;
+  border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.22));
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ux-faq-expand-btn:hover {
+  border-color: var(--emerald, #0d9e7a);
+  color: var(--emerald-deep, #074736);
+}
+
+/* 1-Tap Smart WhatsApp Consultation Builder (contact.html & local clinics) */
+.ux-wa-builder {
+  margin-top: 22px;
+  padding: 20px;
+  background: var(--teal-50, #f4f7f9);
+  border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.22));
+  border-radius: 10px;
+}
+
+.ux-wa-builder-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--teal-950, #1b2a3a);
+  margin: 0 0 10px;
+}
+
+.ux-wa-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ux-wa-chip {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink, #273a4f);
+  background: #ffffff;
+  border: 1px solid var(--hairline-strong, rgba(39, 58, 79, 0.22));
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ux-wa-chip.is-selected {
+  background: var(--emerald-deep, #074736);
+  border-color: var(--emerald-deep, #074736);
+  color: #ffffff;
+}
+
+.ux-wa-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Click-to-Interact Map Scroll Guard */
+.ux-map-wrap {
+  position: relative;
+}
+
+.ux-map-wrap iframe {
+  pointer-events: none;
+}
+
+.ux-map-wrap.is-map-active iframe {
+  pointer-events: auto;
+}
+
+.ux-map-guard-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(27, 42, 58, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.ux-map-wrap.is-map-active .ux-map-guard-btn {
+  background: var(--emerald-deep, #074736);
+}
+
+/* Article TOC Reading Progress Meta */
+.ux-toc-remaining {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--slate, #34475a);
+  margin: 0 0 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
