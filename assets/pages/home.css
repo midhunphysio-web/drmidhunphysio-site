@@ -1338,3 +1338,477 @@
       padding: 28px 20px;
     }
   }
+
+  /* ==========================================================================
+     Non-Card Editorial Section Differentiation (Zero Content Loss)
+     Inspired by astrowind (FeatureTabs, Timeline, Quote, Gallery), daisyUI
+     (steps, accordion), shadcn-ui (tabs), pico (details), and academicpages.
+     ========================================================================== */
+
+  /* 1. Hero Bottom Pillars -> Open Hairline KPI Strip */
+  main .hero-modes-grid {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--hairline-strong);
+    border-bottom: 1px solid var(--hairline-strong);
+    border-radius: 0;
+    box-shadow: none;
+    margin-top: 28px;
+  }
+
+  main .hero-mode-item {
+    background: transparent;
+    padding: 20px 24px;
+  }
+
+  main .hero-mode-item::before {
+    display: none;
+  }
+
+  /* 2. Clinical Assessment -> Connected Vertical Timeline Stepper (daisyUI / astrowind) */
+  main .clinical-grid {
+    grid-template-columns: minmax(0, 1fr);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    border-left: 2px solid var(--teal-200);
+    margin-left: 20px;
+    padding-left: 36px;
+    gap: 28px;
+  }
+
+  main .clinical-item {
+    position: relative;
+    overflow: visible;
+    background: transparent;
+    border: none !important;
+    padding: 4px 0 24px;
+    border-bottom: 1px solid var(--hairline) !important;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  main .clinical-item:last-child {
+    border-bottom: none !important;
+    padding-bottom: 4px;
+  }
+
+  main .clinical-item::before {
+    display: none;
+  }
+
+  main .clinical-step {
+    position: absolute;
+    left: -57px;
+    top: 2px;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-round);
+    background: var(--surface);
+    border: 2px solid var(--emerald-surface);
+    color: var(--emerald-surface);
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 6px var(--surface-alt);
+  }
+
+  /* 3. About Credentials -> Open Academic CV Ledger (academicpages pattern) */
+  main .qual-list {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    gap: 0 36px;
+  }
+
+  main .qual-row {
+    background: transparent;
+    border-right: none !important;
+    border-bottom: 1px solid var(--hairline) !important;
+    padding: 16px 4px;
+  }
+
+  main .qual-row:hover {
+    background: transparent;
+  }
+
+  main .qual-row::before {
+    display: none;
+  }
+
+  /* 4. MRI Spotlight -> Full-Bleed Contrasting Editorial Band */
+  main .spotlight {
+    background: linear-gradient(135deg, var(--emerald-surface) 0%, var(--emerald-deep) 100%);
+    color: #ffffff;
+    border-bottom: none;
+    padding: 64px 0;
+  }
+
+  main .spotlight-grid {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    overflow: visible;
+  }
+
+  main .spotlight-grid:hover {
+    box-shadow: none;
+    transform: none;
+  }
+
+  main .spotlight-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px 48px;
+    align-items: center;
+  }
+
+  main .spotlight-body > .stitch-kicker,
+  main .spotlight-body > h2,
+  main .spotlight-body > p {
+    grid-column: 1;
+  }
+
+  main .spotlight-actions {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  /* 5. Expertise -> Borderless Typographic Matrix + Progressive Interactive Tabs */
+  .ux-section-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .ux-section-tab {
+    min-height: 38px;
+    padding: 6px 15px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface);
+    color: var(--teal-900);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .ux-section-tab:hover {
+    border-color: var(--emerald-surface);
+    color: var(--emerald-deep);
+  }
+
+  .ux-section-tab.is-active {
+    background: var(--emerald-surface);
+    border-color: var(--emerald-surface);
+    color: #ffffff;
+  }
+
+  main .exp-matrix {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    gap: 28px 44px;
+    margin-top: 28px;
+  }
+
+  main .exp-cell {
+    background: transparent;
+    border: none !important;
+    border-top: 2px solid var(--teal-900) !important;
+    padding: 20px 4px 8px;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  main .exp-cell::before {
+    display: none;
+  }
+
+  main .exp-cell:hover,
+  main .exp-cell.is-highlighted {
+    background: transparent;
+    border-top-color: var(--emerald) !important;
+  }
+
+  main .exp-cell.is-dimmed {
+    opacity: 0.36;
+  }
+
+  /* 6. Conditions Treated -> Open Typographic Index Directory (Zero 7th-Item Orphan Box) */
+  main .area-index-list {
+    grid-template-columns: minmax(0, 1fr);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  main .area-row {
+    background: transparent;
+    border-right: none !important;
+    border-bottom: 1px solid var(--hairline-strong) !important;
+    padding: 22px 4px;
+    gap: 20px;
+  }
+
+  main .area-row:first-child {
+    border-top: 1px solid var(--hairline-strong);
+  }
+
+  main .area-row:hover {
+    background: transparent;
+  }
+
+  main .area-row.is-hidden-filter {
+    display: none;
+  }
+
+  main .area-row::before {
+    display: none;
+  }
+
+  /* 7. Treatment Approach -> Numbered Editorial Manifesto */
+  main .approach-list {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    counter-reset: manifesto;
+  }
+
+  main .approach-row {
+    background: transparent;
+    border: none !important;
+    border-top: 1px solid var(--hairline-strong) !important;
+    padding: 24px 4px;
+    gap: 22px;
+    align-items: baseline;
+    counter-increment: manifesto;
+  }
+
+  main .approach-row:last-child {
+    border-bottom: 1px solid var(--hairline-strong) !important;
+  }
+
+  main .approach-row::before {
+    display: none;
+  }
+
+  main .approach-icon {
+    display: none;
+  }
+
+  main .approach-row::after {
+    content: "0" counter(manifesto);
+    order: -1;
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--coral);
+    min-width: 44px;
+  }
+
+  /* 8. Patient Reviews -> Editorial Featured Pull-Quote + Borderless Wire Quotes */
+  @media (min-width: 769px) {
+    main .reviews-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 52px;
+      margin-top: 32px;
+    }
+
+    main .review-item {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+      padding: 6px 0 6px 26px;
+      border-left: 2px solid var(--hairline-strong);
+    }
+
+    main .review-item:hover {
+      background: transparent;
+      box-shadow: none;
+      transform: none;
+      border-left-color: var(--emerald);
+    }
+
+    main .review-item::before {
+      display: none;
+    }
+
+    main .review-item:first-child {
+      grid-column: 1 / -1;
+      border-left: 3px solid var(--emerald-surface);
+      padding: 8px 0 18px 34px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    main .review-item:first-child .review-text {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.32rem, 2.2vw, 1.62rem);
+      line-height: 1.52;
+      font-style: italic;
+      color: var(--teal-950);
+    }
+  }
+
+  /* 9. Practice Locations -> Alternating Split Z-Pattern Showcase */
+  main .loc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 52px;
+    margin-top: 36px;
+  }
+
+  main .loc-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--hairline-strong);
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    padding: 40px 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 20px 48px;
+    align-items: start;
+  }
+
+  main .loc-card:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+
+  main .loc-card::before {
+    display: none;
+  }
+
+  main .loc-card > div:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  main .loc-card > .loc-shorts-wrap {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  main .loc-card > .loc-actions {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+  }
+
+  main .loc-card > .loc-map-embed {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    height: 100%;
+    min-height: 380px;
+  }
+
+  main .loc-card > .loc-map-embed iframe {
+    height: 100%;
+    min-height: 380px;
+  }
+
+  @media (min-width: 961px) {
+    main .loc-card:nth-child(even) > .loc-map-embed {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+    }
+
+    main .loc-card:nth-child(even) > div:nth-child(1),
+    main .loc-card:nth-child(even) > .loc-shorts-wrap,
+    main .loc-card:nth-child(even) > .loc-actions {
+      grid-column: 2;
+    }
+  }
+
+  /* 10. FAQ -> Borderless Native Accordion Ledger */
+  main .faq-list {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  main .faq-item {
+    border-bottom: 1px solid var(--hairline-strong);
+  }
+
+  main .faq-item summary {
+    padding: 20px 4px;
+  }
+
+  main .faq-item p {
+    padding: 0 4px 20px;
+  }
+
+  /* 11. Contact -> Clean Open Divider Rail */
+  #contact.contact .contact-cta-box {
+    border-left: 1px solid rgba(167, 243, 208, 0.28);
+    padding: 8px 0 8px 44px;
+  }
+
+  @media (max-width: 960px) {
+    main .spotlight-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    main .spotlight-actions {
+      grid-column: 1;
+      grid-row: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    main .loc-card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    main .loc-card > div:nth-child(1),
+    main .loc-card > .loc-shorts-wrap,
+    main .loc-card > .loc-actions,
+    main .loc-card > .loc-map-embed {
+      grid-column: 1 !important;
+      grid-row: auto !important;
+    }
+    main .loc-card > .loc-map-embed,
+    main .loc-card > .loc-map-embed iframe {
+      min-height: 260px;
+      height: 260px;
+    }
+    #contact.contact .contact-cta-box {
+      border-left: none;
+      border-top: 1px solid rgba(167, 243, 208, 0.28);
+      padding: 28px 0 0;
+    }
+  }
+
+  @media (max-width: 720px) {
+    main .clinical-grid {
+      margin-left: 14px;
+      padding-left: 28px;
+    }
+    main .clinical-step {
+      left: -49px;
+      width: 34px;
+      height: 34px;
+      font-size: 0.78rem;
+    }
+  }

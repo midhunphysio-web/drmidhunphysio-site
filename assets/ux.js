@@ -1239,4 +1239,99 @@
     iframe.allowFullscreen = true;
     card.replaceChildren(iframe);
   });
+
+  /* ------------------------------------------------------------------------
+     13. Progressive Section Tabs for Expertise & Conditions (#expertise, #areas)
+     ------------------------------------------------------------------------ */
+  const expMatrix = document.querySelector('#expertise .exp-matrix');
+  if (expMatrix) {
+    const cells = Array.from(expMatrix.querySelectorAll('.exp-cell'));
+    if (cells.length >= 4) {
+      const bar = document.createElement('div');
+      bar.className = 'ux-section-tabs';
+      bar.setAttribute('role', 'tablist');
+      bar.setAttribute('aria-label', 'Filter clinical techniques');
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'ux-section-tab is-active';
+      allBtn.setAttribute('role', 'tab');
+      allBtn.setAttribute('aria-selected', 'true');
+      allBtn.textContent = 'All Techniques';
+      bar.appendChild(allBtn);
+
+      const tabs = [{ btn: allBtn, idx: -1 }];
+      cells.forEach((cell, idx) => {
+        const code = cell.querySelector('.exp-code');
+        const label = code ? code.textContent.trim() : 'Technique ' + (idx + 1);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ux-section-tab';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', 'false');
+        btn.textContent = label;
+        bar.appendChild(btn);
+        tabs.push({ btn, idx });
+      });
+
+      tabs.forEach(({ btn, idx }) => {
+        btn.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            const active = t.idx === idx;
+            t.btn.classList.toggle('is-active', active);
+            t.btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          cells.forEach((c, cIdx) => {
+            c.classList.toggle('is-highlighted', idx !== -1 && cIdx === idx);
+            c.classList.toggle('is-dimmed', idx !== -1 && cIdx !== idx);
+          });
+        });
+      });
+
+      expMatrix.parentNode.insertBefore(bar, expMatrix);
+    }
+  }
+
+  const areaList = document.querySelector('#areas .area-index-list');
+  if (areaList) {
+    const rows = Array.from(areaList.querySelectorAll('.area-row'));
+    const groups = [
+      { key: 'all', label: 'All (7)' },
+      { key: 'spine', label: 'Spine & Headaches', match: /spinal|cervicogenic|tmj/i },
+      { key: 'sports', label: 'Sports & Joints', match: /sports|joint|extremity/i },
+      { key: 'chronic', label: 'Chronic Pain', match: /chronic/i },
+    ];
+    if (rows.length >= 4) {
+      const bar = document.createElement('div');
+      bar.className = 'ux-section-tabs';
+      bar.style.marginBottom = '18px';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Filter conditions treated');
+
+      const btns = groups.map((g, gi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ux-section-tab' + (gi === 0 ? ' is-active' : '');
+        b.setAttribute('aria-pressed', gi === 0 ? 'true' : 'false');
+        b.textContent = g.label;
+        b.addEventListener('click', () => {
+          btns.forEach((other, oi) => {
+            const act = oi === gi;
+            other.classList.toggle('is-active', act);
+            other.setAttribute('aria-pressed', act ? 'true' : 'false');
+          });
+          rows.forEach((row) => {
+            const h3 = row.querySelector('h3');
+            const title = h3 ? h3.textContent : '';
+            const show = !g.match || g.match.test(title);
+            row.classList.toggle('is-hidden-filter', !show);
+          });
+        });
+        bar.appendChild(b);
+        return b;
+      });
+
+      areaList.parentNode.insertBefore(bar, areaList);
+    }
+  }
 })();
