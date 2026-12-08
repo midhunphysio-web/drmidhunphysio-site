@@ -1255,8 +1255,18 @@ picture {
     transition: none !important;
   }
 
-  main .spotlight-grid::after {
+  main .spotlight-grid::after,
+  main .spotlight::before,
+  main #contact::before,
+  .hero-status-dot::after,
+  .yt-short-play::after,
+  .review-badge-icon,
+  main .clinical-grid::before {
     animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
   }
 
   .ux-cursor-ring,
@@ -1297,4 +1307,221 @@ picture {
 
 picture {
   display: contents;
+}
+
+/* --------------------------------------------------------------------------
+   15. Per-Section Unique Motion Choreography (GPU Smooth, Always Visible)
+   -------------------------------------------------------------------------- */
+@keyframes uxPulseRadar {
+  0% { transform: scale(1); opacity: 0.72; }
+  75%, 100% { transform: scale(2.35); opacity: 0; }
+}
+
+@keyframes uxPlayHalo {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(1.26); opacity: 0.1; }
+}
+
+@keyframes uxTimelineDrop {
+  0% { top: -18%; opacity: 0; }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.9; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes uxFloatGlyph {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes uxSoftRiseView {
+  from { transform: translate3d(0, 18px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Hero: Live Availability Radar Pulse & Smooth Dispatch Cell Lift */
+  .hero-status-dot {
+    position: relative;
+  }
+
+  .hero-status-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: var(--emerald, #0d9e7a);
+    animation: uxPulseRadar 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    pointer-events: none;
+  }
+
+  /* 2. Clinical Process Stepper: Continuous Shimmer Traveling Along Connector Axis + Spring Node Pop */
+  main .clinical-grid {
+    position: relative;
+  }
+
+  main .clinical-grid::before {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 2px;
+    height: 28%;
+    background: linear-gradient(180deg, transparent, var(--emerald, #0d9e7a), var(--emerald-mint, #a7f3d0), transparent);
+    pointer-events: none;
+    animation: uxTimelineDrop 4.2s ease-in-out infinite;
+  }
+
+  main .clinical-step {
+    transition: transform 0.28s var(--ux-ease-spring), background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  main .clinical-item:hover .clinical-step {
+    transform: scale(1.12);
+    background: var(--emerald-surface, #075e48);
+    color: #ffffff;
+    box-shadow: 0 0 0 6px var(--surface-alt, #f4f7f9), 0 6px 14px rgba(7, 94, 72, 0.22);
+  }
+
+  /* 3. About Credentials: Bottom Emerald Line Draw + Icon Micro-Tilt */
+  main .qual-row {
+    position: relative;
+  }
+
+  main .qual-row .qual-icon-wrap {
+    transition: transform 0.28s var(--ux-ease-spring), background-color 0.2s ease, color 0.2s ease;
+  }
+
+  main .qual-row:hover .qual-icon-wrap {
+    transform: translateY(-2px) rotate(-6deg) scale(1.06);
+    background: var(--emerald-soft, #e6f7f2);
+    color: var(--emerald-deep, #074736);
+  }
+
+  /* 4 & 11. Spotlight & Contact Bands: Synchronized Top Mint Border Beams */
+  main .spotlight,
+  main #contact {
+    position: relative;
+    overflow: hidden;
+  }
+
+  main #contact::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -40%;
+    width: 45%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #a7f3d0, #ffffff, transparent);
+    opacity: 0.78;
+    pointer-events: none;
+    animation: uxBorderBeam 6.2s linear infinite;
+    z-index: 3;
+  }
+
+  /* 5. Expertise Techniques: Smooth Elevation & Saturation Focus Physics */
+  main .exp-cell {
+    transition: transform 0.28s var(--ux-ease-spring), border-color 0.22s ease, opacity 0.25s ease, filter 0.25s ease;
+  }
+
+  main .exp-cell:hover,
+  main .exp-cell.is-highlighted {
+    transform: translateY(-4px);
+  }
+
+  main .exp-cell.is-dimmed {
+    filter: saturate(0.5);
+  }
+
+  /* 6. Conditions Directory: Icon Morph & Directional Headline Slide */
+  main .area-row .area-icon,
+  main .area-row h3 {
+    transition: transform 0.26s var(--ux-ease-spring), background-color 0.22s ease, color 0.22s ease;
+  }
+
+  main .area-row:hover .area-icon {
+    transform: scale(1.1);
+    background: var(--emerald-surface, #075e48);
+    border-color: var(--emerald-surface, #075e48);
+    color: #ffffff;
+  }
+
+  main .area-row:hover h3 {
+    transform: translateX(6px);
+    color: var(--emerald-deep, #074736);
+  }
+
+  /* 7. Care Philosophy Manifesto: Numeral Scale & Emerald Shift */
+  main .approach-row::after {
+    transition: transform 0.28s var(--ux-ease-spring), color 0.22s ease;
+  }
+
+  main .approach-row:hover::after {
+    transform: scale(1.12);
+    color: var(--emerald-surface, #075e48);
+  }
+
+  /* 8. Patient Reviews: Gentle Floating Featured Quote Glyph & Wire Pulse */
+  main #reviews .review-item:first-child .review-badge-icon {
+    animation: uxFloatGlyph 4.4s ease-in-out infinite;
+  }
+
+  main #reviews .review-item {
+    transition: border-color 0.24s ease, transform 0.28s var(--ux-ease-out);
+  }
+
+  /* 9. Practice Locations: YouTube Short Sonar Play Halo + Smooth Card Lift */
+  .yt-short-play {
+    position: absolute;
+  }
+
+  .yt-short-play::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+    border: 2px solid rgba(167, 243, 208, 0.72);
+    animation: uxPlayHalo 2.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .yt-short-card {
+    transition: transform 0.28s var(--ux-ease-spring), box-shadow 0.28s ease;
+  }
+
+  .yt-short-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(13, 31, 51, 0.22);
+  }
+
+  /* 10. FAQ Ledger: Smooth Chevron Spin & Border Sweep */
+  main .faq-item summary {
+    transition: color 0.2s ease, transform 0.22s var(--ux-ease-out);
+  }
+
+  main .faq-item:hover summary {
+    color: var(--emerald-deep, #074736);
+    transform: translateX(4px);
+  }
+
+  main .faq-item summary::after {
+    transition: transform 0.24s var(--ux-ease-spring), color 0.2s ease;
+  }
+
+  main .faq-item[open] summary::after {
+    transform: rotate(180deg);
+    color: var(--coral, #b04440);
+  }
+
+  /* Scroll-Driven GPU Transform Polish (Always Opacity 1 - Zero Hidden Text) */
+  @supports (animation-timeline: view()) {
+    main .clinical-item,
+    main .approach-row,
+    main .loc-card,
+    main .cond-card {
+      animation: uxSoftRiseView linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
 }
