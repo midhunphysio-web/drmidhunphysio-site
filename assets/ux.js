@@ -766,24 +766,22 @@
   /* ------------------------------------------------------------------------
      12. Command Palette Modal (Cmd/Ctrl+K)
      ------------------------------------------------------------------------ */
-  const isHome = !/\/(blog|degenerative-changes-mri|physiotherapist-jp-nagar|physiotherapist-jayanagar)(\.html)?$/i.test(window.location.pathname);
-  const homePrefix = isHome ? '' : 'index.html';
-
   const cmdItems = [
     { group: 'Book & Contact', title: 'Call Dr. Midhun (+91-9895365932)', sub: 'Direct phone call', href: 'tel:+919895365932' },
     { group: 'Book & Contact', title: 'Message on WhatsApp', sub: 'Book in-person or video consult', href: 'https://wa.me/919895365932', external: true },
-    { group: 'Book & Contact', title: 'Send an Email (drmidhunphysio@gmail.com)', sub: 'Detailed queries', href: 'mailto:drmidhunphysio@gmail.com' },
+    { group: 'Book & Contact', title: 'Contact & Booking Hub', sub: 'Both hospitals & worldwide video consults', href: 'contact.html' },
     { group: 'Book & Contact', title: 'Copy Phone Number (+91-9895365932)', sub: 'Copy to clipboard', action: () => copyWithToast('+91-9895365932', 'Phone copied') },
     { group: 'Book & Contact', title: 'Copy Email (drmidhunphysio@gmail.com)', sub: 'Copy to clipboard', action: () => copyWithToast('drmidhunphysio@gmail.com', 'Email copied') },
     { group: 'Locations & Maps', title: 'Physiotherapist in JP Nagar (GVG InVivo Hospital)', sub: 'JP Nagar 7th Phase clinic guide & directions', href: 'physiotherapist-jp-nagar.html' },
     { group: 'Locations & Maps', title: 'Physiotherapist in Jayanagar (Adhventha Hospital)', sub: 'Jayanagar 8th Block clinic guide & directions', href: 'physiotherapist-jayanagar.html' },
     { group: 'Locations & Maps', title: 'Directions: Adhventha Hospital (Jayanagar)', sub: 'Get Google Maps directions', href: 'https://www.google.com/maps/dir/?api=1&destination=12.9177546,77.5772003', external: true },
     { group: 'Locations & Maps', title: 'Directions: GVG InVivo Hospital (JP Nagar)', sub: 'Get Google Maps directions', href: 'https://www.google.com/maps/dir/?api=1&destination=12.8918876,77.5797124', external: true },
-    { group: 'Locations & Maps', title: 'Hospital Locations & Mini Maps', sub: 'View clinic details', href: homePrefix + '#locations' },
-    { group: 'Treatments & Conditions', title: 'McKenzie Method (MDT) & Mulligan MWM', sub: 'Specialized techniques', href: homePrefix + '#expertise' },
-    { group: 'Treatments & Conditions', title: 'Sports Injuries, Back/Neck Pain & Sciatica', sub: 'Conditions we treat', href: homePrefix + '#areas' },
-    { group: 'Treatments & Conditions', title: 'Patient Reviews (5.0 on Google)', sub: 'Verified patient outcomes', href: homePrefix + '#reviews' },
-    { group: 'Treatments & Conditions', title: 'Common Questions (FAQ)', sub: 'Sessions, referrals & video consults', href: homePrefix + '#faq' },
+    { group: 'Pages & Care', title: 'About Dr. Midhun (Curriculum Vitae & Training)', sub: '15+ years orthopaedic & MDT experience', href: 'about.html' },
+    { group: 'Pages & Care', title: 'Expertise: McKenzie MDT, Mulligan MWM & Sports Rehab', sub: 'All 6 evidence-based methods', href: 'expertise.html' },
+    { group: 'Pages & Care', title: 'Conditions Treated (Spine, Sciatica, Sports, TMJ)', sub: 'Detailed clinical condition guide', href: 'conditions.html' },
+    { group: 'Pages & Care', title: 'Clinical Approach (4-Step Process & Philosophy)', sub: 'Biopsychosocial assessment & self-management', href: 'approach.html' },
+    { group: 'Pages & Care', title: 'Patient Reviews (5.0 on Google) & Clinic Shorts', sub: 'Verified patient outcomes & video stories', href: 'reviews.html' },
+    { group: 'Pages & Care', title: 'Frequently Asked Questions (FAQ)', sub: 'Search referrals, session plans & video consults', href: 'faq.html' },
     { group: 'Guides & Articles', title: 'Degenerative Changes on Spine MRI Guide', sub: 'Evidence-based clinical article', href: 'degenerative-changes-mri.html' },
     { group: 'Guides & Articles', title: 'All Physiotherapy Articles & Blog', sub: 'Browse articles by topic', href: 'blog.html' }
   ];
@@ -1319,6 +1317,68 @@
       });
 
       areaList.parentNode.insertBefore(bar, areaList);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     14. Dedicated Subpages Interactive Controls (FAQ Filter, Copy Pills, Hash Focus)
+     ------------------------------------------------------------------------ */
+  const faqDirectory = document.getElementById('faq-directory');
+  if (faqDirectory) {
+    const searchInput = faqDirectory.querySelector('.sp-faq-search');
+    const topicBtns = Array.from(faqDirectory.querySelectorAll('.sp-topic-btn[data-topic]'));
+    const faqItems = Array.from(faqDirectory.querySelectorAll('details.faq-item'));
+    const countBadge = faqDirectory.querySelector('.sp-faq-count');
+    let activeTopic = 'all';
+
+    const applyFaqFilter = () => {
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      let visible = 0;
+      faqItems.forEach((item) => {
+        const topic = item.getAttribute('data-topic') || 'all';
+        const text = item.textContent.toLowerCase();
+        const topicMatch = activeTopic === 'all' || topic === activeTopic;
+        const textMatch = !q || text.includes(q);
+        const show = topicMatch && textMatch;
+        item.hidden = !show;
+        if (show) visible++;
+      });
+      if (countBadge) {
+        countBadge.textContent = visible + ' of ' + faqItems.length + ' questions shown';
+      }
+    };
+
+    topicBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTopic = btn.getAttribute('data-topic') || 'all';
+        topicBtns.forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        });
+        applyFaqFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFaqFilter);
+    }
+    applyFaqFilter();
+  }
+
+  document.addEventListener('click', (e) => {
+    const copyBtn = e.target.closest('.sp-copy-btn[data-copy]');
+    if (!copyBtn) return;
+    const val = copyBtn.getAttribute('data-copy');
+    const msg = copyBtn.getAttribute('data-copy-label') || 'Copied';
+    if (val) copyWithToast(val, msg);
+  });
+
+  if (window.location.hash) {
+    const targetId = window.location.hash.slice(1);
+    const hashTarget = document.getElementById(targetId);
+    if (hashTarget && hashTarget.matches('.sp-anchor-block, .exp-cell, .area-row')) {
+      hashTarget.classList.add('is-hash-focus');
     }
   }
 })();

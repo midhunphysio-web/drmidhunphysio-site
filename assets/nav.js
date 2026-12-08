@@ -353,8 +353,9 @@
       glidePill.className = 'nav-glide-pill';
       glidePill.setAttribute('aria-hidden', 'true');
       desktopNav.prepend(glidePill);
+      const hasInPageSections = desktopNav.querySelectorAll('a.desktop-link[href^="#"], .dropdown-item[href^="#"]').length > 1;
       desktopNav.classList.add('has-glide');
-      if (supportsScrollTargetGroup) {
+      if (supportsScrollTargetGroup && hasInPageSections) {
         desktopNav.classList.add('has-native-scrollspy');
       }
 

@@ -1,0 +1,1105 @@
+/* ==========================================================================
+   Dr. Midhun Physiotherapy - Dedicated Top-Level Subpages Layout & UX
+   Non-card architectural layouts (AstroWind, AcademicPages, Shadcn, Pico, Flowbite)
+   Zero opacity: 0 traps | GPU transform animations | Responsive 375px - 1440px
+   ========================================================================== */
+
+/* Shared Subpage Hero & Breadcrumb */
+.sp-hero {
+  position: relative;
+  padding: 56px 0 44px;
+  background:
+    radial-gradient(920px 380px at 88% -10%, rgba(13, 158, 122, 0.08), transparent 65%),
+    radial-gradient(640px 320px at 12% 100%, rgba(43, 114, 141, 0.07), transparent 60%),
+    var(--bg);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sp-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 20px;
+}
+
+.sp-breadcrumb a {
+  color: var(--teal-800);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.sp-breadcrumb a:hover {
+  color: var(--emerald-deep);
+  border-bottom-color: var(--emerald);
+}
+
+.sp-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+  gap: 36px;
+  align-items: end;
+}
+
+.sp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--emerald-deep);
+  margin-bottom: 12px;
+}
+
+.sp-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--emerald);
+  border-radius: 2px;
+}
+
+.sp-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 16px;
+  font-weight: 600;
+}
+
+.sp-lead {
+  font-size: 18px;
+  line-height: 1.68;
+  color: var(--slate);
+  max-width: 66ch;
+  margin: 0;
+}
+
+.sp-hero-aside {
+  border-left: 2px solid var(--emerald);
+  padding: 6px 0 6px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sp-stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.sp-stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.sp-stat-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--slate);
+  margin-top: 2px;
+}
+
+.hero-mode-item,
+.sp-cta-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-navy {
+  background: var(--navy-cta, #173a5e);
+  color: #ffffff;
+  border: 1px solid var(--navy-cta, #173a5e);
+}
+
+.btn-navy:hover {
+  background: var(--navy-cta-hover, #0f2b47);
+  border-color: var(--navy-cta-hover, #0f2b47);
+  color: #ffffff;
+}
+
+.btn-navy-outline {
+  background: transparent;
+  color: var(--navy-cta, #173a5e);
+  border: 1.5px solid var(--navy-cta, #173a5e);
+}
+
+.btn-navy-outline:hover {
+  background: var(--teal-100, #e9f1f7);
+  color: var(--teal-950, #1b2a3a);
+}
+
+/* Shared Section Container & Closing Strip */
+.sp-band {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sp-band--tint {
+  background: var(--surface-alt);
+}
+
+.sp-band--emerald {
+  background: linear-gradient(135deg, #064e3b 0%, #075e48 52%, #096e54 100%);
+  color: #f4fbf8;
+}
+
+.sp-band--emerald h2,
+.sp-band--emerald h3,
+.sp-band--emerald p,
+.sp-band--emerald .sp-eyebrow {
+  color: #f4fbf8;
+}
+
+.sp-band--emerald .sp-eyebrow::before {
+  background: var(--emerald-bright);
+}
+
+.sp-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 36px;
+}
+
+.sp-sec-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.18;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sp-sec-head p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--slate);
+  max-width: 56ch;
+  margin: 0;
+}
+
+/* Anchor target subtle focus accent */
+.sp-anchor-block {
+  scroll-margin-top: 96px;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.sp-anchor-block.is-hash-focus,
+.exp-cell.is-hash-focus,
+.area-row.is-hash-focus {
+  background: linear-gradient(90deg, rgba(13, 158, 122, 0.08), rgba(13, 158, 122, 0.01));
+  border-left: 3px solid var(--emerald) !important;
+  padding-left: 20px;
+}
+
+/* ==========================================================================
+   1. ABOUT PAGE (Editorial Portrait + AcademicPages Ruled CV Ledger)
+   ========================================================================== */
+.sp-about-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.38fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.sp-portrait-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background: var(--teal-100);
+  box-shadow: 0 18px 42px rgba(27, 42, 58, 0.08);
+}
+
+.sp-portrait-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.sp-portrait-caption {
+  padding: 14px 18px;
+  background: var(--surface);
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sp-portrait-caption strong {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.sp-portrait-caption span {
+  font-size: 13px;
+  color: var(--slate);
+}
+
+.sp-prose p {
+  font-size: 17px;
+  line-height: 1.78;
+  color: var(--ink);
+  margin: 0 0 18px;
+}
+
+.sp-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.sp-quote-callout {
+  margin: 28px 0 0;
+  padding: 18px 22px;
+  border-left: 3px solid var(--coral-accent);
+  background: var(--coral-soft);
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* AcademicPages-style Ruled CV Ledger */
+.sp-cv-ledger {
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.sp-cv-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.55fr) minmax(0, 1.45fr);
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: baseline;
+  transition: background-color 0.25s ease;
+}
+
+.sp-cv-row:hover {
+  background: rgba(233, 241, 247, 0.45);
+}
+
+.sp-cv-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald-deep);
+}
+
+.sp-cv-body h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.sp-cv-body p {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--slate);
+  margin: 0;
+}
+
+/* Progressive Filter Pill Bars (#expertise, #areas) */
+.ux-section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.ux-section-tab {
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--teal-50);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ux-section-tab:hover {
+  border-color: var(--emerald);
+  color: var(--emerald-deep);
+}
+
+.ux-section-tab.is-active {
+  background: var(--emerald-deep);
+  border-color: var(--emerald-deep);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   2. EXPERTISE PAGE (6-Technique Architectural Matrix + Protocol Matrix)
+   ========================================================================== */
+#expertise .exp-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline-strong);
+  border-left: 1px solid var(--hairline-strong);
+  background: var(--surface);
+}
+
+#expertise .exp-cell {
+  position: relative;
+  padding: 28px 28px 30px;
+  border-right: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-strong);
+  transition: background-color 0.28s ease, opacity 0.28s ease, transform 0.28s ease;
+}
+
+#expertise .exp-cell.is-highlighted {
+  background: rgba(13, 158, 122, 0.055);
+}
+
+#expertise .exp-cell.is-dimmed {
+  opacity: 0.42;
+}
+
+.exp-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.exp-code {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--emerald-deep);
+  background: var(--emerald-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.exp-scope {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+#expertise .exp-cell h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+#expertise .exp-cell p {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--slate);
+  margin: 0 0 14px;
+}
+
+.exp-meta-list {
+  list-style: none;
+  padding: 12px 0 0;
+  margin: 0;
+  border-top: 1px dashed var(--hairline);
+  display: grid;
+  gap: 6px;
+}
+
+.exp-meta-list li {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.exp-meta-list li strong {
+  color: var(--teal-800);
+}
+
+/* ==========================================================================
+   3. CONDITIONS PAGE (Interactive Ruled Syllabus Directory)
+   ========================================================================== */
+#areas .area-index-list {
+  border-top: 1px solid var(--hairline-strong);
+}
+
+#areas .area-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.42fr) minmax(0, 1.15fr) minmax(220px, 0.85fr);
+  gap: 24px;
+  padding: 26px 8px;
+  border-bottom: 1px solid var(--hairline);
+  align-items: start;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+#areas .area-row:hover {
+  background: rgba(233, 241, 247, 0.48);
+}
+
+#areas .area-row.is-hidden-filter {
+  display: none;
+}
+
+.area-index-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.area-num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--teal-700);
+  line-height: 1;
+}
+
+.area-cat {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald-deep);
+}
+
+.area-main-col h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.area-main-col p {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--slate);
+  margin: 0;
+}
+
+.area-proto-col {
+  padding-left: 18px;
+  border-left: 1px dashed var(--hairline-strong);
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.area-proto-col strong {
+  display: block;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal-800);
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   4. APPROACH PAGE (4-Step Process Rail + Sticky Manifesto Syllabus)
+   ========================================================================== */
+.sp-process-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  position: relative;
+}
+
+.sp-step-item {
+  position: relative;
+  padding-top: 22px;
+  border-top: 2px solid var(--hairline-strong);
+  transition: border-color 0.28s ease, transform 0.28s ease;
+}
+
+.sp-step-item:hover {
+  border-top-color: var(--emerald);
+  transform: translateY(-2px);
+}
+
+.sp-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--teal-100);
+  color: var(--teal-900);
+  font-weight: 800;
+  font-size: 13px;
+  margin-bottom: 12px;
+  border: 1px solid var(--hairline-strong);
+}
+
+.sp-step-item:hover .sp-step-num {
+  background: var(--emerald-deep);
+  color: #ffffff;
+  border-color: var(--emerald-deep);
+}
+
+.sp-step-item h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.sp-step-item p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--slate);
+  margin: 0;
+}
+
+.sp-manifesto-wrap {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.28fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.sp-manifesto-sticky {
+  position: sticky;
+  top: 100px;
+}
+
+.sp-manifesto-list {
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.sp-manifesto-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sp-manifesto-idx {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--coral);
+}
+
+.sp-manifesto-row h3 {
+  font-size: 18.5px;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.sp-manifesto-row p {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--slate);
+  margin: 0;
+}
+
+/* ==========================================================================
+   5. REVIEWS PAGE (5.0 Benchmark + Pull-Quote + Wire Reviews + YouTube Shorts)
+   ========================================================================== */
+.sp-rating-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-left: 4px solid var(--emerald);
+  border-radius: 10px;
+  margin-bottom: 34px;
+}
+
+.sp-rating-score {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sp-rating-num {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.sp-stars {
+  color: #b45309;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.sp-spotlight-quote {
+  position: relative;
+  padding: 28px 32px;
+  border-left: 3px solid var(--coral-accent);
+  background: var(--coral-soft);
+  margin: 0 0 36px;
+}
+
+.sp-spotlight-quote blockquote {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.3vw, 25px);
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.sp-spotlight-quote cite {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal-800);
+}
+
+.sp-review-wire {
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.sp-review-item {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.5fr) minmax(0, 1.5fr);
+  gap: 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sp-review-author strong {
+  display: block;
+  font-size: 16.5px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.sp-review-author span {
+  display: block;
+  font-size: 13px;
+  color: var(--slate);
+}
+
+.sp-review-text p {
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sp-shorts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sp-short-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sp-short-meta {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+.sp-short-meta strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   6. FAQ PAGE (Live Search + Topic Tabs + Native <details> Directory)
+   ========================================================================== */
+.sp-faq-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hairline-strong);
+  margin-bottom: 12px;
+}
+
+.sp-faq-search-wrap {
+  flex: 1 1 280px;
+  max-width: 440px;
+  position: relative;
+}
+
+.sp-faq-search {
+  width: 100%;
+  padding: 11px 16px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sp-faq-search:focus {
+  outline: none;
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(13, 158, 122, 0.16);
+}
+
+.sp-topic-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sp-topic-btn {
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--teal-50);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sp-topic-btn:hover {
+  border-color: var(--emerald);
+  color: var(--emerald-deep);
+}
+
+.sp-topic-btn.is-active {
+  background: var(--emerald-deep);
+  border-color: var(--emerald-deep);
+  color: #ffffff;
+}
+
+.sp-faq-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 10px;
+}
+
+#faq-directory .faq-list {
+  display: grid;
+}
+
+#faq-directory details.faq-item {
+  border-bottom: 1px solid var(--hairline);
+}
+
+#faq-directory details.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 8px;
+  font-size: 17.5px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#faq-directory details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+#faq-directory details.faq-item summary::after {
+  content: '+';
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--emerald-deep);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+#faq-directory details.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+#faq-directory details.faq-item p {
+  padding: 0 8px 20px;
+  margin: 0;
+  font-size: 15.8px;
+  line-height: 1.72;
+  color: var(--slate);
+  max-width: 78ch;
+}
+
+/* ==========================================================================
+   7. CONTACT PAGE (Emerald Split Hub + Dual Hospital Maps)
+   ========================================================================== */
+.sp-contact-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.sp-contact-emerald {
+  background: linear-gradient(155deg, #064e3b 0%, #075e48 100%);
+  color: #f4fbf8;
+  padding: 36px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sp-contact-emerald h2,
+.sp-contact-emerald h3 {
+  font-family: var(--font-display);
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.sp-contact-emerald p {
+  color: #d9f3ea;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.sp-channel-list {
+  display: grid;
+  gap: 12px;
+}
+
+.sp-channel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+}
+
+.sp-channel-row a {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sp-channel-row a:hover {
+  text-decoration: underline;
+}
+
+.sp-copy-btn,
+.sp-channel-row a.sp-copy-btn {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #053327;
+  background: #a7f3d0;
+  border: 0;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sp-copy-btn:hover,
+.sp-channel-row a.sp-copy-btn:hover {
+  background: #ffffff;
+  color: #053327;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.sp-contact-info {
+  padding: 36px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sp-info-block {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sp-info-block:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.sp-info-block h3 {
+  font-size: 17px;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.sp-info-block p {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--slate);
+  margin: 0;
+}
+
+.sp-hospitals-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.sp-hospital-col {
+  border-top: 2px solid var(--teal-700);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sp-hospital-col h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sp-hospital-col p {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--slate);
+  margin: 0;
+}
+
+.sp-map-frame {
+  width: 100%;
+  height: 220px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 10px;
+  background: var(--teal-100);
+}
+
+/* Subtle GPU View Reveal (opacity stays 1 - no flicker or invisible trap) */
+@keyframes spDriftIn {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.sp-band,
+.sp-cv-row,
+.exp-cell,
+.area-row,
+.sp-step-item {
+  animation: spDriftIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-band,
+  .sp-cv-row,
+  .exp-cell,
+  .area-row,
+  .sp-step-item {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile 375px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .sp-hero-grid,
+  .sp-about-grid,
+  .sp-manifesto-wrap,
+  .sp-contact-split,
+  .sp-hospitals-split,
+  .sp-shorts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sp-hero-aside {
+    border-left: 0;
+    border-top: 2px solid var(--emerald);
+    padding: 16px 0 0;
+  }
+
+  .sp-manifesto-sticky {
+    position: static;
+  }
+
+  .sp-process-rail,
+  #expertise .exp-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #areas .area-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .area-proto-col {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px dashed var(--hairline);
+    padding-top: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sp-hero {
+    padding: 36px 0 32px;
+  }
+
+  .sp-band {
+    padding: 44px 0;
+  }
+
+  .sp-cv-row,
+  .sp-review-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .sp-process-rail,
+  #expertise .exp-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sp-contact-emerald,
+  .sp-contact-info {
+    padding: 24px 20px;
+  }
+
+  .sp-rating-strip {
+    padding: 18px;
+  }
+}
