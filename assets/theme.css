@@ -41,8 +41,8 @@
 
   /* Neutral surfaces & ink */
   --ink:         #273a4f;
-  --slate:       #4a5c6e;
-  --muted:       #5c6f82;
+  --slate:       #34475a;
+  --muted:       #475b6e;
   --bg:          #fafafa;
   --surface:     #fdfdfe;
   --surface-alt: #f4f7f9;
@@ -59,8 +59,8 @@
   --whatsapp-tint: rgba(21, 128, 61, 0.10);
   --star:        #b45309;
 
-  /* Typography (Design Tokens Scale + Editorial Serif Pairing) */
-  --font-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  /* Typography (Unified Display Serif + Crisp Sans Scale) */
+  --font-editorial: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-sans:    'Source Sans 3', 'Plus Jakarta Sans', 'Inter', -apple-system, Arial, system-ui, sans-serif;
   --fs-xs:   12px;

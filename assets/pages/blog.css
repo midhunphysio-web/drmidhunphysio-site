@@ -144,16 +144,16 @@
 
   .blog-card-body h2 {
     font-family: var(--font-display);
-    font-size: 1.16rem;
-    color: var(--teal-900);
+    font-size: 1.25rem;
+    color: var(--teal-950);
     margin-bottom: 10px;
-    line-height: 1.38;
+    line-height: 1.32;
   }
 
   .blog-card-body p {
-    color: var(--slate);
-    font-size: 0.93rem;
-    line-height: 1.65;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.68;
     flex: 1;
     margin-bottom: 16px;
   }
@@ -163,8 +163,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 0.82rem;
-    color: var(--muted);
+    font-size: 0.875rem;
+    color: var(--slate);
   }
 
   .blog-card-footer {

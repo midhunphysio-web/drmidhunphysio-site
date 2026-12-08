@@ -17,7 +17,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--slate);
   margin-bottom: 20px;
@@ -44,7 +44,7 @@
 
 .sp-eyebrow {
   display: inline-block;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--emerald-deep);
@@ -53,19 +53,19 @@
 
 .sp-title {
   font-family: var(--font-display);
-  font-size: clamp(32px, 4.2vw, 48px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  font-size: clamp(32px, 3.8vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--teal-950);
   margin: 0 0 16px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .sp-lead {
   font-size: 18px;
   line-height: 1.68;
-  color: var(--slate);
-  max-width: 66ch;
+  color: var(--ink);
+  max-width: 64ch;
   margin: 0;
 }
 
@@ -88,13 +88,13 @@
   font-family: var(--font-display);
   font-size: 26px;
   font-weight: 700;
-  line-height: 1.1;
-  color: var(--ink);
+  line-height: 1.15;
+  color: var(--teal-950);
 }
 
 .sp-stat-label {
   display: block;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--slate);
   margin-top: 2px;
@@ -188,19 +188,22 @@
   margin-bottom: 36px;
 }
 
-.sp-sec-head h2 {
+.sp-sec-head h2,
+.sp-manifesto-sticky h2 {
   font-family: var(--font-display);
-  font-size: clamp(26px, 3.2vw, 36px);
-  line-height: 1.18;
-  color: var(--ink);
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--teal-950);
   margin: 0;
 }
 
-.sp-sec-head p {
-  font-size: 16px;
-  line-height: 1.65;
+.sp-sec-head p,
+.sp-manifesto-sticky p {
+  font-size: 16.5px;
+  line-height: 1.68;
   color: var(--slate);
-  max-width: 56ch;
+  max-width: 58ch;
   margin: 0;
 }
 
@@ -261,15 +264,31 @@
 }
 
 .sp-portrait-caption span {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--slate);
 }
 
 .sp-prose p {
   font-size: 17px;
-  line-height: 1.78;
+  line-height: 1.75;
   color: var(--ink);
+  max-width: 65ch;
   margin: 0 0 18px;
+}
+
+.sp-prose a,
+.area-proto-col a,
+#faq-directory details.faq-item p a {
+  color: var(--teal-800);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sp-prose a:hover,
+.area-proto-col a:hover,
+#faq-directory details.faq-item p a:hover {
+  color: var(--emerald-deep);
 }
 
 .sp-prose p:last-child {
@@ -306,22 +325,25 @@
 }
 
 .sp-cv-tag {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--emerald-deep);
 }
 
 .sp-cv-body h3 {
-  font-size: 19px;
+  font-family: var(--font-sans);
+  font-size: 20px;
   font-weight: 700;
-  color: var(--ink);
+  line-height: 1.28;
+  color: var(--teal-950);
   margin: 0 0 6px;
 }
 
 .sp-cv-body p {
-  font-size: 15.5px;
-  line-height: 1.65;
-  color: var(--slate);
+  font-size: 16.5px;
+  line-height: 1.68;
+  color: var(--ink);
+  max-width: 64ch;
   margin: 0;
 }
 
@@ -394,29 +416,31 @@
 
 .exp-code {
   display: inline-block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   color: var(--emerald-deep);
 }
 
 .exp-scope {
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--slate);
 }
 
 #expertise .exp-cell h3 {
-  font-family: var(--font-display);
-  font-size: 22px;
-  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--teal-950);
   margin: 0 0 10px;
 }
 
 #expertise .exp-cell p {
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 1.68;
-  color: var(--slate);
+  color: var(--ink);
   margin: 0 0 14px;
 }
 
@@ -430,9 +454,9 @@
 }
 
 .exp-meta-list li {
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--slate);
 }
 
 .exp-meta-list li strong {
@@ -479,36 +503,38 @@
 }
 
 .area-cat {
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--emerald-deep);
 }
 
 .area-main-col h3 {
-  font-family: var(--font-display);
-  font-size: 22px;
-  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--teal-950);
   margin: 0 0 8px;
 }
 
 .area-main-col p {
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 1.68;
-  color: var(--slate);
+  color: var(--ink);
   margin: 0;
 }
 
 .area-proto-col {
   padding-left: 18px;
   border-left: 1px dashed var(--hairline-strong);
-  font-size: 13.8px;
-  line-height: 1.6;
-  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--slate);
 }
 
 .area-proto-col strong {
   display: block;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--teal-800);
   margin-bottom: 4px;
@@ -558,16 +584,18 @@
 }
 
 .sp-step-item h3 {
-  font-size: 18px;
+  font-family: var(--font-sans);
+  font-size: 20px;
   font-weight: 700;
-  color: var(--ink);
+  line-height: 1.28;
+  color: var(--teal-950);
   margin: 0 0 8px;
 }
 
 .sp-step-item p {
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--slate);
+  font-size: 16.5px;
+  line-height: 1.68;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -603,15 +631,18 @@
 }
 
 .sp-manifesto-row h3 {
-  font-size: 18.5px;
-  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--teal-950);
   margin: 0 0 6px;
 }
 
 .sp-manifesto-row p {
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 1.68;
-  color: var(--slate);
+  color: var(--ink);
   margin: 0;
 }
 
@@ -685,21 +716,22 @@
 
 .sp-review-author strong {
   display: block;
-  font-size: 16.5px;
-  color: var(--ink);
+  font-size: 17px;
+  color: var(--teal-950);
   margin-bottom: 4px;
 }
 
 .sp-review-author span {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--slate);
 }
 
 .sp-review-text p {
-  font-size: 16px;
+  font-size: 16.5px;
   line-height: 1.72;
   color: var(--ink);
+  max-width: 65ch;
   margin: 0;
 }
 
@@ -716,15 +748,15 @@
 }
 
 .sp-short-meta {
-  font-size: 13.5px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--slate);
 }
 
 .sp-short-meta strong {
   display: block;
-  font-size: 15px;
-  color: var(--ink);
+  font-size: 16px;
+  color: var(--teal-950);
 }
 
 /* ==========================================================================
@@ -796,7 +828,7 @@
 }
 
 .sp-faq-count {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--slate);
   margin-bottom: 10px;
@@ -843,10 +875,10 @@
 #faq-directory details.faq-item p {
   padding: 0 8px 20px;
   margin: 0;
-  font-size: 15.8px;
+  font-size: 16.5px;
   line-height: 1.72;
-  color: var(--slate);
-  max-width: 78ch;
+  color: var(--ink);
+  max-width: 70ch;
 }
 
 /* ==========================================================================
@@ -952,15 +984,17 @@
 }
 
 .sp-info-block h3 {
-  font-size: 17px;
-  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--teal-950);
   margin: 0 0 6px;
 }
 
 .sp-info-block p {
-  font-size: 15px;
-  line-height: 1.62;
-  color: var(--slate);
+  font-size: 16px;
+  line-height: 1.66;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -979,16 +1013,17 @@
 }
 
 .sp-hospital-col h3 {
-  font-family: var(--font-display);
-  font-size: 22px;
-  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--teal-950);
   margin: 0;
 }
 
 .sp-hospital-col p {
-  font-size: 15px;
-  line-height: 1.62;
-  color: var(--slate);
+  font-size: 16px;
+  line-height: 1.66;
+  color: var(--ink);
   margin: 0;
 }
 
