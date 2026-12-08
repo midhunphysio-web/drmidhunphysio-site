@@ -232,13 +232,6 @@
      4. Choreographed Scroll Reveals & Pointer Spotlight Cards
      ------------------------------------------------------------------------ */
   const revealSelectors = [
-    '.clinical-item',
-    '.exp-cell',
-    '.area-row',
-    '.approach-row',
-    '.review-item',
-    '.loc-card',
-    '.faq-item',
     '.blog-card',
     '.infographic-wrap'
   ];
@@ -273,12 +266,6 @@
   }
 
   const spotlightSelectors = [
-    '.hero-mode-item',
-    '.clinical-item',
-    '.exp-cell',
-    '.area-row',
-    '.loc-card',
-    '.review-item',
     '.blog-card'
   ];
 
