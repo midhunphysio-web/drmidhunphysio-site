@@ -400,3 +400,155 @@
       grid-template-columns: 1fr;
     }
   }
+
+  /* ==========================================================================
+     Non-Card Subpage Architectural Sections (JP Nagar & Jayanagar)
+     ========================================================================== */
+
+  /* 1. Hero Portrait -> Borderless Split Frame with Left-Ruled Clinic Caption */
+  main .local-hero-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  main .local-hero-card img {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline);
+  }
+
+  main .local-hero-card-meta {
+    background: transparent;
+    border-top: none;
+    border-left: 3px solid var(--emerald-surface);
+    margin-top: 14px;
+    padding: 4px 0 4px 16px;
+  }
+
+  main .cred-pills li {
+    background: transparent;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-pill);
+  }
+
+  /* 2. Clinic Details -> Open Canvas Info Opposite Map (No Outer Box) */
+  main .clinic-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  main #clinic-videos {
+    padding-top: 32px;
+    border-top: 1px solid var(--hairline-strong);
+  }
+
+  /* 3. Conditions Treated -> Open Numbered Editorial Columns (Zero Card Boxes) */
+  main .conditions-grid {
+    counter-reset: cond-num;
+    gap: 28px 40px;
+  }
+
+  main .cond-card {
+    background: transparent;
+    border: none;
+    border-top: 2px solid var(--teal-900);
+    border-radius: 0;
+    padding: 20px 4px 6px;
+    counter-increment: cond-num;
+    transition: border-color 0.18s ease;
+  }
+
+  main .cond-card:hover {
+    border-top-color: var(--emerald);
+  }
+
+  main .cond-card::before {
+    content: "0" counter(cond-num);
+    display: block;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+
+  /* 4. Patient Reviews (JP Nagar) -> Featured Serif Pull-Quote + Wire Quotes */
+  @media (min-width: 769px) {
+    main .reviews-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 48px;
+    }
+
+    main .review-item {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 6px 0 6px 24px;
+      border-left: 2px solid var(--hairline-strong);
+    }
+
+    main .review-item:hover {
+      box-shadow: none;
+      transform: none;
+      border-left-color: var(--emerald);
+    }
+
+    main .review-item::before {
+      display: none;
+    }
+
+    main .review-item:first-child {
+      grid-column: 1 / -1;
+      border-left: 3px solid var(--emerald-surface);
+      padding: 8px 0 18px 32px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    main .review-item:first-child .review-text {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.28rem, 2.1vw, 1.56rem);
+      line-height: 1.5;
+      font-style: italic;
+      color: var(--teal-950);
+    }
+  }
+
+  /* 5. FAQ -> Open Clean Ledger Lines */
+  main .faq-item summary {
+    padding: 20px 0;
+  }
+
+  main .faq-item p {
+    padding: 0 0 20px;
+  }
+
+  /* 6. Local CTA Banner -> Asymmetric Horizontal Split */
+  @media (min-width: 961px) {
+    main .local-cta-banner .editorial-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px 48px;
+      align-items: center;
+    }
+
+    main .local-cta-banner h2,
+    main .local-cta-banner p {
+      grid-column: 1;
+      margin-bottom: 6px;
+    }
+
+    main .local-cta-banner p {
+      margin-bottom: 0;
+    }
+
+    main .local-cta-banner .local-cta-row {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      justify-content: flex-end;
+    }
+  }

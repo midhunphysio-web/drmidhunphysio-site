@@ -524,3 +524,51 @@
   color: #ffffff;
   font-weight: 600;
 }
+
+/* Editorial Long-Form Journal Framing (Zero Nested Card Clutter) */
+main .article-content {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 0 24px;
+}
+
+main .author-featured-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-strong);
+  border-radius: 0;
+  padding: 24px 0;
+  margin-bottom: 32px;
+}
+
+main .callout-box {
+  border: none;
+  border-left: 3px solid var(--emerald-surface);
+  border-radius: 0;
+  padding: 20px 24px;
+}
+
+main .callout-box.coral-accent {
+  border-left-color: var(--coral);
+}
+
+main details.faq-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--hairline-strong);
+  border-radius: 0;
+  padding: 18px 0;
+  margin-bottom: 0;
+}
+
+main details.faq-item:first-of-type {
+  border-top: 1px solid var(--hairline-strong);
+}
+
+main .cta-banner {
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
