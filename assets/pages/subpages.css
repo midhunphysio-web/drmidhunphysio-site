@@ -156,18 +156,32 @@
 
 .sp-band--emerald {
   background: linear-gradient(135deg, #064e3b 0%, #075e48 52%, #096e54 100%);
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 .sp-band--emerald h2,
 .sp-band--emerald h3,
+.sp-band--emerald .sp-sec-head h2 {
+  color: #ffffff;
+}
+
 .sp-band--emerald p,
+.sp-band--emerald .sp-sec-head p {
+  color: #e2f6ef;
+}
+
 .sp-band--emerald .sp-eyebrow {
-  color: #f4fbf8;
+  color: #a7f3d0;
 }
 
 .sp-band--emerald .sp-eyebrow::before {
   background: var(--emerald-bright);
+}
+
+.sp-band--emerald .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 .sp-sec-head {
