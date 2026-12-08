@@ -227,9 +227,10 @@
 .sp-portrait-frame img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  height: auto;
+  aspect-ratio: 1650 / 1366;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 15%;
 }
 
 .sp-portrait-caption {
