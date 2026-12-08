@@ -160,6 +160,19 @@
   color: #a7f3d0;
 }
 
+.sp-band--emerald .btn-primary {
+  background: #ffffff;
+  color: #053327;
+  border: 1.5px solid #ffffff;
+  box-shadow: none;
+}
+
+.sp-band--emerald .btn-primary:hover {
+  background: #e6f7f2;
+  border-color: #e6f7f2;
+  color: #041a14;
+}
+
 .sp-band--emerald .btn-outline:hover {
   background: rgba(255, 255, 255, 0.16);
   border-color: #ffffff;
@@ -586,7 +599,7 @@
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 700;
-  color: var(--coral);
+  color: var(--teal-700);
 }
 
 .sp-manifesto-row h3 {
