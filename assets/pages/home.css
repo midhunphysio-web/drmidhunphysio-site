@@ -174,66 +174,123 @@
     z-index: 2;
   }
 
-  .hero-identity-bar {
+  /* Interactive 2-Row Clinical Dispatch Bar Under Hero Portrait */
+  main .hero-identity-bar {
     position: relative;
     z-index: 4;
-    background: rgba(250, 250, 250, 0.96);
-    border-top: 1px solid var(--hairline);
-    padding: 18px 24px;
     display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    background: var(--surface);
+    border-top: 2px solid var(--emerald-surface);
+  }
+
+  .hero-id-header {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 13px 22px;
+    background: var(--teal-50);
+    border-bottom: 1px solid var(--hairline);
   }
 
-  .hero-id-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .hero-crest {
-    width: 42px;
-    height: 42px;
-    border-radius: 6px;
-    background: linear-gradient(135deg, var(--navy-cta), var(--teal-700));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .hero-brand-name {
-    font-family: var(--font-editorial);
-    font-size: 1.15rem;
+  main .hero-brand-name {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--navy-cta);
+    color: var(--teal-950);
     line-height: 1.2;
   }
 
   .hero-location-tag {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.82rem;
+    gap: 7px;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: var(--teal-700);
-    margin-top: 2px;
+    color: var(--emerald-deep);
+    margin-top: 0;
   }
 
-  .hero-caption-bar {
-    text-align: right;
-    font-size: 0.82rem;
-    color: var(--slate);
+  .hero-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(13, 158, 122, 0.18);
+    flex-shrink: 0;
   }
 
-  .hero-caption-bar strong {
-    display: block;
-    color: var(--teal-950);
+  .hero-clinic-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-clinic-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 18px;
+    border-right: 1px solid var(--hairline);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .hero-clinic-cell:last-child {
+    border-right: none;
+  }
+
+  .hero-clinic-cell:hover,
+  .hero-clinic-cell:focus-visible {
+    background: var(--emerald-soft);
+    outline-offset: -2px;
+  }
+
+  .hero-clinic-area {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 0.9rem;
     font-weight: 700;
+    color: var(--teal-950);
+  }
+
+  .hero-clinic-area svg {
+    color: var(--emerald-surface);
+    transition: transform 0.16s ease;
+    flex-shrink: 0;
+  }
+
+  .hero-clinic-cell:hover .hero-clinic-area svg {
+    transform: translateX(3px);
+  }
+
+  .hero-clinic-hosp {
+    font-size: 0.8rem;
+    color: var(--slate);
+    line-height: 1.35;
+  }
+
+  @media (max-width: 720px) {
+    .hero-clinic-strip {
+      grid-template-columns: 1fr;
+    }
+    .hero-clinic-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 12px 18px;
+    }
+    .hero-clinic-cell:last-child {
+      border-bottom: none;
+    }
   }
 
   /* 4-Cell Clinical Telemetry Bar Below Hero */

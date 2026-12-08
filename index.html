@@ -229,10 +229,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/theme.css?v=b3b4d3dfef">
-<link rel="stylesheet" href="assets/nav.css?v=b3b4d3dfef">
-<link rel="stylesheet" href="assets/ux.css?v=b3b4d3dfef">
-<link rel="stylesheet" href="assets/pages/home.css?v=b3b4d3dfef">
+<link rel="stylesheet" href="assets/theme.css?v=f6bbb6d9fa">
+<link rel="stylesheet" href="assets/nav.css?v=f6bbb6d9fa">
+<link rel="stylesheet" href="assets/ux.css?v=f6bbb6d9fa">
+<link rel="stylesheet" href="assets/pages/home.css?v=f6bbb6d9fa">
 </head>
 <body>
 
@@ -506,22 +506,36 @@
           </div>
 
           <div class="hero-identity-bar">
-            <div class="hero-id-left">
-              <div class="hero-crest" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5.5 19 L12 12 L19.5 5.5" stroke="#fdfdfe" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 15.9 A 6 6 0 0 1 15.9 8.6" stroke="#fdfdfe" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.75"/><circle cx="12" cy="12" r="1.9" fill="#fb7185"/></svg>
-              </div>
-              <div>
-                <div class="hero-brand-name">Dr. Midhun Physiotherapy</div>
-                <div class="hero-location-tag">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                  <span>Bengaluru &middot; In-Person &amp; Worldwide Video Consults</span>
-                </div>
+            <div class="hero-id-header">
+              <div class="hero-brand-name">Dr. Midhun Physiotherapy</div>
+              <div class="hero-location-tag">
+                <span class="hero-status-dot" aria-hidden="true"></span>
+                <span>Bengaluru &middot; In-Person &amp; Worldwide Video Consults</span>
               </div>
             </div>
-            <div class="hero-caption-bar">
-              <strong>Jayanagar &amp; JP Nagar</strong>
-              <span>Adhventha &amp; GVG InVivo Hospitals</span>
-            </div>
+            <nav class="hero-clinic-strip" aria-label="Consultation locations and video bookings">
+              <a href="physiotherapist-jayanagar.html" class="hero-clinic-cell">
+                <span class="hero-clinic-area">
+                  <span>Jayanagar</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </span>
+                <span class="hero-clinic-hosp">Adhventha Hospital</span>
+              </a>
+              <a href="physiotherapist-jp-nagar.html" class="hero-clinic-cell">
+                <span class="hero-clinic-area">
+                  <span>JP Nagar</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </span>
+                <span class="hero-clinic-hosp">GVG InVivo Hospital</span>
+              </a>
+              <a href="#contact" class="hero-clinic-cell">
+                <span class="hero-clinic-area">
+                  <span>Online</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </span>
+                <span class="hero-clinic-hosp">Video Consults, Worldwide</span>
+              </a>
+            </nav>
           </div>
         </div>
       </div>
@@ -1229,8 +1243,8 @@
   </div>
 </footer>
 
-<script src="assets/nav.js?v=b3b4d3dfef"></script>
-<script src="assets/ux.js?v=b3b4d3dfef"></script>
+<script src="assets/nav.js?v=f6bbb6d9fa"></script>
+<script src="assets/ux.js?v=f6bbb6d9fa"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
