@@ -1,0 +1,40 @@
+/* Extracted Page Stylesheet: assets/pages/error.css */
+
+.error-wrap {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    background: var(--bg);
+  }
+  .error-card {
+    max-width: 540px;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xl);
+    padding: 44px 36px;
+    box-shadow: var(--shadow-md);
+  }
+  .error-code {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--coral);
+    margin-bottom: 10px;
+  }
+  .error-card h1 {
+    font-size: 2rem;
+    color: var(--teal-950);
+    margin-bottom: 12px;
+  }
+  .error-card p {
+    color: var(--slate);
+    margin-bottom: 28px;
+  }
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }

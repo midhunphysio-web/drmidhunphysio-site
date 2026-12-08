@@ -1,8 +1,7 @@
 /* ==========================================================================
    Dr. Midhun Physiotherapy - Core Design System & Layout
+   (Google Fonts loaded via single preconnect <link> in <head> — zero @import waterfall)
    ========================================================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
 :root {
   /* Scraped Clinical-Editorial Palette (61% #fafafa canvas + #273a4f / #2b728d / #d06c67) */
@@ -509,6 +508,14 @@ footer.site-footer a:hover {
 
 footer.site-footer .social-row {
   margin-bottom: 18px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-bottom: 14px;
 }
 
 .footer-meta {
